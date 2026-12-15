@@ -1,0 +1,75 @@
+# 说说页
+
+## 页面设置
+
+修改 `src/data/moments.ts` 中的同名对象，保留文件已有的导入。
+
+```ts {7,13}
+export const momentsConfig = {
+  enable: true, // false 关闭页面和内建导航
+  title: '说说',
+  description: '日常记录。',
+  icon: 'sparkles' as IconKey,
+  // 1 / 2 / 3，窄屏自动减少
+  columns: 3 as 1 | 2 | 3,
+  replies: {
+    enable: true, // 需要接入 Twikoo
+    count: true,  // 显示每条回复数
+  },
+  music: {
+    api: env('PUBLIC_METING_API', 'https://api.injahow.cn/meting/?server=netease&type=song&id=:id'),
+    // 使用自有 Meting 兼容接口时保留 :id，占位符替换为单曲 ID
+  },
+};
+```
+
+## 新建一条说说
+
+创建 `src/content/moments/hello.md`。
+
+```markdown
+---
+date: 2026-12-16
+mood: 晴
+location: 书桌前
+images: [/demo/coast.webp, /demo/night.webp]
+link: /posts/features/
+comment: true
+---
+今天整理了第一篇文章，也给博客加上了相册。
+```
+
+`date` 必填，其余均可省略。正文支持 Markdown。首页可展示最新说说，单条 `comment: false` 关闭回复。
+
+## 视频封面
+
+```yaml {2-3}
+date: 2026-12-16
+bilibili: BV1GJ411x7h7 # 填 BV 号，封面在构建时获取
+# poster: /images/video-cover.webp # 可选，覆盖自动封面
+```
+
+页面先显示封面，点击后加载播放器。封面获取超时会使用背景占位，手动 `poster` 可保证固定效果。
+
+## 网易云单曲
+
+```yaml
+date: 2026-12-16
+music: https://music.163.com/#/song?id=1901371647
+# 填单曲页面地址，播放时由 Meting 兼容接口解析
+```
+
+## 自有音频
+
+```yaml
+date: 2026-12-16
+music:
+  name: 我的录音
+  artist: Echo
+  url: /audio/note.mp3       # 对应 public/audio/note.mp3
+  cover: /demo/vinyl.webp    # 可省略
+```
+
+回复需同时开启全局 Twikoo、`replies.enable` 和单条 `comment`。日期显示采用 UTC，含时区的时间可能跨日，详见 [注意事项](../help/notes.md)。
+
+效果见 [说说](/moments/)。

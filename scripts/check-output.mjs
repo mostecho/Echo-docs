@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { docPages } from './docs.mjs';
+import { demoUrl, siteUrl } from './settings.mjs';
+
+const site = new URL(siteUrl);
+const isFile = path => existsSync(path) && statSync(path).isFile();
+let links = 0;
+
+for (const page of docPages) {
+  const route = page.id === 'index' ? '' : page.id + '/';
+  const url = new URL(route, site);
+  const html = readFileSync(join('dist', route, 'index.html'), 'utf8');
+  assert.ok(html.includes(`rel="canonical" href="${url.href}"`), page.id + ' canonical');
+  assert.ok(html.includes('aria-current="page"'), page.id + ' active navigation');
+  assert.ok(html.includes(`class="site-link" href="${demoUrl}"`), page.id + ' demo link');
+
+  const search = JSON.parse(html.match(/id="search-data">([^<]*)</)[1]);
+  assert.equal(search.length, docPages.length, page.id + ' search data');
+  for (const entry of search) {
+    assert.ok(entry.href.startsWith(site.pathname), 'search path ' + entry.href);
+  }
+
+  for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+    const target = new URL(href.replaceAll('&amp;', '&'), url);
+    if (target.href.startsWith(demoUrl)) continue;
+    if (target.origin !== site.origin) continue;
+    assert.ok(target.pathname.startsWith(site.pathname), page.id + ' path ' + href);
+    const path = join('dist', decodeURIComponent(target.pathname.slice(site.pathname.length)));
+    const file = isFile(path) ? path : join(path, 'index.html');
+    assert.ok(isFile(file), page.id + ' missing file ' + href);
+    if (target.hash) {
+      const content = readFileSync(file, 'utf8');
+      assert.ok(content.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), page.id + ' anchor ' + href);
+    }
+    links++;
+  }
+}
+
+console.log(`Checked ${docPages.length} documentation pages and ${links} internal links at ${siteUrl}.`);

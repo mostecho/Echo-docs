@@ -1,0 +1,174 @@
+import { readFile } from 'node:fs/promises';
+import { posix } from 'node:path';
+import { unified } from '@astrojs/markdown-remark';
+
+export const docGroups = [
+  ['开始使用', [
+    ['index', 'guide.md', '使用文档'],
+    ['getting-started/install', 'pages/getting-started/install.md', '安装'],
+    ['getting-started/files', 'pages/getting-started/files.md', '目录结构'],
+  ]],
+  ['站点配置', [
+    ['configuration/site', 'pages/configuration/site.md', '站点信息'],
+    ['configuration/appearance', 'pages/configuration/appearance.md', '外观'],
+    ['configuration/navigation', 'pages/configuration/navigation.md', '导航'],
+    ['configuration/footer', 'pages/configuration/footer.md', '页脚'],
+  ]],
+  ['页面配置', [
+    ['pages/home', 'pages/pages/home.md', '首页'],
+    ['pages/article', 'pages/pages/article.md', '文章页'],
+    ['pages/posts', 'pages/pages/posts.md', '文章列表'],
+    ['pages/archive', 'pages/pages/archive.md', '归档页'],
+    ['pages/categories', 'pages/pages/categories.md', '分类页'],
+    ['pages/tags', 'pages/pages/tags.md', '标签页'],
+    ['pages/series', 'pages/pages/series.md', '系列页'],
+    ['pages/moments', 'pages/pages/moments.md', '说说页'],
+    ['pages/about', 'pages/pages/about.md', '关于页'],
+    ['pages/friends', 'pages/pages/friends.md', '友链页'],
+    ['pages/guestbook', 'pages/pages/guestbook.md', '留言板'],
+    ['pages/gallery', 'pages/pages/gallery.md', '图库页'],
+    ['pages/tools', 'pages/pages/tools.md', '工具页'],
+    ['pages/timeline', 'pages/pages/timeline.md', '时间轴'],
+    ['pages/404', 'pages/pages/404.md', '404 页'],
+  ]],
+  ['文章编写', [
+    ['writing/create', 'pages/writing/create.md', '新建文章'],
+    ['writing/compatibility', 'pages/writing/compatibility.md', '文章迁移'],
+    ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
+    ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
+  ]],
+  ['文章组件', [
+    ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
+    ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
+    ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
+    ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
+  ]],
+  ['服务接入', [
+    ['services/search', 'pages/services/search.md', '搜索'],
+    ['services/comments', 'pages/services/comments.md', '评论'],
+    ['services/analytics', 'pages/services/analytics.md', '统计'],
+  ]],
+  ['自定义', [
+    ['customization/styles', 'pages/customization/styles.md', '自定义样式'],
+    ['customization/sidebar', 'pages/customization/sidebar.md', '自定义侧栏'],
+  ]],
+  ['部署与维护', [
+    ['deployment/github-pages', 'pages/deployment/github-pages.md', 'GitHub Pages'],
+    ['deployment/hosting', 'pages/deployment/hosting.md', '静态托管'],
+    ['help/notes', 'pages/help/notes.md', '注意事项'],
+    ['help/troubleshooting', 'pages/help/troubleshooting.md', '常见问题'],
+  ]],
+];
+export const docPages = docGroups.flatMap(([group, items]) =>
+  items.map(([id, file, title]) => ({ id, file, title, group }))
+);
+const escape = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]
+);
+const pagePath = id => id === 'index' ? '' : id + '/';
+let renderer;
+let cached;
+
+/** Reuse Astro's highlighter and mark the code lines listed as {2,4-6}. */
+function highlightedLines() {
+  return {
+    line(node, number) {
+      const ranges = this.options.meta?.__raw?.match(/\{([\d, -]+)\}/)?.[1];
+      if (ranges?.split(',').some(range => {
+        const [first, last = first] = range.trim().split('-').map(Number);
+        return number >= first && number <= last;
+      })) this.addClassToHast(node, 'highlighted');
+    },
+  };
+}
+
+function getRenderer() {
+  renderer ??= unified({ smartypants: false }).createRenderer({
+    syntaxHighlight: 'shiki',
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+      defaultColor: false,
+      transformers: [highlightedLines()],
+    },
+  });
+  return renderer;
+}
+
+async function loadDocs() {
+  const sources = await Promise.all(docPages.map(async page =>
+    ({ ...page, source: await readFile('docs/' + page.file, 'utf8') })
+  ));
+  const key = sources.map(page => page.source).join('\u0000');
+  if (cached?.key === key) return cached.value;
+  const value = (async () => {
+    const markdown = await getRenderer();
+    const pages = await Promise.all(sources.map(async page => {
+      const rendered = await markdown.render(page.source);
+      return { ...page, code: rendered.code, headings: rendered.metadata.headings };
+    }));
+    const byFile = new Map(pages.map(page => [page.file, page]));
+    for (const page of pages) {
+      for (const [, href] of page.code.matchAll(/href="([^"]*)"/g)) {
+        const [path, hash] = href.split('#');
+        const target = path ? byFile.get(posix.normalize(posix.join(posix.dirname(page.file), path))) : page;
+        if (path.endsWith('.md') && !target) throw new Error('找不到文档 ' + href + '，来源 ' + page.file);
+        if (target && hash && !target.headings.some(heading => heading.slug === decodeURIComponent(hash)))
+          throw new Error('文档锚点不存在 ' + href + '，来源 ' + page.file);
+      }
+    }
+    return pages;
+  })();
+  cached = { key, value };
+  return value;
+}
+
+export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = 'http://localhost:4331/', local = false } = {}) {
+  const pages = await loadDocs();
+  const index = pages.findIndex(page => page.id === id);
+  if (index < 0) throw new Error('找不到文档页面 ' + id);
+  const page = pages[index];
+  const template = await readFile('docs/template.html', 'utf8');
+  const origin = siteUrl || 'http://localhost:4332/';
+  const demo = new URL(demoUrl);
+  const hrefFor = target => new URL(pagePath(target), origin).pathname;
+  const byFile = new Map(pages.map(entry => [entry.file, entry.id]));
+  const code = page.code.replace(/href="([^"]*)"/g, (attribute, href) => {
+    const [path, hash] = href.split('#');
+    const target = byFile.get(posix.normalize(posix.join(posix.dirname(page.file), path)));
+    if (target) return 'href="' + hrefFor(target) + (hash ? '#' + hash : '') + '"';
+    if (path.startsWith('/') && !path.startsWith('//')) {
+      return 'href="' + escape(new URL(demo.pathname.replace(/\/$/, '') + href, demo).href) + '"';
+    }
+    return attribute;
+  });
+  const nav = docGroups.map(([group, items]) =>
+    '<section><h2>' + escape(group) + '</h2>' + items.map(([target, , title]) =>
+      '<a href="' + hrefFor(target) + '"' + (id === target ? ' aria-current="page"' : '') + '>' + escape(title) + '</a>'
+    ).join('') + '</section>'
+  ).join('');
+  const outline = page.headings.filter(heading => heading.depth > 1 && heading.depth < 4).map(heading =>
+    '<a class="depth-' + heading.depth + '" href="#' + heading.slug + '">' + escape(heading.text) + '</a>'
+  ).join('');
+  const adjacent = [pages[index - 1], pages[index + 1]].map((entry, i) => entry
+    ? '<a href="' + hrefFor(entry.id) + '"><span>' + (i ? '下一页' : '上一页') + '</span>' + escape(entry.title) + '</a>'
+    : '<span></span>'
+  ).join('');
+  const search = pages.map(entry => ({
+    title: entry.title, group: entry.group, href: hrefFor(entry.id),
+    text: entry.source.slice(0, 25000),
+  }));
+  const metadata = [
+    '<meta name="description" content="' + escape(page.title + ' · Echo 主题使用教程') + '">',
+    '<link rel="icon" href="' + new URL('favicon.svg', origin).pathname + '">',
+    '<link rel="canonical" href="' + new URL(pagePath(id), origin).href + '">',
+    ...(local ? ['<meta name="robots" content="noindex, nofollow">'] : []),
+  ].join('\n');
+  const slots = {
+    title: escape(page.title + ' · Echo 文档'),
+    metadata, brand: hrefFor('index'), navigation: nav, outline, guide: code, adjacent,
+    group: escape(page.group),
+    'site-link': '<a class="site-link" href="' + escape(demo.href) + '">' + (demo.hostname === 'localhost' ? '本地演示 ↗' : '查看演示站 ↗') + '</a>',
+    'search-data': '<script type="application/json" id="search-data">' + JSON.stringify(search).replaceAll('<', '\\u003c') + '</script>',
+  };
+  return template.replace(/<!-- ([\w-]+) -->/g, (match, name) => slots[name] ?? match);
+}

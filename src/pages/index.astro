@@ -1,0 +1,7 @@
+---
+import { renderDocs } from '../../scripts/docs.mjs';
+import { demoUrl, siteUrl } from '../../scripts/settings.mjs';
+
+const html = await renderDocs({ siteUrl, demoUrl, local: new URL(siteUrl).hostname === 'localhost' });
+---
+<Fragment set:html={html} />

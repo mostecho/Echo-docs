@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><!-- title --></title>
+  <!-- metadata -->
+  <style>
+    :root { color-scheme: light; --bg:#fafafa; --panel:#f0f1f3; --ink:#27282d; --soft:#626570; --accent:#a53d26; --line:#dedfe4; --code:#fff; --focus:#a53d2614; }
+    @media(prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --bg:#181a1f; --panel:#24272f; --ink:#e3e5eb; --soft:#aaafbd; --accent:#ffb295; --line:#333741; --code:#22272e; --focus:#ffb29516; }
+    }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:6rem; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+    a { color:var(--accent); text-underline-offset:.22em; }
+    a:focus-visible,button:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .skip { position:fixed; left:1rem; top:-4rem; padding:.6rem; background:var(--panel); z-index:20; }
+    .skip:focus { top:.5rem; }
+    .topbar { position:sticky; top:0; z-index:5; height:4.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,4vw,3.5rem); border-bottom:1px solid var(--line); background:var(--bg); }
+    .brand { font-size:1.25rem; font-weight:750; letter-spacing:-.04em; text-decoration:none; color:var(--ink); }
+    .brand small { margin-left:.7rem; font-size:.84rem; font-weight:500; color:var(--soft); letter-spacing:0; }
+    .header-actions { display:flex; align-items:center; gap:1.1rem; }
+    .site-link { font-size:.84rem; text-decoration:none; }
+    .search-button, #toggle { border:1px solid var(--line); background:var(--panel); color:var(--soft); border-radius:.5rem; padding:.4rem .8rem; }
+    .search-button kbd { margin-left:1.5rem; font:12px ui-monospace,monospace; }
+    .layout { max-width:1600px; margin:auto; display:grid; grid-template-columns:16rem minmax(0,1fr) 13rem; }
+    .sidebar { position:sticky; top:4.3rem; height:calc(100dvh - 4.3rem); overflow:auto; padding:1.4rem 1.5rem 3rem 2rem; border-right:1px solid var(--line); }
+    .sidebar section + section { margin-top:1.1rem; }
+    .sidebar h2 { margin:.4rem 0; font-size:.8rem; color:var(--ink); font-weight:650; }
+    .sidebar a { display:block; padding:.3rem .65rem; margin-left:-.65rem; font-size:.87rem; text-decoration:none; color:var(--soft); border-radius:.4rem; }
+    .sidebar a[aria-current] { color:var(--accent); background:var(--focus); font-weight:600; }
+    .sidebar a:hover { color:var(--accent); }
+    main { width:100%; max-width:57rem; margin:auto; min-width:0; padding:2.6rem clamp(1.4rem,4.5vw,4.4rem) 5rem; overflow-wrap:anywhere; }
+    .group-label { margin:0 0 .4rem; color:var(--soft); font-size:.8rem; }
+    h1,h2,h3 { line-height:1.45; letter-spacing:-.025em; }
+    h1 { font-size:clamp(1.8rem,3.4vw,2.4rem); margin:0 0 1.5rem; }
+    main h2 { font-size:1.3rem; margin:2.5rem 0 1rem; border-top:1px solid var(--line); padding-top:1.4rem; }
+    main h3 { font-size:1.08rem; margin:1.8rem 0 .7rem; }
+    p { margin:.8rem 0 1.15rem; }
+    ul,ol { padding-left:1.4rem; }
+    li + li { margin-top:.4rem; }
+    blockquote { margin:1.2rem 0; padding:.4rem 1rem; border-left:3px solid var(--accent); background:var(--focus); color:var(--soft); }
+    code { font:.88em/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    :not(pre)>code { background:var(--panel); border-radius:.25rem; padding:.12rem .3rem; }
+    .code-block { position:relative; margin:1.2rem 0; border:1px solid var(--line); border-radius:.65rem; overflow:hidden; background:var(--code); }
+    .code-head { display:flex; align-items:center; justify-content:space-between; padding:.4rem .8rem; background:var(--panel); font-size:.72rem; color:var(--soft); }
+    .copy { border:0; background:transparent; color:var(--soft); font-size:.75rem; }
+    pre.astro-code { margin:0; padding:1rem; overflow:auto; font-size:.87rem; border-radius:.65rem; }
+    .astro-code, .astro-code span { color:var(--shiki-light); background-color:var(--shiki-light-bg); }
+    @media(prefers-color-scheme:dark) {
+      .astro-code, .astro-code span { color:var(--shiki-dark); background-color:var(--shiki-dark-bg); }
+    }
+    pre .line { display:inline-block; min-width:100%; }
+    pre .line.highlighted { background:var(--focus); box-shadow:-1rem 0 var(--focus),1rem 0 var(--focus); }
+    table { display:block; overflow:auto; width:100%; border-collapse:collapse; font-size:.9rem; }
+    th,td { padding:.65rem .8rem; text-align:left; border-bottom:1px solid var(--line); min-width:6rem; }
+    th { color:var(--soft); background:var(--panel); white-space:nowrap; }
+    .outline { position:sticky; top:4.3rem; height:calc(100dvh - 4.3rem); overflow:auto; padding:2rem 1.5rem; font-size:.78rem; }
+    .outline p { margin:0 0 .65rem; color:var(--soft); }
+    .outline nav { border-left:1px solid var(--line); }
+    .outline a { display:block; padding:.3rem .8rem; text-decoration:none; color:var(--soft); line-height:1.6; }
+    .outline a[aria-current] { border-left:2px solid var(--accent); color:var(--accent); margin-left:-1px; }
+    .outline .depth-3 { padding-left:1.4rem; }
+    .adjacent { display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--line); padding-top:1.3rem; margin-top:3rem; font-size:.9rem; }
+    .adjacent a { text-decoration:none; }
+    .adjacent a:last-child { text-align:right; }
+    .adjacent span { display:block; font-size:.73rem; color:var(--soft); }
+    #toggle { display:none; }
+    dialog { color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:1rem; max-width:40rem; width:calc(100% - 2rem); margin:10vh auto; padding:1.2rem; max-height:78dvh; }
+    dialog::backdrop { background:#0008; }
+    .search-row { display:flex; gap:.7rem; }
+    .search-row input { width:100%; min-width:0; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:.5rem; padding:.65rem; }
+    .search-row button { border:0; background:transparent; color:var(--soft); }
+    #results { margin-top:.7rem; overflow:auto; max-height:55dvh; }
+    #results a { display:block; padding:.6rem .7rem; border-radius:.5rem; text-decoration:none; }
+    #results a:hover { background:var(--panel); }
+    #results small { display:block; color:var(--soft); font-size:.72rem; }
+    #results p { color:var(--soft); font-size:.85rem; }
+    [hidden] { display:none!important; }
+    @media(max-width:1180px) {
+      .layout { grid-template-columns:15rem minmax(0,1fr); }
+      .outline { display:none; }
+    }
+    @media(max-width:780px) {
+      .topbar { height:3.8rem; padding:0 1rem; }
+      .layout { display:block; }
+      .brand small,.search-button kbd { display:none; }
+      .header-actions { gap:.5rem; }
+      .site-link { font-size:.72rem; }
+      .search-button { font-size:.75rem; padding:.3rem .55rem; }
+      #toggle { display:block; }
+      .sidebar { position:static; height:auto; padding:.6rem 1rem; border-bottom:1px solid var(--line); border-right:0; background:var(--bg); }
+      .sidebar:not(.open) nav { display:none; }
+      .sidebar.open { max-height:65dvh; overflow:auto; }
+      main { padding:1.6rem 1.2rem 3rem; }
+      pre.astro-code { font-size:.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="topbar">
+    <a href="<!-- brand -->" class="brand">Echo<small>使用文档</small></a>
+    <div class="header-actions">
+      <button class="search-button" type="button" aria-haspopup="dialog">搜索文档 <kbd>⌘ K</kbd></button>
+      <!-- site-link -->
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <button id="toggle" type="button" aria-expanded="false" aria-controls="chapters">文档目录</button>
+      <nav id="chapters" aria-label="文档目录"><!-- navigation --></nav>
+    </aside>
+    <main id="content" tabindex="-1">
+      <p class="group-label"><!-- group --></p>
+      <!-- guide -->
+      <nav class="adjacent" aria-label="翻页"><!-- adjacent --></nav>
+    </main>
+    <aside class="outline"><p>本页内容</p><nav aria-label="本页内容"><!-- outline --></nav></aside>
+  </div>
+  <dialog id="doc-search" aria-labelledby="search-title">
+    <h2 id="search-title" hidden>搜索文档</h2>
+    <div class="search-row">
+      <input type="search" placeholder="搜索字段、命令或功能" aria-label="搜索字段、命令或功能">
+      <button type="button" data-close aria-label="关闭搜索">关闭</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+  <!-- search-data -->
+  <script>
+    const menu = document.querySelector('.sidebar');
+    const toggle = document.querySelector('#toggle');
+    toggle.onclick = () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    const active = menu.querySelector('[aria-current]');
+    if (matchMedia('(min-width:781px)').matches) active?.scrollIntoView({ block:'nearest' });
+    const data = JSON.parse(document.querySelector('#search-data').textContent);
+    const modal = document.querySelector('#doc-search');
+    const field = modal.querySelector('input');
+    const results = document.querySelector('#results');
+    function search() {
+      const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const found = data.filter(page => words.every(word => (page.title + ' ' + page.text).toLowerCase().includes(word)));
+      results.replaceChildren();
+      for (const page of found.slice(0, 15)) {
+        const link = document.createElement('a');
+        link.href = page.href;
+        link.textContent = page.title;
+        const group = document.createElement('small');
+        group.textContent = page.group;
+        link.prepend(group);
+        results.append(link);
+      }
+      if (!found.length) {
+        const empty = document.createElement('p');
+        empty.textContent = '没有找到相关内容';
+        results.append(empty);
+      }
+    }
+    function openSearch() { modal.showModal(); search(); field.focus(); }
+    document.querySelector('.search-button').onclick = openSearch;
+    modal.querySelector('[data-close]').onclick = () => modal.close();
+    modal.addEventListener('click', event => { if (event.target === modal) {
+      const rect = modal.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+    } });
+    field.oninput = search;
+    field.onkeydown = event => { if(event.key === 'ArrowDown') { event.preventDefault(); results.querySelector('a')?.focus(); } };
+    addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (modal.open) modal.close(); else openSearch();
+      }
+    });
+    for (const pre of document.querySelectorAll('pre')) {
+      const code = pre.querySelector('code');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      pre.before(wrapper);
+      wrapper.append(pre);
+      const head = document.createElement('div');
+      head.className = 'code-head';
+      const lang = document.createElement('span');
+      lang.textContent = pre.dataset.language || 'text';
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy';
+      copy.textContent = '复制';
+      copy.setAttribute('aria-label', '复制代码');
+      copy.setAttribute('aria-live', 'polite');
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          copy.textContent = '已复制';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          copy.textContent = '已选中代码';
+        }
+        setTimeout(() => { copy.textContent = '复制'; }, 1800);
+      };
+      head.append(lang, copy);
+      wrapper.prepend(head);
+    }
+    const outline = [...document.querySelectorAll('.outline nav a')];
+    function track() {
+      const current = outline.filter(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))?.getBoundingClientRect().top < 160).at(-1) || outline[0];
+      for(const link of outline) {
+        if(link === current) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('scroll',track,{passive:true});
+    track();
+  </script>
+</body>
+</html>

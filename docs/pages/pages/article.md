@@ -1,0 +1,85 @@
+# 文章页
+
+修改 `src/data/article.ts` 中的同名对象。
+
+## 完整配置
+
+```ts {14-15}
+export const articleConfig = {
+  meta: { date: true, readingTime: true, wordCount: true, category: true },
+  toc: true,       // 二、三级标题目录
+  focusMode: true, // 专注阅读，Esc 退出
+  prevNext: true,
+  related: { enable: true, limit: 3 }, // 按标签和分类推荐
+  code: { maxHeight: 480 },           // px，0 不限制高度
+  expire: {
+    days: 365, // 距最后更新超过此天数显示提醒，0 关闭
+    text: '最后更新于 {date}，距今 {days} 天，请留意内容时效。',
+  },
+
+  sidebar: {
+    author: true,
+    info: true,
+    featuredTitle: '推荐阅读',
+    featured: ['features', 'markdown-demo'], // 填 /posts/ 后面的 slug
+    recentLimit: 4,                         // 0 隐藏最近更新
+  },
+
+  copyright: {
+    enable: true,
+    license: 'CC BY-NC-SA 4.0',
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans',
+  },
+  share: {
+    enable: true,
+    platforms: ['wechat', 'qq', 'weibo', 'x', 'telegram', 'whatsapp', 'facebook', 'linkedin', 'email'],
+  },
+
+  reward: {
+    enable: false,
+    title: '感谢支持',
+    desc: '谢谢你读到这里。',
+    list: [
+      { name: '微信', qrcode: '/reward/wechat.png' }, // public/reward/wechat.png
+    ],
+  },
+  encrypted: {
+    title: '这篇文章已加密',
+    placeholder: '输入密码',
+    button: '解锁',
+    wrong: '密码不正确，请重试',
+  },
+};
+```
+
+## 单篇设置
+
+以下字段填入文章头部，其他字段见 [新建文章](../writing/create.md)。
+
+```yaml
+---
+title: 我的文章
+date: 2026-12-16
+sidebarPosts: [blocks-demo, personalize] # 覆盖全站推荐
+# sidebarPosts: []                     # 隐藏本篇推荐阅读
+aside: true                            # false 隐藏整个侧栏
+toc: true                              # false 关闭本篇目录
+copyright: true # false 关闭本篇版权声明
+series: 建站笔记 # 同名文章归为同一系列
+seriesOrder: 1  # 数字越小越靠前
+---
+```
+
+## 显示效果
+
+推荐按数组顺序展示，排除本篇、重复项和无法公开访问的文章。最近更新按 `updated ?? date` 倒序，并排除本篇和已推荐文章。更多写法见 [自定义侧栏](../customization/sidebar.md)。
+
+过时提醒中的 `{date}` 替换为最后更新日期，`{days}` 替换为距今天数。未填写 `updated` 时使用 `date`。微信分享生成二维码，页面也提供复制链接及浏览器支持的系统分享。
+
+## 注意事项
+
+- `featured` 和 `sidebarPosts` 填文章实际地址中 `/posts/` 后的部分，使用 `slug` 或 `abbrlink` 时填写转换后的值。
+- 系列导航需开启 [系列页](series.md)，关闭侧栏后显示在正文下方。
+- 收款码换成自己的图片。加密提示只调整文案，加密方式见 [文章可见性](../writing/visibility.md)。
+
+查看 [文章页演示](/posts/features/)。

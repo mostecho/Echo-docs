@@ -1,0 +1,62 @@
+# 新建文章
+
+## 创建文件
+
+```bash
+npm run new-post -- hello --title "我的第一篇文章" --category 随笔
+# 创建 src/content/posts/hello.md
+
+npm run new-post -- component-demo --title "组件示例" --mdx --draft
+# 创建 MDX 草稿
+```
+
+也可手动在 `src/content/posts/` 下创建 `.md` 或 `.mdx`。头部两个 `---` 之间是 Front Matter。
+
+## 完整字段示例
+
+```yaml {2-3,5}
+---
+title: 我的第一篇文章        # 必填
+date: 2026-12-16             # 必填，兼容字段 published
+updated: 2026-12-17          # 可选，最后更新日期
+slug: first-post            # 地址 /posts/first-post/，省略用文件路径
+description: 介绍这篇文章。  # 列表、搜索和分享摘要
+category: 随笔              # 单个主分类，默认“未分类”
+tags: [Astro, 学习]          # 多个标签，默认 []
+cover: /demo/coast.webp      # public 下的图片或完整网址，省略自动生成封面
+lang: zh-CN                 # 本篇 HTML 语言，省略沿用站点
+series: 建站入门            # 同名文章组成系列
+seriesOrder: 1              # 系列顺序，数字小的先显示
+pinned: false               # 首页置顶
+sticky: 0                   # 数字越大，置顶排序越靠前
+home: true                  # 是否在首页显示
+hidden: false               # 是否从公开列表移除
+draft: false                # true 仅开发预览显示
+encrypted: false            # 加密正文，开启时还需 password
+# password: "换成自己的密码"
+# passwordHint: 密码提示
+toc: true                   # 本篇目录，还需全局开启
+comment: true               # 本篇评论，还需接入 Twikoo
+aside: true                 # 文章侧栏
+sidebarPosts: [features]    # 覆盖全站推荐，省略沿用全站，[] 隐藏
+copyright: true             # 本篇版权声明
+random: true                # 是否参加随机文章
+---
+从这里开始写正文。
+```
+
+`title` 和 `date`（或 `published`）必填，其余按需填写。布尔值使用 `true / false`，日期建议使用 `YYYY-MM-DD`。
+
+## 自动摘要
+
+`description` 留空时，公开正文自动提取约 110 个字符。也可用分隔符限定摘要范围。
+
+```markdown
+这段介绍会作为摘要来源。
+
+<!-- more -->
+
+这里开始正文的其他内容。
+```
+
+加密文章使用固定加密提示摘要。兼容字段的转换见 [字段转换](compatibility.md)，公开范围见 [草稿与加密](visibility.md)。

@@ -1,0 +1,19 @@
+---
+import { docPages, renderDocs } from '../../scripts/docs.mjs';
+import { demoUrl, siteUrl } from '../../scripts/settings.mjs';
+
+export function getStaticPaths() {
+  return docPages.filter(page => page.id !== 'index').map(page => ({
+    params: { path: page.id },
+    props: { id: page.id },
+  }));
+}
+
+const html = await renderDocs({
+  page: Astro.props.id,
+  siteUrl,
+  demoUrl,
+  local: new URL(siteUrl).hostname === 'localhost',
+});
+---
+<Fragment set:html={html} />
