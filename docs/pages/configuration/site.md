@@ -34,12 +34,14 @@ techStack: ['Astro', '摄影', '阅读'], // [] 隐藏首页胶囊
 location: '',                       // 供自定义组件读取
 motto: '慢慢写，认真记录。',         // 关于页姓名下方文字
 social: [
-  { name: 'GitHub', href: 'https://github.com/your-name', icon: 'github', rail: true },
-  { name: '邮件', href: 'mailto:you@example.com', icon: 'mail' },
+  { name: 'GitHub', href: 'https://github.com/mostecho/Echo-demo', icon: 'github' },
+  // { name: '邮件', href: 'mailto:you@example.com', icon: 'mail' },
   { name: 'RSS', href: '/rss.xml', icon: 'rss', rail: true },
 ],
 ```
 
 社交链接显示在首页作者卡和关于页，`rail: true` 同时显示在导航栏。`location` 目前只提供数据。
+
+演示站的 GitHub 图标链接到主题仓库。创建自己的博客后，可以把这条链接的 `href` 换成你的 GitHub 主页或自己的项目地址。
 
 查看 [首页](/) 和 [关于页](/about/)。技能、经历、人格卡见 [关于页配置](../pages/about.md)。

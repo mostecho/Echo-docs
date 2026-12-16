@@ -11,6 +11,7 @@ src/data/                 # 其他同名页面配置
 src/content/posts/        # Markdown / MDX 文章，可建子目录
 src/content/moments/      # 说说，每条一个 Markdown 文件
 src/pages/                # 页面路由
+src/views/                # 首页、关于页等页面的内容
 src/components/           # 组件
 src/styles/custom.css     # 自定义样式
 public/                   # 原样发布的文件
@@ -34,9 +35,9 @@ avatar: '/avatar.webp', // 对应 public/avatar.webp
 ## 路径对应关系
 
 ```text
-public/images/cover.webp → /images/cover.webp
-src/content/posts/start.md → /posts/start/
-src/pages/links.astro → /links/
+public/demo/coast.webp → /demo/coast.webp
+src/content/posts/writing.md → /posts/writing/
+src/views/About.astro → /about/（由 src/pages/[page].astro 渲染）
 ```
 
-站内路径从 `/` 开始。部署子目录时，配置路径和正文常规链接自动添加前缀。自定义代码的处理见 [自定义页面](../customization/styles.md)。
+上面是 `Echo-demo` 的文件。可以打开 [写作示例](/posts/writing/) 或 [关于页](/about/) 对照。站内路径从 `/` 开始。部署子目录时，配置路径和正文常规链接自动添加前缀。自定义代码的处理见 [自定义页面](../customization/styles.md)。

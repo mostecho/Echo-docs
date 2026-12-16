@@ -39,6 +39,6 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.match(external, /class="line highlighted"/);
     assert.ok(external.includes(`href="${base}writing/create/"`));
     assert.ok(search.find(page => page.title === '外链卡片').text.includes('external:'));
-    assert.ok(search.find(page => page.title === '迁移博客').text.includes('Hexo'));
+    assert.ok(search.find(page => page.title === '迁移博客').text.includes('Echo-demo'));
   }
 });

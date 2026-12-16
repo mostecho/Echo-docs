@@ -13,19 +13,34 @@ npm --version
 
 ## 创建博客
 
-在你存放项目的目录执行。Echo 模板已包含 Astro 和主题配置。可以把 `my-blog` 换成你想用的目录名。
+`Echo-demo` 是主题源码仓库，也是 [在线演示](/) 的来源。下面任选一种方式获取源码。
+
+### 下载 ZIP
+
+1. [下载 Echo-demo 源码压缩包](https://github.com/mostecho/Echo-demo/archive/refs/heads/main.zip)。
+2. 解压后用 VS Code 打开包含 `package.json` 的文件夹，再打开终端。
+
+### 用 Git 克隆
+
+如果已安装 Git，在存放项目的目录运行。可以把 `my-blog` 换成自己的目录名。
 
 ```bash {1}
-npm create astro@5.3.3 my-blog -- --template mostecho/Echo-demo --no-install --no-git --yes
+git clone https://github.com/mostecho/Echo-demo.git my-blog
 cd my-blog
-npm ci # 按模板提供的 package-lock.json 安装依赖
 ```
 
-也可在 [Echo 主题仓库](https://github.com/mostecho/Echo-demo) 选择 **Code → Download ZIP**。解压后用 VS Code 打开包含 `package.json` 的目录，在该目录的终端执行 `npm ci`。从另一台电脑拷贝项目时，保留源码和锁文件，在目标电脑重新安装依赖。
-
-## 本地预览
+### 用 Astro 向导
 
 ```bash
+npm create astro@5.3.3 -- --template mostecho/Echo-demo
+```
+
+按提示填写目录。创建完成后进入该目录。如果已选择安装依赖，可以跳过下面的 `npm ci`。
+
+## 安装依赖并预览
+
+```bash
+npm ci          # 按 Echo-demo 提供的 package-lock.json 安装依赖
 npm run setup   # 选填。按提示修改名称、作者、简介和主色
 npm run dev     # 在浏览器打开终端显示的地址，默认 http://localhost:4331/
 ```

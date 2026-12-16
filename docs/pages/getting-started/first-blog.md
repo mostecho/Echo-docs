@@ -38,7 +38,7 @@ tags: [Astro, 随笔]
 ## 清理示例
 
 - 保留刚创建的文章，按需删除 `src/content/posts/` 中的示例文件。首页文档外链对应 `echo-docs.md`。
-- 删除 `src/content/moments/` 中不需要的示例说说，替换 `src/data/about.ts` 等页面中的示例资料。
+- 删除 `src/content/moments/` 中不需要的示例说说，替换 `src/data/about.ts` 等页面中的示例资料。在 `src/config.ts` 的 `authorConfig.social` 中可以替换或删除演示站的 GitHub 链接。
 - 删除 `public/demo/` 之前，先替换头像、封面和示例图片的引用。VS Code 全局搜索 `/demo/` 可找到使用位置。
 - 删掉示例文章后，可在 `src/data/article.ts` 的 `sidebar.featured` 中换成自己的文章地址标识，例如 `['hello']`。
 

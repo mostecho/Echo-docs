@@ -1,5 +1,7 @@
 # Echo 使用文档
 
+目录和配置以 [Echo-demo 源码](https://github.com/mostecho/Echo-demo) 为准。页面效果可在 [在线演示](/) 查看。
+
 ## 开始使用
 
 - 第一次用 Astro，从 [安装](pages/getting-started/install.md) 开始，按 [第一次建站](pages/getting-started/first-blog.md) 写出并发布第一篇文章。

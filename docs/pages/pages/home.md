@@ -26,7 +26,7 @@ export const homeConfig = {
 };
 ```
 
-作者卡内容来自 [站点信息](../configuration/site.md)，分类和标签由文章自动汇总。说说轮播需要开启 [说说页](moments.md) 且有内容。
+作者卡内容来自 [站点信息](../configuration/site.md)，其中 `authorConfig.social` 控制联系方式。演示站首页的 GitHub 图标链接到 `Echo-demo` 仓库。分类和标签由文章自动汇总。说说轮播需要开启 [说说页](moments.md) 且有内容。
 
 ## 文章置顶
 
