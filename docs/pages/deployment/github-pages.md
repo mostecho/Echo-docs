@@ -4,10 +4,24 @@
 
 ## 首次部署
 
-1. 将主题源码放入自己的 GitHub 仓库。
-2. 仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
-3. 推送到 `main` 分支，或在 **Actions** 手动运行部署工作流。
-4. 等待部署任务成功，打开 Pages 给出的地址。
+1. 在 GitHub 建一个自己的空仓库，跳过创建 README、许可证和 `.gitignore`，这些文件已经在主题里。
+2. 在含 `package.json` 的项目目录提交并推送源码。将下面的用户名和仓库名换成自己的。已有本地仓库可以跳过 `git init`。从克隆开始时，先用 `git remote -v` 检查 `origin`，已有地址时用 `git remote set-url origin <自己的仓库地址>`。
+3. 仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。若推送时还没设置 Pages，在 **Actions → Deploy blog to GitHub Pages** 点击 **Run workflow**。
+4. 等部署成功后，从 Pages 设置或工作流结果打开站点。
+
+提交前用 `git status --short` 确认本机 `.env`、个人草稿和未公开素材没有被加入。
+
+```bash {6-7}
+git init
+git add .
+git status --short
+git commit -m "Create my Echo blog"
+git branch -M main
+git remote add origin https://github.com/your-name/my-blog.git
+git push -u origin main
+```
+
+若 Git 要求填写提交身份，先设置 `git config user.name "你的名字"` 和 `git config user.email "你的邮箱"`，再重试提交。认证操作见 [GitHub 的上传指南](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)。
 
 ```text
 用户名.github.io 仓库 → https://用户名.github.io/
@@ -19,11 +33,15 @@
 ## 本地模拟仓库路径
 
 ```bash
-SITE_URL=https://your-name.github.io/echo/ npm run build
-SITE_URL=https://your-name.github.io/echo/ node scripts/check-output.mjs
-SITE_URL=https://your-name.github.io/echo/ npm run preview
+# macOS / Linux
+export SITE_URL=https://your-name.github.io/echo/
+npm run build
+node scripts/check-output.mjs
+npm run preview
 # 预览时打开终端地址下的 /echo/
 ```
+
+Windows PowerShell 使用 `$env:SITE_URL = 'https://your-name.github.io/echo/'` 设置地址，然后运行同样的 npm 和 node 命令。
 
 替换 `your-name` 和 `echo`。检查脚本会验证图片、链接、canonical 和 RSS。
 

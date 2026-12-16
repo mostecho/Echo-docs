@@ -1,4 +1,4 @@
-# 文章迁移
+# 字段转换
 
 现有 Markdown / MDX 文章可复制到 `src/content/posts/`。先检查头部字段，再处理正文中原主题的专用语法。
 
@@ -13,14 +13,14 @@
 | `categories: [前端, Astro]` | 只取第一项“前端”作为主分类 |
 | `comments` / `comment` | `comments` 优先，均未填写时开启 |
 | `pinned` / `sticky` | 任一为真或非零即置顶，数字 `sticky` 同时作为权重 |
-| `slug` / `abbrlink` / 文件路径 | 按此顺序确定地址 |
+| `slug` / `abbrlink` / 文件路径 | 按此顺序确定地址。把纯数字的 `slug` 写成带引号的字符串 |
 
-空字符串也属于已填写值，建议直接删除不使用的别名。`pinned: false` 与 `sticky: 2` 同时存在时仍会置顶。`sticky: 0` 本身不触发置顶。
+`pinned: false` 与 `sticky: 2` 同时存在时仍会置顶。只使用 `sticky: 0` 时保持普通文章。日期、标题、分类等正文头部字段尽量填写有效值，选填字段可以省略。
 
 ## 转换例子
 
-```yaml
-# 原文章可以保留的兼容写法
+```yaml {3-9}
+---
 title: 字段迁移示例
 published: 2026-12-16
 lastmod: 2026-12-17
@@ -29,23 +29,27 @@ categories: [前端, Astro]
 sticky: 3
 comments: false
 abbrlink: 10086
+---
 ```
 
-效果等同于下面的主要字段与排序结果。
+也可以整理成下面的写法。第二分类 `Astro` 如果仍要保留，可自行加入标签。
 
-```yaml
+```yaml {3-10}
+---
 title: 字段迁移示例
 date: 2026-12-16
 updated: 2026-12-17
 cover: /demo/arcade.webp
 category: 前端
+tags: [Astro]       # 手动保留旧站的第二分类
 pinned: true
 sticky: 3          # 置顶权重 3
 comment: false
 slug: "10086"      # 地址 /posts/10086/
+---
 ```
 
-`abbrlink` 的数字会转换为字符串。正文中的 Hexo 标签需按 [文章组件](../widgets/blocks.md) 改写。
+`abbrlink` 的数字会转换为字符串。需要保留前导零时写成 `abbrlink: '00123'`。标签使用字符串数组，例如 `tags: ['123', Astro]`。旧主题的 `permalink`、`url`、`aliases` 需要从旧站抄下实际地址，再按 [旧链接](../deployment/old-links.md) 处理。
 
 ## 文件名到地址
 
@@ -65,4 +69,4 @@ npm run doctor
 # 检查重复地址和头部错误
 ```
 
-改地址后，旧链接需自行设置重定向。
+正文、附件和旧站服务的处理步骤见 [迁移博客](../getting-started/migrate.md)。

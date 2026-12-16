@@ -27,11 +27,13 @@ npm run preview
 
 ## 更新主题
 
-先备份文章、说说、`src/config.ts`、`src/data/`、`custom.css`、`public/` 和图库原图。合并新版源码后安装依赖并验证。
+每次创建博客都会复制一份主题源码。更新时先提交或备份自己的文章、说说、`src/config.ts`、`src/data/`、`src/styles/custom.css`、`public/`、图库原图和本地环境配置。然后在新目录获取新版主题，对照变更合并代码和依赖锁文件。自定义过的源码也需要一起对照。
 
 ```bash
 npm ci
-npm run images
+npm run images # 变更图库原图后运行
 npm run verify
 ```
+
+先在本地检查首页、文章和自定义页面，再提交并部署。若升级修改了已有网址，按 [旧链接](old-links.md) 处理。
 

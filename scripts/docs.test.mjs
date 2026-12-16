@@ -24,6 +24,8 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.ok(index.includes(`href="${base}pages/home/"`));
     assert.ok(index.includes(`href="${demoUrl}posts/"`));
     assert.ok(index.includes(`href="${base}writing/external/"`));
+    assert.ok(index.includes(`href="${base}getting-started/first-blog/"`));
+    assert.ok(index.includes(`href="${base}getting-started/migrate/"`));
     assert.doesNotMatch(index, /href="[^"]*\.md(?:#|")/);
     const search = JSON.parse(index.match(/id="search-data">([^<]*)</)[1]);
     assert.equal(search.length, docPages.length);
@@ -37,5 +39,6 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.match(external, /class="line highlighted"/);
     assert.ok(external.includes(`href="${base}writing/create/"`));
     assert.ok(search.find(page => page.title === '外链卡片').text.includes('external:'));
+    assert.ok(search.find(page => page.title === '迁移博客').text.includes('Hexo'));
   }
 });

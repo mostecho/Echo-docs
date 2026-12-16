@@ -1,13 +1,9 @@
 # Echo 使用文档
 
-从安装、写第一篇文章开始，再按需要调整页面和功能。
+## 开始使用
 
-## 第一次使用
-
-1. [安装并启动](pages/getting-started/install.md)。
-2. [修改站点名、作者和头像](pages/configuration/site.md)。
-3. [新建文章](pages/writing/create.md)，查看 [Markdown 和 MDX 写法](pages/writing/markdown.md)。
-4. [部署到 GitHub Pages](pages/deployment/github-pages.md)。
+- 第一次用 Astro，从 [安装](pages/getting-started/install.md) 开始，按 [第一次建站](pages/getting-started/first-blog.md) 写出并发布第一篇文章。
+- 已有博客，按 [迁移博客](pages/getting-started/migrate.md) 搬运内容，检查 [字段转换](pages/writing/compatibility.md) 和 [旧链接](pages/deployment/old-links.md)。
 
 配置示例用注释说明填写内容，高亮行标出重点修改项。页面配置可替换原文件中的同名对象，保留文件已有的导入和类型定义。
 
@@ -27,7 +23,6 @@
 | 插入提示、标签页和折叠内容 | [内容组件](pages/widgets/blocks.md) |
 | 展示公式、流程图和图表 | [公式与图表](pages/widgets/charts.md) |
 | 接入搜索、评论和统计 | [搜索](pages/services/search.md)、[评论](pages/services/comments.md)、[统计](pages/services/analytics.md) |
-| 从其他主题迁移文章 | [字段转换与地址](pages/writing/compatibility.md) |
 | 排查路径和日期问题 | [注意事项](pages/help/notes.md)、[常见问题](pages/help/troubleshooting.md) |
 
 ## 查看效果

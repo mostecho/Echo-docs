@@ -6,6 +6,8 @@ export const docGroups = [
   ['开始使用', [
     ['index', 'guide.md', '使用文档'],
     ['getting-started/install', 'pages/getting-started/install.md', '安装'],
+    ['getting-started/first-blog', 'pages/getting-started/first-blog.md', '第一次建站'],
+    ['getting-started/migrate', 'pages/getting-started/migrate.md', '迁移博客'],
     ['getting-started/files', 'pages/getting-started/files.md', '目录结构'],
   ]],
   ['站点配置', [
@@ -33,7 +35,7 @@ export const docGroups = [
   ]],
   ['文章编写', [
     ['writing/create', 'pages/writing/create.md', '新建文章'],
-    ['writing/compatibility', 'pages/writing/compatibility.md', '文章迁移'],
+    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
     ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
     ['writing/external', 'pages/writing/external.md', '外链卡片'],
     ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
@@ -56,6 +58,7 @@ export const docGroups = [
   ['部署与维护', [
     ['deployment/github-pages', 'pages/deployment/github-pages.md', 'GitHub Pages'],
     ['deployment/hosting', 'pages/deployment/hosting.md', '静态托管'],
+    ['deployment/old-links', 'pages/deployment/old-links.md', '旧链接'],
     ['help/notes', 'pages/help/notes.md', '注意事项'],
     ['help/troubleshooting', 'pages/help/troubleshooting.md', '常见问题'],
   ]],

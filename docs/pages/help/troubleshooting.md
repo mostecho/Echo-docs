@@ -15,6 +15,8 @@ nvm install
 nvm use
 ```
 
+如果提示找不到 `package.json`，在终端进入创建好的博客目录或 ZIP 解压目录。Windows PowerShell 若限制运行 `npm.ps1`，可在 VS Code 中切换到命令提示符，或把命令里的 `npm` 换成 `npm.cmd`。
+
 ## npm 安装警告
 
 ```bash
