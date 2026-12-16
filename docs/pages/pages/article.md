@@ -21,7 +21,7 @@ export const articleConfig = {
     author: true,
     info: true,
     featuredTitle: '推荐阅读',
-    featured: ['features', 'markdown-demo'], // 填 /posts/ 后面的 slug
+    featured: ['image-pipeline', 'publish'], // 填 /posts/ 后面的 slug
     recentLimit: 4,                         // 0 隐藏最近更新
   },
 
@@ -60,7 +60,7 @@ export const articleConfig = {
 ---
 title: 我的文章
 date: 2026-12-16
-sidebarPosts: [blocks-demo, personalize] # 覆盖全站推荐
+sidebarPosts: [image-pipeline, publish] # 覆盖全站推荐
 # sidebarPosts: []                     # 隐藏本篇推荐阅读
 aside: true                            # false 隐藏整个侧栏
 toc: true                              # false 关闭本篇目录
@@ -72,7 +72,7 @@ seriesOrder: 1  # 数字越小越靠前
 
 ## 显示效果
 
-推荐按数组顺序展示，排除本篇、重复项和无法公开访问的文章。最近更新按 `updated ?? date` 倒序，并排除本篇和已推荐文章。更多写法见 [自定义侧栏](../customization/sidebar.md)。
+推荐按数组顺序展示，跳过本篇、重复项、草稿、隐藏文章、外链卡片和不存在的 slug。最近更新按 `updated ?? date` 倒序，并排除本篇和已推荐文章。更多写法见 [自定义侧栏](../customization/sidebar.md)。
 
 过时提醒中的 `{date}` 替换为最后更新日期，`{days}` 替换为距今天数。未填写 `updated` 时使用 `date`。微信分享生成二维码，页面也提供复制链接及浏览器支持的系统分享。
 
@@ -82,4 +82,4 @@ seriesOrder: 1  # 数字越小越靠前
 - 系列导航需开启 [系列页](series.md)，关闭侧栏后显示在正文下方。
 - 收款码换成自己的图片。加密提示只调整文案，加密方式见 [文章可见性](../writing/visibility.md)。
 
-查看 [文章页演示](/posts/features/)。
+查看 [文章页示例](/posts/writing/)。

@@ -74,4 +74,4 @@ export const aboutConfig: AboutConfig = {
 - `intro: ''` 使用 `authorConfig.bio`，`story` 支持常规 Markdown 和公式，多行文字保留两端反引号。
 - 图片换成自己的路径，站内图片放入 `public/`。图标名称见 [导航](../configuration/navigation.md)，技能图标协议位于 `public/icons/devicon/LICENSE`。
 
-查看 [关于页](/about/)，组合例子见 [个性配置演示](/posts/personalize/)。
+查看 [关于页](/about/)，自定义内容见 [自定义侧栏](../customization/sidebar.md)。

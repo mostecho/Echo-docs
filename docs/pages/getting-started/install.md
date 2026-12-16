@@ -1,6 +1,6 @@
 # 安装
 
-需要 Node.js **22.23.4 或更高版本**。解压主题包，在项目根目录执行。
+需要 Node.js **22.23.4 或更高版本**。打开 [Echo 主题仓库](https://github.com/mostecho/Echo-demo)，点击 **Code → Download ZIP** 下载源码。解压后进入含有 `package.json` 的目录。
 
 ## 安装依赖
 

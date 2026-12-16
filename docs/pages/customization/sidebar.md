@@ -9,7 +9,7 @@ sidebar: {
   author: true,
   info: true,
   featuredTitle: '从这里开始',
-  featured: ['features', 'markdown-demo', 'personalize'],
+  featured: ['writing', 'image-pipeline', 'publish'],
   recentLimit: 3,
 },
 ```
@@ -22,12 +22,12 @@ sidebar: {
 
 ```yaml
 sidebarPosts:
-  - blocks-demo
-  - media-demo
-  - charts-demo
+  - writing
+  - image-pipeline
+  - publish
 ```
 
-此数组整体覆盖全站推荐。重复项、自身、草稿、隐藏文章和不存在的 slug 自动跳过。
+此数组整体覆盖全站推荐。重复项、自身、草稿、隐藏文章、外链卡片和不存在的 slug 自动跳过。
 
 ```yaml
 sidebarPosts: [] # 本篇隐藏推荐阅读，作者、目录和最近更新继续由各自开关控制
@@ -51,7 +51,7 @@ toc: true,        // 保留目录
 
 ## 个性内容放在哪里
 
-首页作者胶囊用 `authorConfig.techStack`，首页卡片开关在 `homeConfig.tiles`，关于页的图片卡片、人格卡和经历在 `aboutConfig`。组合例子见 [个性配置演示](/posts/personalize/)。
+首页作者胶囊用 `authorConfig.techStack`，首页卡片开关在 `homeConfig.tiles`，关于页的图片卡片、人格卡和经历在 `aboutConfig`。配置见 [首页](../pages/home.md) 和 [关于页](../pages/about.md)。
 
 ## 新增自己的侧栏卡片
 

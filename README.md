@@ -31,7 +31,7 @@ DEMO_URL=https://your-name.github.io/echo/
 
 1. 将此目录作为独立仓库提交，默认分支使用 `main`。
 2. 在 **Settings → Pages → Source** 选择 **GitHub Actions**。
-3. 在 **Settings → Secrets and variables → Actions → Variables** 添加 `DEMO_URL`，填写博客演示站完整地址。
+3. 默认链接到 [Echo 官方演示站](https://mostecho.github.io/Echo-demo/)。使用自己的演示站时，在 **Settings → Secrets and variables → Actions → Variables** 设置 `DEMO_URL`。
 4. 推送代码，或在 **Actions** 手动运行部署工作流。
 
 工作流自动读取文档站的 Pages 地址并设置 `SITE_URL`。自定义域名也从 Pages 设置读取。

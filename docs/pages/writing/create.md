@@ -32,13 +32,14 @@ sticky: 0                   # 数字越大，置顶排序越靠前
 home: true                  # 是否在首页显示
 hidden: false               # 是否从公开列表移除
 draft: false                # true 仅开发预览显示
+# external: https://example.com/ # 可选，改为外链卡片时取消注释，并开启置顶
 encrypted: false            # 加密正文，开启时还需 password
 # password: "换成自己的密码"
 # passwordHint: 密码提示
 toc: true                   # 本篇目录，还需全局开启
 comment: true               # 本篇评论，还需接入 Twikoo
 aside: true                 # 文章侧栏
-sidebarPosts: [features]    # 覆盖全站推荐，省略沿用全站，[] 隐藏
+sidebarPosts: [image-pipeline, publish]    # 覆盖全站推荐，省略沿用全站，[] 隐藏
 copyright: true             # 本篇版权声明
 random: true                # 是否参加随机文章
 ---
@@ -59,4 +60,4 @@ random: true                # 是否参加随机文章
 这里开始正文的其他内容。
 ```
 
-加密文章使用固定加密提示摘要。兼容字段的转换见 [字段转换](compatibility.md)，公开范围见 [草稿与加密](visibility.md)。
+加密文章使用固定加密提示摘要。兼容字段的转换见 [字段转换](compatibility.md)，公开范围见 [文章可见性](visibility.md)。首页跳转到其他网站的写法见 [外链卡片](external.md)。

@@ -60,5 +60,3 @@ C D E F|G A B c|c B A G|F E D C|
 ````
 
 `score` 是 `abc` 的别名。流程图、图表、乐谱在点击按钮后按需加载渲染器，保留源码，失败时可重试。
-
-查看 [公式与图表演示](/posts/charts-demo/)。

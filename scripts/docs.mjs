@@ -35,6 +35,7 @@ export const docGroups = [
     ['writing/create', 'pages/writing/create.md', '新建文章'],
     ['writing/compatibility', 'pages/writing/compatibility.md', '文章迁移'],
     ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
+    ['writing/external', 'pages/writing/external.md', '外链卡片'],
     ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
   ]],
   ['文章组件', [

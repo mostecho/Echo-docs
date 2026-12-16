@@ -20,7 +20,7 @@
 - [x] 已完成
 - [ ] 待完成
 
-[站内文章](/posts/features/)
+[站内文章](/posts/writing/)
 ![图片说明](/demo/coast.webp)
 
 | 字段 | 含义 |
@@ -58,5 +58,3 @@ import Callout from '../../components/Callout.astro';
 `Callout` 的 `type` 支持 `tip / warn / note`。子目录中的文章需调整 `../` 层级。MDX 会解释 `{...}` 和标签，展示配置源码时放入代码块。
 
 字面量的 `href / src / poster` 自动适配部署前缀，JavaScript 表达式路径使用 `sitePath()`，详见 [自定义页面](../customization/styles.md)。
-
-查看 [Markdown 实例](/posts/markdown-demo/) 和 [MDX 实例](/posts/mdx-demo/)。

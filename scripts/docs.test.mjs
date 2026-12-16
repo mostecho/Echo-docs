@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { docPages, renderDocs } from './docs.mjs';
+
+test('documentation examples avoid removed demo article addresses', async () => {
+  const removed = /\/posts\/(?:features|markdown-demo|mdx-demo|blocks-demo|media-demo|charts-demo|personalize|encrypted-demo|compatibility-demo)(?:\/|["')#\s])/;
+  for (const page of docPages) {
+    assert.doesNotMatch(await readFile(`docs/${page.file}`, 'utf8'), removed, page.file);
+  }
+});
 
 test('documentation keeps separate site and demo URLs, search data and highlighted code', async () => {
   const demoUrl = 'https://demo-check.github.io/echo/';
@@ -14,7 +22,8 @@ test('documentation keeps separate site and demo URLs, search data and highlight
 
     const index = await renderDocs({ siteUrl, demoUrl });
     assert.ok(index.includes(`href="${base}pages/home/"`));
-    assert.ok(index.includes(`href="${demoUrl}posts/features/"`));
+    assert.ok(index.includes(`href="${demoUrl}posts/"`));
+    assert.ok(index.includes(`href="${base}writing/external/"`));
     assert.doesNotMatch(index, /href="[^"]*\.md(?:#|")/);
     const search = JSON.parse(index.match(/id="search-data">([^<]*)</)[1]);
     assert.equal(search.length, docPages.length);
@@ -23,5 +32,10 @@ test('documentation keeps separate site and demo URLs, search data and highlight
 
     const nested = await renderDocs({ page: 'customization/sidebar', siteUrl, demoUrl });
     assert.ok(nested.includes(`href="${base}pages/article/"`));
+
+    const external = await renderDocs({ page: 'writing/external', siteUrl, demoUrl });
+    assert.match(external, /class="line highlighted"/);
+    assert.ok(external.includes(`href="${base}writing/create/"`));
+    assert.ok(search.find(page => page.title === '外链卡片').text.includes('external:'));
   }
 });

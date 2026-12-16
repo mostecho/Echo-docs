@@ -16,7 +16,6 @@
       { label: '分类', href: '/categories/', icon: 'folder' },
     ],
   },
-  { label: '功能演示', href: '/posts/features/', icon: 'sparkles' },
   { label: '关于', href: '/about/', icon: 'user' },
   { label: 'GitHub', href: 'https://github.com/your-name', icon: 'github' },
   { label: '友链', href: '/friends/', icon: 'link', enable: false },

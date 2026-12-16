@@ -48,4 +48,4 @@
 
 点击后加载播放器，原站链接始终保留。B 站填写完整 BV 号，YouTube 填 11 位视频 ID。文章内平台视频显示标题和加载按钮，说说的 `bilibili` 字段会自动获取封面。
 
-查看 [媒体与卡片演示](/posts/media-demo/)，说说封面配置见 [说说](../pages/moments.md)。
+说说封面配置见 [说说](../pages/moments.md)。

@@ -3,8 +3,8 @@
 ## 链接与仓库
 
 ```markdown
-::button[查看演示]{href="/posts/features/"}
-::link[功能演示]{href="/posts/features/" desc="查看写法和效果"}
+::button[写作教程]{href="/posts/writing/"}
+::link[写作教程]{href="/posts/writing/" desc="了解文章编写方法"}
 ::github[Astro]{repo="withastro/astro" desc="静态站点框架"}
 ::gitlab[示例项目]{repo="group/project"}
 ::gitee[示例项目]{repo="team/project"}
@@ -25,7 +25,7 @@
 :::
 
 :::series[相关阅读]
-[写作示例](/posts/markdown-demo/)
+[写作示例](/posts/writing/)
 :::
 
 :::friends[推荐站点]
@@ -70,5 +70,3 @@
 ```
 
 `keyboard` 是 `kbd` 别名，`hideinline` 是 `spoiler` 别名。`type` 支持五种提示色，`align` 支持 `start / center / end`。`typeit` 使用 CSS 逐字展示。
-
-查看 [媒体与卡片演示](/posts/media-demo/)。

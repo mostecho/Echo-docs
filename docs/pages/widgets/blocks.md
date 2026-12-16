@@ -7,7 +7,7 @@
 ```markdown
 :label[行内文字]{type="tip"}
 
-::button[独立按钮]{href="/posts/features/"}
+::button[独立按钮]{href="/posts/writing/"}
 
 :::note[容器标题]
 容器内可写 **Markdown**。
@@ -61,5 +61,3 @@
 ```
 
 `tabs` 内每个 `tab` 生成一个标签，支持鼠标、方向键、Home 和 End 切换。每组内部标题建议唯一。
-
-查看 [提示与交互演示](/posts/blocks-demo/)。

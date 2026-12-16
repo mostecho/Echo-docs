@@ -32,7 +32,7 @@ import { sitePath } from '../lib/paths';
   <section class="glass p-7">
     <h1 class="text-2xl font-semibold">阅读清单</h1>
     <p class="my-page-intro mt-4">在这里记录阅读进度。</p>
-    <a href={sitePath('/posts/features/')}>查看文章示例</a>
+    <a href={sitePath('/posts/writing/')}>查看文章示例</a>
   </section>
 </Base>
 ```

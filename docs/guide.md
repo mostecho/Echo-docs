@@ -16,7 +16,8 @@
 | 想做什么 | 阅读页面 |
 | --- | --- |
 | 调整首页卡片、轮播和分页 | [首页](pages/pages/home.md) |
-| 设置文章侧栏和推荐阅读 | [文章页](pages/pages/article.md)、[个性内容](pages/customization/sidebar.md) |
+| 让首页置顶卡片打开其他网站 | [外链卡片](pages/writing/external.md) |
+| 设置文章侧栏和推荐阅读 | [文章页](pages/pages/article.md)、[自定义侧栏](pages/customization/sidebar.md) |
 | 添加视频和音乐 | [说说](pages/pages/moments.md) |
 | 设置人格卡、技能和经历 | [关于页](pages/pages/about.md) |
 | 设置文章列表、归档、分类和标签 | [文章列表](pages/pages/posts.md)、[归档页](pages/pages/archive.md)、[分类页](pages/pages/categories.md)、[标签页](pages/pages/tags.md) |
@@ -31,4 +32,4 @@
 
 ## 查看效果
 
-[功能演示入口](/posts/features/)汇总了实际效果，每篇演示附有对应写法。文档站独立维护，主题使用者按教程安装主题即可。
+查看演示站的 [首页](/) 和 [文章列表](/posts/)。配置与写法见各篇教程，首页文档卡片的设置见 [外链卡片](pages/writing/external.md)。

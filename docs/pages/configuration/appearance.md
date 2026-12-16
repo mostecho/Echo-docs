@@ -56,8 +56,8 @@ language: true,  // 简体、繁体、English，翻译内建界面文字
 enable: true,
 id: 'welcome-2026', // 更换 id 后，关闭过的读者会重新看到
 text: '欢迎使用 Echo。',
-link: '/posts/features/', // 空字符串隐藏链接
-linkText: '查看演示',
+link: '/posts/writing/', // 空字符串隐藏链接
+linkText: '写作教程',
 dismissible: true,
 ```
 

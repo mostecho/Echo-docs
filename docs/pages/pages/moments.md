@@ -33,7 +33,7 @@ date: 2026-12-16
 mood: 晴
 location: 书桌前
 images: [/demo/coast.webp, /demo/night.webp]
-link: /posts/features/
+link: /posts/writing/
 comment: true
 ---
 今天整理了第一篇文章，也给博客加上了相册。
