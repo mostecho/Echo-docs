@@ -4,14 +4,15 @@
 
 ## 找到正文和附件
 
-| 手头已有的内容 | 在 Echo 中怎么处理 |
-| --- | --- |
-| Markdown 文件 | 复制正文和头部字段。若日期只写在文件名里，补到 `date`。 |
-| MDX 文件 | 检查 `import` 引用的组件和样式。需要保留的文件一起迁移。 |
-| TOML 或 JSON 格式的文章头部 | 整理成两个 `---` 包起来的 YAML，按 [字段转换](../writing/compatibility.md) 检查字段。 |
-| 后台文章和媒体 | 先导出或转换成 Markdown，再整理图片、附件和草稿状态。 |
+| 旧站使用的框架或平台 | 去哪里找 | 迁移时检查 |
+| --- | --- | --- |
+| Hexo | 文章在 `source/_posts/`，草稿在 `source/_drafts/`，图片可能在 `source/` 或文章的同名目录 | 把标签插件语法改成 Markdown 或 Echo 组件。旧链接用到 `abbrlink` 时，可按 [字段转换](../writing/compatibility.md) 保留编号。 |
+| Astro | 常见于 `src/content/`。自定义目录看内容集合的加载配置，静态文件通常在 `public/` | MDX 中需要保留的 `import`、组件和样式一起迁移，或用 Echo 的组件替换。 |
+| Hugo | 正文通常在 `content/`，图片可能和文章同目录，也可能在 `static/` | 将 TOML 或 JSON 文章头部转为 YAML，改写短代码和图片路径。 |
+| Jekyll | 文章通常在 `_posts/`，图片和附件常放在 `assets/` | 日期只写在文件名时，补到 `date`。将正文里的 Liquid 标签改成 Markdown 链接或对应组件。 |
+| WordPress | 后台 **工具 → 导出**，图片和附件另行备份 | 将导出的 XML 转成 Markdown，核对图片地址、分类和草稿状态。 |
 
-复制文章到 `src/content/posts/`，正文使用 `.md` 或 `.mdx`。待整理的草稿用 `draft: true`，私密原文留在私有备份中。每篇至少填写 `title` 和 `date`（也可用 `published`）。分类、封面、置顶等按 [字段转换](../writing/compatibility.md) 核对。
+如果手上已经有 Markdown 或 MDX 文件，直接复制到 `src/content/posts/`。待整理的草稿用 `draft: true`，私密原文留在私有备份中。每篇至少填写 `title` 和 `date`（也可用 `published`）。分类、封面、置顶等按 [字段转换](../writing/compatibility.md) 核对。
 
 ## 修改图片和站内链接
 
