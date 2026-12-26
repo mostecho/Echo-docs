@@ -6,3 +6,9 @@ export function renderDocs(options?: {
   demoUrl?: string;
   local?: boolean;
 }): Promise<string>;
+export function buildSearch(siteUrl: string): Promise<{
+  title: string;
+  group: string;
+  href: string;
+  sections: { heading: string; anchor: string; text: string }[];
+}[]>;

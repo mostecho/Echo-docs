@@ -1,6 +1,6 @@
 # 迁移博客
 
-先备份旧站的文章、图片、附件和评论数据，并从旧站 sitemap 或文章列表保存一份公开网址。按 [安装](install.md) 获取 `Echo-demo` 源码，先挑一两篇有图片、站内链接或评论的文章验证。
+先备份旧站的文章、图片、附件和评论数据，并从旧站 sitemap 或文章列表保存一份公开网址。按 [安装](install.md) 从 `Echo-demo` 创建独立的新站目录，先挑一两篇有图片、站内链接或评论的文章验证。
 
 ## 找到正文和附件
 
@@ -16,15 +16,15 @@
 
 ## 修改图片和站内链接
 
-复制图片和附件到 `public/`。下面用 `Echo-demo` 中可直接访问的封面和文章演示写法。发布到 GitHub Pages 仓库子目录时，主题会自动给这些站内路径加上仓库前缀。
+复制图片和附件到 `public/`。下面用一张自己的照片和一篇已迁移的文章演示写法。发布到 GitHub Pages 仓库子目录时，主题会自动给这些站内路径加上仓库前缀。
 
 ```markdown {1-3}
-![海岸](/demo/coast.webp)
+![海岸](/images/coast.webp)
 [下载记录](/files/first-post/notes.pdf)
 [查看写作示例](/posts/writing/#文字与清单)
 ```
 
-上例图片对应 `Echo-demo` 的 `public/demo/coast.webp`。自己的附件放到 `public/files/first-post/notes.pdf` 后，才能用上面的下载地址。链接需匹配文件名的大小写，文章锚点要按新页面的标题核对。原站的专用语法可改用普通 Markdown 或 [Echo 文章组件](../widgets/blocks.md)。在 [演示文章](/posts/writing/#文字与清单)可以查看标题锚点的实际效果。
+上例图片需要放到新站的 `public/images/coast.webp`。文章链接也要换成迁移后实际存在的路径与标题。自己的附件放到 `public/files/first-post/notes.pdf` 后，才能用上面的下载地址。链接需匹配文件名的大小写，文章锚点要按新页面的标题核对。原站的专用语法可改用普通 Markdown 或 [Echo 文章组件](../widgets/blocks.md)。在 [演示文章](/posts/writing/#文字与清单)可以查看标题锚点的实际效果。
 
 ## 重新填写站点配置
 

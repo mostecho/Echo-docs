@@ -7,12 +7,18 @@ Echo 主题的独立文档站，使用 Astro 生成静态页面。配置示例�
 需要 Node.js 22.23.4 或更高版本。
 
 ```bash
-npm ci
+npm install
 npm run dev
 # 打开 http://localhost:4332/
 ```
 
-文档内容在 `docs/`，栏目和顺序在 `scripts/docs.mjs` 的 `docGroups`，页面样式在 `docs/template.html`。
+也可以在全新检出的目录使用 pnpm 11，依次运行 `pnpm install`、`pnpm run dev`。构建用 `pnpm run build`。文档仓库 CI 使用 npm，请保留 `package-lock.json`，无需提交本地生成的 pnpm 锁文件。
+
+开发和预览默认使用 4332 端口。需要临时换端口时，运行 `npm run dev -- --port 4401`，或在构建后运行 `npm run preview -- --port 4401`。
+
+文档内容在 `docs/`，栏目和顺序在 `scripts/docs.mjs` 的 `docGroups`，布局在 `docs/template.html`，页面样式与交互在 `public/guide.css` 和 `public/guide.js`，搜索索引由 `src/pages/search.json.js` 按小节生成。
+
+用 `npm test` 单独检查文档渲染，`npm run build` 会依次执行测试、静态构建和链接检查。若本地依赖损坏，请保留 `package-lock.json` 并运行 `npm ci` 重新安装。
 
 ## 地址配置
 
@@ -21,7 +27,7 @@ npm run dev
 ```dotenv
 # 本地开发时 SITE_URL 可留空，正式构建时填写文档站地址
 SITE_URL=https://your-name.github.io/echo-docs/
-# 文档里的“查看演示站”和效果链接会跳到此地址
+# 文章和页面的实演链接会跳到此地址
 DEMO_URL=https://your-name.github.io/echo/
 ```
 
@@ -46,3 +52,7 @@ npm run preview
 ```
 
 主题源码单独维护。更新配置字段时，同步修改这里的配置示例和注意事项。
+
+## 联合检查博客示例
+
+如果同级的 Echo-demo 已完成构建并生成安装下载文件，可在文档站构建时设置 `DEMO_DIST=../Echo-demo/dist`。例如在 macOS 或 Linux 上运行 `DEMO_DIST=../Echo-demo/dist npm run build`，会额外核对文章地址、图片路径、下载文件及章节锚点。仅维护文档时可以省略这个变量。

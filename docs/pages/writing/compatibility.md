@@ -1,5 +1,7 @@
 # 字段转换
 
+迁移文章时也要迁移封面。下方的 `/images/arcade.webp` 对应新站的 `public/images/arcade.webp`，可替换成自己的图片。
+
 现有 Markdown / MDX 文章可复制到 `src/content/posts/`。先检查头部字段，再处理正文中原主题的专用语法。
 
 ## 字段优先级
@@ -24,7 +26,7 @@
 title: 字段迁移示例
 published: 2026-12-16
 lastmod: 2026-12-17
-image: /demo/arcade.webp
+image: /images/arcade.webp
 categories: [前端, Astro]
 sticky: 3
 comments: false
@@ -39,7 +41,7 @@ abbrlink: 10086
 title: 字段迁移示例
 date: 2026-12-16
 updated: 2026-12-17
-cover: /demo/arcade.webp
+cover: /images/arcade.webp
 category: 前端
 tags: [Astro]       # 手动保留旧站的第二分类
 pinned: true

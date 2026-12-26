@@ -5,8 +5,13 @@ import { docPages } from './docs.mjs';
 import { demoUrl, siteUrl } from './settings.mjs';
 
 const site = new URL(siteUrl);
+const demo = new URL(demoUrl);
+const demoDist = process.env.DEMO_DIST;
+const targets = new Set();
 const isFile = path => existsSync(path) && statSync(path).isFile();
 let links = 0;
+const index = JSON.parse(readFileSync('dist/search.json', 'utf8'));
+assert.equal(index.length, docPages.length);
 
 for (const page of docPages) {
   const route = page.id === 'index' ? '' : page.id + '/';
@@ -14,17 +19,26 @@ for (const page of docPages) {
   const html = readFileSync(join('dist', route, 'index.html'), 'utf8');
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), page.id + ' canonical');
   assert.ok(html.includes('aria-current="page"'), page.id + ' active navigation');
-  assert.ok(html.includes(`class="site-link" href="${demoUrl}"`), page.id + ' demo link');
-
-  const search = JSON.parse(html.match(/id="search-data">([^<]*)</)[1]);
-  assert.equal(search.length, docPages.length, page.id + ' search data');
-  for (const entry of search) {
-    assert.ok(entry.href.startsWith(site.pathname), 'search path ' + entry.href);
+  assert.ok(!html.includes('class="site-link"') && !html.includes('id="search-data"'));
+  assert.ok(html.includes(`data-index="${site.pathname}search.json"`));
+  const record = index.find(entry => entry.href === url.pathname);
+  assert.equal(record?.title, page.title, page.id + ' search result');
+  for (const { anchor } of record.sections) {
+    if (anchor) assert.ok(html.includes(`id="${anchor}"`), page.id + ' search anchor ' + anchor);
   }
 
   for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const target = new URL(href.replaceAll('&amp;', '&'), url);
-    if (target.href.startsWith(demoUrl)) continue;
+    if (target.href.startsWith(demoUrl)) {
+      if (demoDist && !targets.has(target.href)) {
+        const path = join(demoDist, decodeURIComponent(target.pathname.slice(demo.pathname.length)));
+        const file = isFile(path) ? path : join(path, 'index.html');
+        assert.ok(isFile(file), page.id + ' missing demo target ' + href);
+        if (target.hash) assert.ok(readFileSync(file, 'utf8').includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), page.id + ' missing demo anchor ' + href);
+        targets.add(target.href);
+      }
+      continue;
+    }
     if (target.origin !== site.origin) continue;
     assert.ok(target.pathname.startsWith(site.pathname), page.id + ' path ' + href);
     const path = join('dist', decodeURIComponent(target.pathname.slice(site.pathname.length)));
@@ -39,3 +53,4 @@ for (const page of docPages) {
 }
 
 console.log(`Checked ${docPages.length} documentation pages and ${links} internal links at ${siteUrl}.`);
+if (demoDist) console.log('Checked ' + targets.size + ' distinct demo targets.');

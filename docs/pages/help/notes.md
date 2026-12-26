@@ -43,11 +43,11 @@ npm ci
 # 在当前系统重新安装依赖
 
 npm run verify
-npm run test:content
-# 依次执行，开发服务器与内容集成测试避免同时操作 .astro/
 ```
 
-图库原图需运行 `npm run images` 更新衍生图和清单。图片说明可编辑，脚本生成字段需保留。
+pnpm 站点在新系统依次运行 `pnpm install --frozen-lockfile` 和 `pnpm run verify`。不要跨系统复制 `node_modules/`。
+
+图库原图需运行 `node scripts/optimize-images.mjs` 更新衍生图和清单。图片说明可编辑，脚本生成字段需保留。
 
 ## 服务与数据
 

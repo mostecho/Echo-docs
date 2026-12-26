@@ -1,8 +1,19 @@
 # 自定义侧栏
 
+## 关闭侧栏的两组推荐
+
+演示站和 0.1.5 起的新站已经默认关闭。已有博客在配置面板的文章设置里清空推荐文章，把最近更新数量设为 `0`。也可以直接修改 `src/data/article.ts` 中 `articleConfig.sidebar` 内的两个字段，保留其余配置。
+
+```ts
+featured: [] as string[],
+recentLimit: 0,
+```
+
+若某一篇仍有推荐，检查它的 Front Matter 是否单独写了 `sidebarPosts`。删除该字段即可跟随全站设置。请保留 `aside: true` 和 `toc: true` 或使用它们的默认值，这样仍能看到目录。文末相关文章由 `articleConfig.related` 控制，404 页的列表在 `src/data/404.ts` 中设置。
+
 ## 给所有文章推荐入门教程
 
-修改 `src/data/article.ts` 中 `sidebar`。
+以下示例重新启用推荐并展示三篇最近更新。请把演示文章标识换成本站的文章标识，合并到 `src/data/article.ts` 的 `sidebar` 中。
 
 ```ts {4-5}
 sidebar: {
@@ -65,7 +76,7 @@ import { sitePath } from '../lib/paths';
 <section class="glass focus-dim p-5" aria-label="我的近况">
   <h2 class="mb-3 text-sm font-semibold">我的近况</h2>
   <img
-    src={sitePath('/demo/coast.webp')}
+    src={sitePath('/images/coast.webp')}
     alt="最近拍摄的海岸"
     class="mb-3 aspect-video w-full rounded-xl object-cover"
     loading="lazy"
@@ -83,7 +94,7 @@ import { sitePath } from '../lib/paths';
 import MySidebar from '../../components/MySidebar.astro';
 ```
 
-找到现有的 `<aside … data-post-sidebar>`，在它的开始标签之后插入一行。
+找到带 `data-post-sidebar` 的 `<aside>`，在目录的 `{toc.length > 0 && (…)}` 之后插入一行。
 
 ```astro
 <MySidebar />

@@ -1,10 +1,12 @@
 # 图库页
 
+0.1.4 起新建的空白博客默认关闭这一页。填好内容后，在 `src/data/gallery.ts` 中将 `galleryConfig.enable` 改为 `true`，再检查导航与页面。
+
 ## 添加照片
 
 ```bash
 # 将 jpg / jpeg / png / webp / gif 放入 assets/gallery-originals/
-npm run images
+node scripts/optimize-images.mjs
 # 生成 public/photos/ 下三档 WebP 和 src/data/photos.json
 ```
 

@@ -12,4 +12,4 @@ function siteURL(value, fallback, name) {
 }
 
 export const siteUrl = siteURL(process.env.SITE_URL, 'http://localhost:4332/', 'SITE_URL');
-export const demoUrl = siteURL(process.env.DEMO_URL, 'http://localhost:4331/', 'DEMO_URL');
+export const demoUrl = siteURL(process.env.DEMO_URL, 'https://mostecho.github.io/Echo-demo/', 'DEMO_URL');

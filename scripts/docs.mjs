@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { posix } from 'node:path';
-import { unified } from '@astrojs/markdown-remark';
+import { satteri } from '@astrojs/markdown-satteri';
 
 export const docGroups = [
   ['开始使用', [
@@ -8,13 +8,28 @@ export const docGroups = [
     ['getting-started/install', 'pages/getting-started/install.md', '安装'],
     ['getting-started/first-blog', 'pages/getting-started/first-blog.md', '第一次建站'],
     ['getting-started/migrate', 'pages/getting-started/migrate.md', '迁移博客'],
+    ['getting-started/upgrade', 'pages/getting-started/upgrade.md', '升级与回退'],
     ['getting-started/files', 'pages/getting-started/files.md', '目录结构'],
   ]],
   ['站点配置', [
+    ['configuration/panel', 'pages/configuration/panel.md', '配置面板'],
     ['configuration/site', 'pages/configuration/site.md', '站点信息'],
     ['configuration/appearance', 'pages/configuration/appearance.md', '外观'],
     ['configuration/navigation', 'pages/configuration/navigation.md', '导航'],
     ['configuration/footer', 'pages/configuration/footer.md', '页脚'],
+  ]],
+  ['文章编写', [
+    ['writing/create', 'pages/writing/create.md', '新建文章'],
+    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
+    ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
+    ['writing/external', 'pages/writing/external.md', '外链卡片'],
+    ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
+  ]],
+  ['文章组件', [
+    ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
+    ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
+    ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
+    ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
   ]],
   ['页面配置', [
     ['pages/home', 'pages/pages/home.md', '首页'],
@@ -32,19 +47,6 @@ export const docGroups = [
     ['pages/tools', 'pages/pages/tools.md', '工具页'],
     ['pages/timeline', 'pages/pages/timeline.md', '时间轴'],
     ['pages/404', 'pages/pages/404.md', '404 页'],
-  ]],
-  ['文章编写', [
-    ['writing/create', 'pages/writing/create.md', '新建文章'],
-    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
-    ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
-    ['writing/external', 'pages/writing/external.md', '外链卡片'],
-    ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
-  ]],
-  ['文章组件', [
-    ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
-    ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
-    ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
-    ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
   ]],
   ['服务接入', [
     ['services/search', 'pages/services/search.md', '搜索'],
@@ -87,7 +89,7 @@ function highlightedLines() {
 }
 
 function getRenderer() {
-  renderer ??= unified({ smartypants: false }).createRenderer({
+  renderer ??= satteri({ features: { smartPunctuation: false } }).createRenderer({
     syntaxHighlight: 'shiki',
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark-dimmed' },
@@ -98,7 +100,14 @@ function getRenderer() {
   return renderer;
 }
 
-async function loadDocs() {
+let builtPages;
+function loadDocs() {
+  // A static build renders every route from the same source snapshot.
+  if (import.meta.env?.PROD) return builtPages ??= readDocs();
+  return readDocs();
+}
+
+async function readDocs() {
   const sources = await Promise.all(docPages.map(async page =>
     ({ ...page, source: await readFile('docs/' + page.file, 'utf8') })
   ));
@@ -126,7 +135,7 @@ async function loadDocs() {
   return value;
 }
 
-export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = 'http://localhost:4331/', local = false } = {}) {
+export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = 'https://mostecho.github.io/Echo-demo/', local = false } = {}) {
   const pages = await loadDocs();
   const index = pages.findIndex(page => page.id === id);
   if (index < 0) throw new Error('找不到文档页面 ' + id);
@@ -157,11 +166,9 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     ? '<a href="' + hrefFor(entry.id) + '"><span>' + (i ? '下一页' : '上一页') + '</span>' + escape(entry.title) + '</a>'
     : '<span></span>'
   ).join('');
-  const search = pages.map(entry => ({
-    title: entry.title, group: entry.group, href: hrefFor(entry.id),
-    text: entry.source.slice(0, 25000),
-  }));
   const metadata = [
+    '<link rel="stylesheet" href="' + new URL('guide.css', origin).pathname + '">',
+    '<script defer src="' + new URL('guide.js', origin).pathname + '"></script>',
     '<meta name="description" content="' + escape(page.title + ' · Echo 主题使用教程') + '">',
     '<link rel="icon" href="' + new URL('favicon.svg', origin).pathname + '">',
     '<link rel="canonical" href="' + new URL(pagePath(id), origin).href + '">',
@@ -171,8 +178,32 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     title: escape(page.title + ' · Echo 文档'),
     metadata, brand: hrefFor('index'), navigation: nav, outline, guide: code, adjacent,
     group: escape(page.group),
-    'site-link': '<a class="site-link" href="' + escape(demo.href) + '">' + (demo.hostname === 'localhost' ? '本地演示 ↗' : '查看演示站 ↗') + '</a>',
-    'search-data': '<script type="application/json" id="search-data">' + JSON.stringify(search).replaceAll('<', '\\u003c') + '</script>',
+    'search-url': new URL('search.json', origin).pathname,
+    'mobile-outline': outline ? '<details class="mobile-outline"><summary>本页内容</summary><nav aria-label="本页内容">' + outline + '</nav></details>' : '',
   };
   return template.replace(/<!-- ([\w-]+) -->/g, (match, name) => slots[name] ?? match);
+}
+
+// Index the actual rendered sections. Headings inside fenced examples must never
+// become navigation targets, and code examples should be searchable as text.
+function plain(html) {
+  const entities = { amp: '&', quot: '"', lt: '<', gt: '>', apos: "'", '#39': "'" };
+  return html.replace(/<\/(?:p|li|td|th|pre|h[1-6])>/g, ' ')
+    .replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, key) => entities[key])
+    .replace(/\s+/g, ' ').trim();
+}
+
+export async function buildSearch(siteUrl) {
+  const pages = await loadDocs();
+  return pages.map(({ id, title, group, code }) => {
+    const sections = code.split(/(?=<h[23] id=")/).map(part => {
+      const match = part.match(/^<h[23] id="([^"]+)">([\s\S]+?)<\/h[23]>/);
+      return {
+        anchor: match?.[1] ?? '',
+        heading: match ? plain(match[2]) : '',
+        text: plain(part.slice(match?.[0].length ?? 0)),
+      };
+    });
+    return { title, group, href: new URL(pagePath(id), siteUrl).pathname, sections };
+  });
 }

@@ -9,31 +9,32 @@ SITE_URL=https://your-domain.com/
 
 ```bash
 npm ci
-npm run build
+npm run verify:production
 # 发布 dist/ 目录
+```
+
+使用 pnpm 11 时，先在本地运行 `pnpm install` 并提交锁文件。在平台上配置以下安装与构建命令，发布目录仍为 `dist/`。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run verify:production
 ```
 
 正式构建要求有效公开网址，拒绝 localhost、IP 和占位域名。Netlify、Vercel 等平台设置构建命令 `npm run build`、输出目录 `dist`，并配置 `SITE_URL`。
 
+构建会先在临时目录生成并检查页面、站内资源、RSS 和搜索。检查通过才替换原有 `dist/`。如果构建命令失败，旧目录可能仍能打开，请以退出状态为准。启用站点地图时使用字面量 `seoConfig.sitemap.enable: true`，关闭时用 `false`。
+
 ## 本地预览构建
 
 ```bash
-npm run build:preview
+npm run build -- --local
 npm run preview
 ```
 
 预览构建带 `noindex`，`robots.txt` 禁止抓取且无 Sitemap。上线时重新运行正式构建。
 
-
 ## 更新主题
 
-每次创建博客都会复制一份主题源码。更新时先提交或备份自己的文章、说说、`src/config.ts`、`src/data/`、`src/styles/custom.css`、`public/`、图库原图和本地环境配置。然后在新目录获取新版主题，对照变更合并代码和依赖锁文件。自定义过的源码也需要一起对照。
+将可信新版解压到旧站旁边，在旧博客根目录运行 `node scripts/upgrade.mjs ../echo-theme` 预检。确认后再使用 `--apply`。完整操作、0.1.0 的首次升级、冲突处理和回退见[升级与回退](../getting-started/upgrade.md)。
 
-```bash
-npm ci
-npm run images # 变更图库原图后运行
-npm run verify
-```
-
-先在本地检查首页、文章和自定义页面，再提交并部署。若升级修改了已有网址，按 [旧链接](old-links.md) 处理。
-
+升级不会覆盖部署工作流、环境文件和托管平台配置。对照新版发行说明单独核对这些选项。先在本地检查首页、文章和自定义页面，再提交并部署。若升级修改了已有网址，按[旧链接](old-links.md)处理。

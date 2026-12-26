@@ -1,5 +1,7 @@
 # 说说页
 
+新站的说说目录为空。可以从一条纯文字记录开始，等图片放进 `public/images/` 后再填 `images`。`link` 要指向已经发布的文章。
+
 ## 页面设置
 
 修改 `src/data/moments.ts` 中的同名对象，保留文件已有的导入。
@@ -32,8 +34,8 @@ export const momentsConfig = {
 date: 2026-12-16
 mood: 晴
 location: 书桌前
-images: [/demo/coast.webp, /demo/night.webp]
-link: /posts/writing/
+# images: [/images/coast.webp, /images/night.webp]  # 放好图片后去掉行首的 #
+# link: /posts/hello/  # 文章发布后再添加
 comment: true
 ---
 今天整理了第一篇文章，也给博客加上了相册。
@@ -67,7 +69,7 @@ music:
   name: 我的录音
   artist: Echo
   url: /audio/note.mp3       # 对应 public/audio/note.mp3
-  cover: /demo/vinyl.webp    # 可省略
+  cover: /images/vinyl.webp    # 可省略
 ```
 
 回复需同时开启全局 Twikoo、`replies.enable` 和单条 `comment`。日期显示采用 UTC，含时区的时间可能跨日，详见 [注意事项](../help/notes.md)。

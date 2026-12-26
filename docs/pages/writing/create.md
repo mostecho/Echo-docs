@@ -1,5 +1,7 @@
 # 新建文章
 
+如果刚刚[安装完主题](../getting-started/install.md)，请在自己的博客目录执行命令，例如 `my-blog`。演示仓库和独立站点各有自己的文章目录。
+
 ## 创建文件
 
 ```bash
@@ -12,6 +14,30 @@ npm run new-post -- component-demo --title "组件示例" --mdx --draft
 
 也可手动在 `src/content/posts/` 下创建 `.md` 或 `.mdx`。头部两个 `---` 之间是 Front Matter。
 
+## 发第一篇时只填这些
+
+下面这份可以直接放进空白的 `hello.md`。如果文件由命令生成，请替换原有内容，避免出现两套头部。日期换成你的实际发布日期。
+
+```markdown
+---
+title: "周六的散步"
+date: 2026-12-16
+category: 生活
+tags: [散步, 摄影]
+description: 从图书馆走到河边的一小时。
+---
+
+## 从图书馆出发
+
+今天带了一台旧相机。
+```
+
+在浏览器打开 `/posts/hello/`。想保留这个地址时，直接改 `title`，保留文件名。标题里有英文冒号和空格时建议包一对英文引号。分类填一个名字，多个标签用英文逗号分隔。
+
+## 添加照片
+
+把照片放在 `public/images/hello/river.webp`。正文空一行后写 `![傍晚的河边](/images/hello/river.webp)`。想让它同时成为封面，在文章头部结束标记（第二个 `---`）之前增加 `cover: /images/hello/river.webp`。路径从 `/` 开始，省略 `public` 和仓库名。
+
 ## 完整字段示例
 
 ```yaml {2-3,5}
@@ -23,7 +49,7 @@ slug: first-post            # 地址 /posts/first-post/，省略用文件路径
 description: 介绍这篇文章。  # 列表、搜索和分享摘要
 category: 随笔              # 单个主分类，默认“未分类”
 tags: [Astro, 学习]          # 多个标签，默认 []
-cover: /demo/coast.webp      # public 下的图片或完整网址，省略自动生成封面
+# cover: /images/coast.webp      # public 下的图片或完整网址，省略自动生成封面
 lang: zh-CN                 # 本篇 HTML 语言，省略沿用站点
 series: 建站入门            # 同名文章组成系列
 seriesOrder: 1              # 系列顺序，数字小的先显示
@@ -39,7 +65,7 @@ encrypted: false            # 加密正文，开启时还需 password
 toc: true                   # 本篇目录，还需全局开启
 comment: true               # 本篇评论，还需接入 Twikoo
 aside: true                 # 文章侧栏
-sidebarPosts: [image-pipeline, publish]    # 覆盖全站推荐，省略沿用全站，[] 隐藏
+# sidebarPosts: [hello, notes] # 可选，填本站文章标识。省略沿用全站，[] 隐藏
 copyright: true             # 本篇版权声明
 random: true                # 是否参加随机文章
 ---

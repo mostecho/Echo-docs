@@ -12,6 +12,8 @@ export const categoriesConfig = {
   title: '分类',
   description: '按主题浏览文章。',
   icon: 'folder' as IconKey,
+  compactAfter: 6, // 超过此数量时切换为紧凑目录，0 始终紧凑
+  featuredLimit: 3, // 紧凑目录的大卡片数量
   previewLimit: 3, // 每张分类卡片列出几篇最新文章
 };
 ```

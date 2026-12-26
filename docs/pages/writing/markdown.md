@@ -1,5 +1,7 @@
 # Markdown 与 MDX
 
+先按[新建文章](create.md)准备一个 Markdown 文件。示例中的站内链接和图片需要替换成自己的内容。想直接试用折叠、标签页和图表，可以打开[外挂标签实演](/posts/components/)。
+
 ## Markdown 基础
 
 ```markdown
@@ -21,14 +23,14 @@
 - [ ] 待完成
 
 [站内文章](/posts/writing/)
-![图片说明](/demo/coast.webp)
+![图片说明](/images/coast.webp)
 
 | 字段 | 含义 |
 | --- | --- |
 | title | 文章标题 |
 ```
 
-二、三级标题生成文章目录。`public/demo/coast.webp` 对应正文中的 `/demo/coast.webp`，点击图片可打开灯箱。
+二、三级标题生成文章目录。`public/images/coast.webp` 对应正文中的 `/images/coast.webp`，点击图片可打开灯箱。
 
 ## 代码块
 

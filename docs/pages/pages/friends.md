@@ -1,5 +1,7 @@
 # 友链页
 
+0.1.4 起新建的空白博客默认关闭这一页。填好内容后，在 `src/data/friends.ts` 中将 `friendsConfig.enable` 改为 `true`，再检查导航与页面。
+
 ## 完整配置
 
 修改 `src/data/friends.ts` 中的同名对象和数组，保留文件已有的导入和类型定义。

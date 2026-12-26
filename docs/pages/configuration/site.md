@@ -23,6 +23,8 @@ PUBLIC_BLOG_TITLE=Echo
 # PUBLIC_BLOG_TITLE 优先于 title 的默认字符串
 ```
 
+站点简介也是 RSS 摘要。留空时先使用作者简介，再使用站点副标题。页面摘要和导航图标的优先次序见[设置影响范围](panel.md#这些设置会影响哪里)。
+
 ## 作者资料
 
 ```ts {2-4}
@@ -34,7 +36,7 @@ techStack: ['Astro', '摄影', '阅读'], // [] 隐藏首页胶囊
 location: '',                       // 供自定义组件读取
 motto: '慢慢写，认真记录。',         // 关于页姓名下方文字
 social: [
-  { name: 'GitHub', href: 'https://github.com/mostecho/Echo-demo', icon: 'github' },
+  // { name: 'GitHub', href: 'https://github.com/your-name', icon: 'github' },
   // { name: '邮件', href: 'mailto:you@example.com', icon: 'mail' },
   { name: 'RSS', href: '/rss.xml', icon: 'rss', rail: true },
 ],
@@ -42,6 +44,6 @@ social: [
 
 社交链接显示在首页作者卡和关于页，`rail: true` 同时显示在导航栏。`location` 目前只提供数据。
 
-演示站的 GitHub 图标链接到主题仓库。创建自己的博客后，可以把这条链接的 `href` 换成你的 GitHub 主页或自己的项目地址。
+独立新站默认只保留 RSS。要显示 GitHub 图标，去掉示例这一行开头的 `//`，把 `your-name` 换成自己的账号。头像文件未放入 `public/` 时，将 `avatar` 设为 `''`。
 
 查看 [首页](/) 和 [关于页](/about/)。技能、经历、人格卡见 [关于页配置](../pages/about.md)。

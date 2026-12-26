@@ -49,4 +49,4 @@ tools: {
 'calendar' | 'compass' | 'code' | 'heart' | 'coffee' | 'star'
 ```
 
-自定义图标需在 `src/components/react/Icon.tsx` 实现，并更新 `IconKey` 类型。
+0.1.9 起，博客和配置面板共用 `src/lib/lucide.mjs` 的 `glyphs`。新增线条图标时，把对应的名称加入 `IconKey`，再在 `glyphs` 中添加同名的图形。品牌图标放在 `src/lib/brand-icons.mjs`，由 `src/components/react/Icon.tsx` 和 `scripts/settings/symbols.mjs` 分别用于页面与配置面板。修改主题文件后请保留自定义补丁，升级前先预检。

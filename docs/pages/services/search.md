@@ -9,11 +9,15 @@ enable: true,
 provider: env('PUBLIC_SEARCH_PROVIDER', 'local'),
 hotkey: true,     // Ctrl/⌘ + K 或 / 唤起
 limit: 8,         // 最多显示结果数
+initialLimit: 6,  // 未输入关键词时的本地推荐条数，0 隐藏
+timeoutSeconds: 12, // 请求超时秒数，1–60
 indexChars: 8000, // 每篇写入搜索索引的正文字符上限
 moments: true,    // 索引说说
 ```
 
-隐藏和草稿文章不进入正式索引，加密文章只提供公开信息。
+隐藏和草稿文章不进入正式索引，加密文章只提供公开信息。正文索引字数填 0 时，标题、分类、标签和公开摘要等信息仍可参与搜索。若要避免收录，请检查内容的可见性设置。
+
+只想隐藏导航搜索按钮时关闭 `navConfig.tools.search`。快捷键由 `searchConfig.hotkey` 控制。关闭 `searchConfig.enable` 才会一并停用搜索功能。
 
 ## 本地搜索
 
@@ -29,7 +33,7 @@ PUBLIC_SEARCH_PROVIDER=local
 PUBLIC_SEARCH_PROVIDER=pagefind
 ```
 
-正式构建自动生成分片索引，并移除 `search.json`。开发模式使用本地搜索，可用 `npm run build:preview` 后预览构建验证 Pagefind。
+正式构建自动生成分片索引，并移除 `search.json`。开发模式使用本地搜索，可用 `npm run build -- --local` 后预览构建验证 Pagefind。
 
 ## Algolia
 
@@ -47,7 +51,7 @@ SITE_URL=https://your-name.github.io/echo/
 ```
 
 ```bash
-npm run search:sync
+node scripts/sync-algolia.mjs
 # 构建最新索引并替换目标 Algolia 索引全部记录
 ```
 

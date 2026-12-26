@@ -1,6 +1,14 @@
 # 文章页
 
-修改 `src/data/article.ts` 中的同名对象。
+修改 `src/data/article.ts` 中的 `articleConfig`。演示站和 0.1.5 起的新站默认关闭侧栏的推荐阅读与最近更新。需要重新启用时，参照[自定义侧栏](../customization/sidebar.md)。
+
+## 让目录出现在文章开头
+
+正文使用 `##` 或 `###` 标题时，目录在桌面端排在侧栏第一位，随阅读保持可见。窄屏上排在正文前。点目录标题可以收起和展开，目录较长时可在其中单独滚动。手机上点章节名会直接定位到标题，顶部留出导航栏的空间。
+
+如果没有目录，请检查全站 `toc` 和单篇文章的 `toc`、`aside`。`tocDepth: 2` 只收录二级标题，`tocDepth: 3` 同时收录三级标题。加密文章不展示目录。
+
+面板把文章设置分成头图、作者与推荐、目录与阅读工具、延伸阅读、过时提醒与版权。专注阅读入口在文章信息卡中。关闭该卡片后，专注阅读的设置仍会保留。404 页的推荐标题和数量[单独设置](404.md)。
 
 ## 完整配置
 
@@ -21,8 +29,10 @@ export const articleConfig = {
     author: true,
     info: true,
     featuredTitle: '推荐阅读',
-    featured: ['image-pipeline', 'publish'], // 填 /posts/ 后面的 slug
-    recentLimit: 4,                         // 0 隐藏最近更新
+    featured: [] as string[], // 如 ['hello']，填 /posts/ 后面的 slug
+    recentTitle: '最近更新',
+    tocDepth: 3 as 2 | 3, // 2 只显示二级标题
+    recentLimit: 0,       // 改为正数开启最近更新
   },
 
   copyright: {
