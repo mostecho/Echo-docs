@@ -1,10 +1,8 @@
 # 工具页
 
-工具页按分组展示你收藏的站点。新站默认关闭，在 `src/data/tools.ts` 中将 `toolsConfig.enable` 改为 `true` 后，访问 `/tools/` 查看效果。
+`/tools/` 默认关闭。按分组展示收藏的站点。配置文件为 `src/data/tools.ts`。
 
 ## 完整配置
-
-修改已有的对象和数组，保留文件顶部的导入和类型定义。
 
 ```ts {14-19}
 export const toolsConfig = {

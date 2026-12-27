@@ -33,7 +33,7 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     }
     assert.ok(index.includes(`href="${base}writing/external/"`));
     assert.ok(index.includes(`href="${base}getting-started/first-blog/"`));
-    assert.ok(index.includes(`href="${base}getting-started/migrate/"`));
+    assert.ok(index.includes(`href="${base}configuration/fields/"`));
     const edit = 'href="https://github.com/mostecho/Echo-docs/edit/main/docs/guide.md"';
     assert.ok(index.includes(edit));
     assert.doesNotMatch(index.replace(edit, ''), /href="[^"]*\.md(?:#|")/);
@@ -56,15 +56,17 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.match(external, /class="line highlighted"/);
     assert.ok(external.includes(`href="${base}writing/create/"`));
     assert.ok(search.find(page => page.title === '外链卡片').text.includes('external:'));
-    assert.ok(search.find(page => page.title === '迁移博客').text.includes('Echo-demo'));
+    assert.ok(search.find(page => page.title === '环境变量').text.includes('PUBLIC_BLOG_THEME'));
   }
 });
 
-test('the quick start and install guide use the same official installer for npm and pnpm', async () => {
+test('installation uses a versioned cache key for npm and pnpm', async () => {
   const home = await readFile('docs/guide.md', 'utf8');
   const guide = await readFile('docs/pages/getting-started/install.md', 'utf8');
-  const command = 'npx https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz init my-blog';
-  assert.ok(home.includes(command));
+  const version = guide.match(/create-astro-echo\.tgz\?v=(\d+\.\d+\.\d+)"/)?.[1];
+  assert.ok(version);
+  const command = `npx "https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz?v=${version}" init my-blog`;
+  assert.ok(home.includes('pages/getting-started/install.md'));
   for (const pm of ['npm', 'pnpm']) {
     const option = pm === 'npm' ? '' : ' --pm pnpm';
     assert.ok(guide.includes(`${command}${option}\ncd my-blog\n${pm} run dev`));
@@ -79,27 +81,34 @@ test('guide previews and command selectors work at a deployment subpath', async 
   }
   assert.ok(html.includes('src="/notes/previews/home.jpg"'));
   assert.doesNotMatch(html, /<!-- preview -->|<iframe/);
-  for (const page of ['index', 'getting-started/install', 'getting-started/first-blog',
-    'getting-started/upgrade', 'writing/create', 'configuration/panel', 'deployment/hosting']) {
+  for (const page of ['getting-started/install', 'getting-started/first-blog',
+    'deployment/github-pages', 'writing/create', 'configuration/panel', 'deployment/hosting']) {
     const doc = await renderDocs({ page, siteUrl });
     const managers = [...doc.matchAll(/<pre [^>]*data-pm="(\w+)"/g)].map(m => m[1]);
     assert.match(managers.join(','), /^npm,pnpm(?:,npm,pnpm)*$/, page);
-    if (page !== 'index') assert.doesNotMatch(doc, /src="[^"]*\/previews\//);
+    assert.doesNotMatch(doc, /src="[^"]*\/previews\//);
   }
 });
 
-test('renamed sections accept old links and search lands inside optional examples', async () => {
+test('search locates individual configuration keys and alternative installation methods', async () => {
   const siteUrl = 'https://docs-check.github.io/';
   const install = await renderDocs({ siteUrl, page: 'getting-started/install' });
   const index = await buildSearch(siteUrl);
   const examples = index.find(row => row.href === '/getting-started/install/').sections;
-  for (const anchor of ['先下载安装包', '从源码创建', '使用独立-zip', '旧命令对照表']) {
+  for (const anchor of ['从源码创建', '使用独立-zip']) {
     assert.ok(install.includes(`<details id="${anchor}">`));
     assert.ok(examples.some(section => section.anchor === anchor && section.heading && section.text));
   }
-  assert.match(install, /id="确认安装结果"/);
-  const home = await renderDocs({ siteUrl });
-  assert.match(home, /id="对照文章效果"/);
-  assert.match(home, /id="按功能查找"/);
+  const fields = index.find(page => page.title === '字段索引').sections;
+  const keys = fields.filter(s => /Config\./.test(s.heading));
+  assert.equal(keys.length, 113);
+  assert.equal(new Set(keys.map(s => s.anchor)).size, keys.length);
+  assert.ok(keys.every(s => s.text.startsWith('默认 ')));
+  assert.ok(keys.some(s => s.heading.includes('themeConfig.accentHue') && s.text.includes('32')));
   assert.equal(docPages.length, new Set(docPages.map(page => page.id)).size);
+});
+
+test('public pages describe the current theme only', async () => {
+  const data = JSON.stringify(await buildSearch('https://docs-check.github.io/'));
+  assert.doesNotMatch(data, /旧版|早期版本|升级与回退|旧命令|第一次建站|你好，Echo|0\.1\.\d+ 起/);
 });

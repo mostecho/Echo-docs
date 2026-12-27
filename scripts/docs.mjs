@@ -6,28 +6,30 @@ export const docGroups = [
   ['开始使用', [
     ['index', 'guide.md', '主题介绍'],
     ['getting-started/install', 'pages/getting-started/install.md', '安装 Echo'],
-    ['getting-started/first-blog', 'pages/getting-started/first-blog.md', '第一次建站'],
+    ['getting-started/first-blog', 'pages/getting-started/first-blog.md', '配置总览'],
     ['getting-started/files', 'pages/getting-started/files.md', '目录结构'],
   ]],
+  ['站点配置', [
+    ['configuration/panel', 'pages/configuration/panel.md', '配置面板'],
+    ['configuration/fields', 'pages/configuration/fields.md', '字段索引'],
+    ['configuration/site', 'pages/configuration/site.md', '站点信息'],
+    ['configuration/appearance', 'pages/configuration/appearance.md', '外观'],
+    ['configuration/navigation', 'pages/configuration/navigation.md', '导航'],
+    ['configuration/footer', 'pages/configuration/footer.md', '页脚与收录'],
+    ['configuration/environment', 'pages/configuration/environment.md', '环境变量'],
+  ]],
   ['写作', [
-    ['writing/create', 'pages/writing/create.md', '新建文章'],
+    ['writing/create', 'pages/writing/create.md', '文章字段'],
     ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
     ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
     ['writing/external', 'pages/writing/external.md', '外链卡片'],
-    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
+    ['writing/compatibility', 'pages/writing/compatibility.md', '字段与地址'],
   ]],
   ['外挂标签', [
     ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
     ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
     ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
     ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
-  ]],
-  ['站点配置', [
-    ['configuration/panel', 'pages/configuration/panel.md', '配置面板'],
-    ['configuration/site', 'pages/configuration/site.md', '站点信息'],
-    ['configuration/appearance', 'pages/configuration/appearance.md', '外观'],
-    ['configuration/navigation', 'pages/configuration/navigation.md', '导航'],
-    ['configuration/footer', 'pages/configuration/footer.md', '页脚'],
   ]],
   ['博客布局', [
     ['pages/home', 'pages/pages/home.md', '首页'],
@@ -60,12 +62,7 @@ export const docGroups = [
   ['部署', [
     ['deployment/github-pages', 'pages/deployment/github-pages.md', 'GitHub Pages'],
     ['deployment/hosting', 'pages/deployment/hosting.md', '静态托管'],
-    ['deployment/old-links', 'pages/deployment/old-links.md', '旧链接'],
-  ]],
-  ['维护与排错', [
-    ['getting-started/migrate', 'pages/getting-started/migrate.md', '迁移博客'],
-    ['getting-started/upgrade', 'pages/getting-started/upgrade.md', '升级与回退'],
-    ['help/notes', 'pages/help/notes.md', '注意事项'],
+    ['deployment/old-links', 'pages/deployment/old-links.md', '路径重定向'],
     ['help/troubleshooting', 'pages/help/troubleshooting.md', '常见问题'],
   ]],
 ];
@@ -143,23 +140,6 @@ async function readDocs() {
   return value;
 }
 
-// Keep bookmarked sections usable after moving or shortening the copy.
-const formerHeadings = {
-  index: { 'echo-博客主题': 'echo-使用文档', '从这里开始': '第一次用-echo', '常用入口': '按功能查找', '主题实景': '对照文章效果' },
-  'getting-started/install': { '安装-echo': '安装', '创建博客': '使用安装器', '本地预览': '确认安装结果' },
-  'getting-started/first-blog': { '换成自己的资料': '先认清两个终端' },
-  'configuration/site': { '名称与网址': '站点信息-1' },
-  'configuration/footer': { '版权与运行天数': '页脚-1' },
-  'customization/styles': { '调整正文链接': '自定义样式-1' },
-};
-
-function restoreBookmarks(id, html) {
-  for (const [target, alias] of Object.entries(formerHeadings[id] ?? {})) {
-    html = html.replace(`id="${target}">`, `id="${target}"><span id="${alias}" aria-hidden="true"></span>`);
-  }
-  return html;
-}
-
 function preview(origin) {
   const views = [
     ['home', '首页', '首页的置顶文章、作者卡与分类'],
@@ -205,15 +185,16 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
       '<a href="' + hrefFor(target) + '"' + (id === target ? ' aria-current="page"' : '') + '>' + escape(title) + '</a>'
     ).join('') + '</details>'
   ).join('');
+  const section = id === 'getting-started/first-blog' ? 'configuration' : id.split('/')[0];
   const shortcuts = [
     ['指南', 'index', ['index', 'getting-started', 'help']],
+    ['配置', 'getting-started/first-blog', ['configuration', 'pages', 'services', 'customization']],
     ['写作', 'writing/create', ['writing', 'widgets']],
-    ['配置', 'configuration/panel', ['configuration', 'pages', 'services', 'customization']],
     ['部署', 'deployment/github-pages', ['deployment']],
   ].map(([title, dest, sections]) =>
-    '<a href="' + hrefFor(dest) + '"' + (sections.includes(id.split('/')[0]) ? ' aria-current="true"' : '') + '>' + title + '</a>'
+    '<a href="' + hrefFor(dest) + '"' + (sections.includes(section) ? ' aria-current="true"' : '') + '>' + title + '</a>'
   ).join('');
-  const outline = page.headings.filter(heading => heading.depth > 1 && heading.depth < 4).map(heading =>
+  const outline = page.headings.filter(heading => heading.depth === 2 || (heading.depth === 3 && id !== 'configuration/fields')).map(heading =>
     '<a class="depth-' + heading.depth + '" href="#' + heading.slug + '">' + escape(heading.text) + '</a>'
   ).join('');
   const adjacent = [pages[index - 1], pages[index + 1]].map((entry, i) => entry
@@ -230,11 +211,12 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     ...(local ? ['<meta name="robots" content="noindex, nofollow">'] : []),
   ].join('\n');
   const slots = {
+    layout: id === 'index' ? 'intro' : id === 'configuration/fields' ? 'fields' : 'guide',
     title: escape(page.title + ' · Echo 文档'),
     metadata, brand: hrefFor('index'), navigation: nav, outline, adjacent, shortcuts,
     github: new URL('github.svg', origin).pathname,
     source: 'https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file,
-    guide: restoreBookmarks(id, code).replace('<!-- preview -->', () => preview(origin)),
+    guide: code.replace('<!-- preview -->', () => preview(origin)),
     'search-url': new URL('search.json', origin).pathname,
     'mobile-outline': outline ? '<details class="mobile-outline"><summary>本页内容</summary><nav aria-label="本页内容">' + outline + '</nav></details>' : '',
   };

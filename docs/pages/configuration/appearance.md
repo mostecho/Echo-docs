@@ -1,33 +1,43 @@
 # 外观
 
-在[配置面板](panel.md)的「外观与配色」调整主色、字号和默认明暗。以下字段都在 `src/config.ts` 中。
+`src/config.ts` 中的 `themeConfig` 定义站点默认外观，`displayConfig` 控制读者可调整的选项。
 
-## 配色与动态效果
+## 配色与明暗
 
-```ts {2-3}
+| 配置 | 默认值 | 说明 |
+| --- | --- | --- |
+| `accentHue` | `32` | 色相 0–360，全站强调色随之变化 |
+| `defaultTheme` | `system` | 可通过 `PUBLIC_BLOG_THEME` 设为 `light` 或 `dark` |
+| `aurora.enable` | `true` | 背景光晕 |
+| `aurora.intensity` | `1` | 光晕强度 0–1.5 |
+
+主色参考　`32` 橙红 · `146` 绿 · `188` 青 · `225` 蓝 · `280` 紫 · `352` 玫红
+
+读者的外观偏好保存在浏览器中，优先于站点默认值。`displayConfig.enable` 控制外观面板，`accentHue`、`aurora`、`language` 分别控制色相、光晕和界面语言选项。
+
+## 动效与阅读
+
+```ts
 // themeConfig
-accentHue: 32,          // 0–360，32 橙、146 绿、225 蓝、280 紫
-defaultTheme: 'system', // system / light / dark
-aurora: { enable: true, intensity: 0.7 }, // 亮度 0–1.5
 smoothScroll: true,     // 平滑滚动
-motion: 'on',           // on / off
+motion: 'on',           // on 或 off
 viewTransitions: true,  // 站内页面过渡
-imageLightbox: true,    // 正文与说说图片灯箱
+imageLightbox: true,    // 文章与说说图片灯箱
 ```
 
-保留默认 `env('PUBLIC_BLOG_THEME')` 写法时，可通过同名环境变量设置明暗。读者保存的选择优先于站点默认，系统“减少动态效果”会限制动画。
+系统开启「减少动态效果」时，主题会限制动画并停用平滑滚动。
 
 ## 字体
 
 ```ts
 // themeConfig.font
-proseSize: 1.0625, // rem，约 17px
-sans: '"MyFont", system-ui, sans-serif',
-heading: '',      // 空字符串沿用正文
-mono: 'ui-monospace, monospace',
+proseSize: 1.0625, // rem，默认约 17px
+sans: '',          // 留空使用系统字体
+heading: '',       // 留空沿用正文字体
+mono: '',          // 代码字体
 ```
 
-填写字体名后，还需加载对应字体。将文件放入 `public/fonts/`，在 `src/styles/custom.css` 添加。
+自定义字体需先在 `src/styles/custom.css` 注册，再将 `sans` 设为 `'"MyFont", system-ui, sans-serif'`。
 
 ```css
 @font-face {
@@ -37,35 +47,22 @@ mono: 'ui-monospace, monospace',
 }
 ```
 
-CSS 的 `url()` 需按部署路径填写，例如 `/echo/fonts/my-font.woff2`。
-
-## 外观面板
-
-```ts
-// displayConfig
-enable: true,    // 面板总开关，面板中也可切换动效
-accentHue: true,
-aurora: true,
-language: true,  // 简体、繁体、English，翻译内建界面文字
-```
+CSS 中的 `url()` 需包含部署前缀，例如 `/blog/fonts/my-font.woff2`。
 
 ## 公告
 
 ```ts
 // announcementConfig
-enable: true,
-id: 'welcome-2026', // 更换 id 后，关闭过的读者会重新看到
-text: '欢迎使用 Echo。',
-link: '/posts/writing/', // 空字符串隐藏链接
-linkText: '写作教程',
+enable: true,       // 默认关闭
+id: 'summer',
+text: '夏日影集已发布。',
+link: '/gallery/',  // 留空隐藏链接
+linkText: '浏览影集',
 dismissible: true,
 ```
 
+读者关闭后，同一 `id` 的公告不再出现。更换 `id` 可发布新公告。
+
 ## 悬浮按钮
 
-```ts
-// fabConfig
-enable: true,
-top: true,     // 返回顶部
-comment: true, // 跳到评论区，需要本篇开启评论
-```
+`fabConfig.enable` 为总开关。`top` 控制返回顶部，`comment` 控制直达评论区。三项默认开启，评论按钮仅在当前文章允许评论且服务可用时显示。

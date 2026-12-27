@@ -1,49 +1,47 @@
 # 站点信息
 
-打开[配置面板](panel.md)的「站点与作者」，设置博客名称、简介和头像。手动编辑时，在 `src/config.ts` 找到 `siteConfig` 和 `authorConfig`。
+`src/config.ts` 中的 `siteConfig` 控制站点标识和元数据，`authorConfig` 提供作者资料。两者可在[配置面板](panel.md)的「站点与作者」中调整。
 
 ## 名称与网址
 
 ```ts {2-4}
 // siteConfig
-title: env('PUBLIC_BLOG_TITLE', 'Echo'), // 站点、浏览器、RSS 标题
-subtitle: '记录学习和生活。',
-description: '分享文章、作品和日常。', // 搜索与分享摘要
-url: siteHome().href,                  // 保留，由 SITE_URL 生成
-lang: 'zh-CN',                         // HTML 语言，也可填 en
-since: '2026-01-01',                   // 运行天数起点
-favicon: '/favicon.svg',               // public/favicon.svg
+title: env('PUBLIC_BLOG_TITLE', '山海之间'),
+subtitle: '沿海散步，偶尔远行。',
+description: '南屿的摄影手记、旅行路线与器材笔记。',
+url: siteHome().href,
+lang: 'zh-CN',
+since: '2026-01-01',
+favicon: '/favicon.svg',
 ```
 
-正式地址在 `.env` 填写。仓库子路径一起写入，末尾保留斜杠。
-
-```dotenv
-SITE_URL=https://your-name.github.io/echo/
-PUBLIC_BLOG_TITLE=Echo
-# PUBLIC_BLOG_TITLE 优先于 title 的默认字符串
-```
-
-站点简介也是 RSS 摘要。留空时先使用作者简介，再使用站点副标题。页面摘要和导航图标的优先次序见[设置影响范围](panel.md#这些设置会影响哪里)。
+| 字段 | 影响范围 |
+| --- | --- |
+| `title` | 浏览器标题、RSS 和友链资料。`PUBLIC_BLOG_TITLE` 优先 |
+| `subtitle` | 首页标题、作者卡和座右铭的备用文字 |
+| `description` | 默认页面摘要、分享信息和 RSS。留空依次取作者简介、副标题 |
+| `url` | 由 `SITE_URL` 生成，保留 `siteHome().href` |
+| `lang` | 页面 HTML 语言。单篇文章的 `lang` 优先 |
+| `since` | 页脚运行天数起点，格式 `YYYY-MM-DD` |
+| `favicon` | 浏览器图标，默认 `public/favicon.svg` |
 
 ## 作者资料
 
 ```ts {2-4}
 // authorConfig
-name: 'Echo',
-avatar: '/avatar.webp',              // 空字符串显示名字首字
-bio: '正在学习 Astro，喜欢记录。',   // 首页和文章侧栏简介
-techStack: ['Astro', '摄影', '阅读'], // [] 隐藏首页胶囊
-location: '',                       // 供自定义组件读取
-motto: '慢慢写，认真记录。',         // 关于页姓名下方文字
+name: '南屿',
+avatar: '/images/avatar.webp',
+bio: '摄影师，住在海边。',
+techStack: ['摄影', '旅行', '设计'],
+motto: '沿海散步。',
 social: [
-  // { name: 'GitHub', href: 'https://github.com/your-name', icon: 'github' },
-  // { name: '邮件', href: 'mailto:you@example.com', icon: 'mail' },
-  { name: 'RSS', href: '/rss.xml', icon: 'rss', rail: true },
+  { name: 'GitHub', href: 'https://github.com/your-name', icon: 'github', rail: true },
+  { name: '邮件', href: 'mailto:you@example.com', icon: 'mail' },
+  { name: 'RSS', href: '/rss.xml', icon: 'rss' },
 ],
 ```
 
-社交链接显示在首页作者卡和关于页。[文章作者卡](../pages/article.md#调整作者卡片)展示前三个可见入口。`rail: true` 的链接还会显示在导航栏。`location` 目前只提供数据。
-
-独立新站默认只保留 RSS。要显示 GitHub 图标，去掉示例这一行开头的 `//`，把 `your-name` 换成自己的账号。头像文件未放入 `public/` 时，将 `avatar` 设为 `''`。
-
-查看 [首页](/) 和 [关于页](/about/)。技能、经历、人格卡见 [关于页配置](../pages/about.md)。
+- **头像**　`avatar` 接受完整网址或 `public/` 下的路径。留空显示昵称首字。导航图标优先取 `navConfig.logo.image`。
+- **简介**　`bio` 用于首页和文章侧栏。[关于页](../pages/about.md)可用 `aboutConfig.intro` 单独覆盖。
+- **个人标签**　`techStack` 按数组顺序展示，空数组隐藏。
+- **社交链接**　首页和关于页展示可见链接，[文章作者卡](../pages/article.md#调整作者卡片)取前三个。`rail: true` 同时显示在导航栏。

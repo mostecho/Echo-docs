@@ -1,6 +1,6 @@
 # 图库页
 
-图库可以用瀑布流或分组相册展示照片。新站默认关闭，在 `src/data/gallery.ts` 中将 `galleryConfig.enable` 改为 `true` 后，访问 `/gallery/` 查看效果。
+`/gallery/` 默认关闭。支持照片墙和分组相册。配置文件为 `src/data/gallery.ts`。
 
 ## 添加照片
 

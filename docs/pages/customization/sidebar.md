@@ -1,21 +1,10 @@
 # 自定义侧栏
 
-默认侧栏包含文章目录和作者信息。可以为全站指定推荐文章，也可以给单篇文章安排阅读顺序。
+`src/data/article.ts` 中的 `articleConfig.sidebar` 控制作者、文章信息、目录深度与阅读推荐。
 
-## 关闭侧栏的两组推荐
+## 全站推荐
 
-演示站和 0.1.5 起的新站已经默认关闭。已有博客在配置面板的文章设置里清空推荐文章，把最近更新数量设为 `0`。也可以直接修改 `src/data/article.ts` 中 `articleConfig.sidebar` 内的两个字段，保留其余配置。
-
-```ts
-featured: [] as string[],
-recentLimit: 0,
-```
-
-若某一篇仍有推荐，检查它的 Front Matter 是否单独写了 `sidebarPosts`。删除该字段即可跟随全站设置。请保留 `aside: true` 和 `toc: true` 或使用它们的默认值，这样仍能看到目录。文末相关文章由 `articleConfig.related` 控制，404 页的列表在 `src/data/404.ts` 中设置。
-
-## 给所有文章推荐入门教程
-
-以下示例重新启用推荐并展示三篇最近更新。请把演示文章标识换成本站的文章标识，合并到 `src/data/article.ts` 的 `sidebar` 中。
+`featured` 默认是空数组，`recentLimit` 默认为 `0`。下例按指定顺序推荐三篇文章，并展示三篇最近更新。
 
 ```ts {4-5}
 sidebar: {
@@ -61,10 +50,6 @@ toc: true,        // 保留目录
 ```
 
 单篇 `aside: false` 隐藏右侧栏，系列导航移到正文后。作者资料修改见 [站点与作者](../configuration/site.md)。
-
-## 个性内容放在哪里
-
-首页作者胶囊用 `authorConfig.techStack`，首页卡片开关在 `homeConfig.tiles`，关于页的图片卡片、人格卡和经历在 `aboutConfig`。配置见 [首页](../pages/home.md) 和 [关于页](../pages/about.md)。
 
 ## 新增自己的侧栏卡片
 

@@ -1,10 +1,8 @@
-# 第一次建站
+# 配置总览
 
-[安装完成](install.md)后，保留运行预览的终端。下面用一篇名为「你好，Echo」的文章，走一遍从改资料到发布的过程。
+全站设置在 `src/config.ts`，各页面独立配置在 `src/data/`。本地面板和源码编辑使用同一套文件。
 
-## 换成自己的资料
-
-在 VS Code 的终端区域点 **＋**，在博客根目录 `my-blog` 再开一个终端。两个终端都应位于含有 `package.json` 的文件夹。
+## 快速配置
 
 ```bash npm
 npm run config
@@ -14,60 +12,40 @@ npm run config
 pnpm run config
 ```
 
-1. 打开终端给出的面板地址，通常是 `http://127.0.0.1:4399/`。
-2. 进入「站点与作者」，填写站点名称、作者昵称和简介。
-3. 把头像放到 `public/avatar.webp`，在面板中选择它。暂时没有头像可以留空。
-4. 点「检查并保存」，核对改动后确认。回到博客首页，检查标题和作者卡。
+[配置面板](../configuration/panel.md)支持搜索、预览和批量保存。也可以用一条命令设置站点名、作者、简介和主色。
 
-在**运行面板的终端**按 `Ctrl+C` 退出面板，保持预览窗口运行。更多选项见[配置面板](../configuration/panel.md)。
-
-## 写第一篇文章
-
-在刚才的终端中执行以下命令。已有 `hello.md` 时直接编辑它，或把命令里的 `hello` 换成新文件名。
-
-```bash npm
-npm run new-post -- hello --title "你好，Echo" --category 随笔
+```bash
+node scripts/setup.mjs --title "山海之间" --name "南屿" --bio "摄影与旅行" --hue 188
 ```
 
-```bash pnpm
-pnpm run new-post hello --title "你好，Echo" --category 随笔
-```
+## 全站
 
-打开 `src/content/posts/hello.md`。保留文件开头两行 `---` 之间的资料，在第二行分隔符下方写正文。
+| 设置 | 配置对象 | 作用 |
+| --- | --- | --- |
+| [站点](../configuration/site.md) | `siteConfig` | 名称、摘要、图标、建站日期 |
+| [作者](../configuration/site.md#作者资料) | `authorConfig` | 头像、个人简介、社交链接 |
+| [外观](../configuration/appearance.md) | `themeConfig`、`displayConfig` | 默认样式、读者可调选项 |
+| [导航](../configuration/navigation.md) | `navConfig` | 菜单、图标与快捷入口 |
+| [页脚与收录](../configuration/footer.md) | `footerConfig`、`seoConfig` | 署名、分享图、RSS、站点地图 |
+| [搜索](../services/search.md) | `searchConfig` | 搜索源、索引范围、结果数量 |
 
-```markdown
-今天，我给自己的文章找到了一个新家。
+[全部面板字段与默认值](../configuration/fields.md)
 
-## 接下来想写的事
+## 页面
 
-- 最近读完的书
-- 第一次带相机出门的经历
-```
+| 配置文件 | 主要选项 |
+| --- | --- |
+| [home.ts](../pages/home.md) | 首页卡片、文章分页、置顶轮播、说说预览 |
+| [article.ts](../pages/article.md) | 文章目录、作者卡、版权、分享、相关推荐 |
+| [about.ts](../pages/about.md) | 简介、技能、经历、作品与手记 |
+| [moments.ts](../pages/moments.md) | 说说列数、音乐接口、回复 |
+| [gallery.ts](../pages/gallery.md) | 照片墙、相册与分组 |
 
-保存后打开博客首页，点「你好，Echo」就能阅读。默认地址是 `http://localhost:4331/posts/hello/`。文件名决定默认网址，改标题可以保留原地址。
+默认开启文章列表、归档、分类、标签、系列、说说和关于页。友链、留言板、图库、工具和时间轴按需开启。页面的 `enable` 同时控制路由及内建导航入口。
 
-## 让第一篇文章出现在首页
+## 配置优先级
 
-普通文章会自动列在首页。想让它显示在顶部大卡片里，把下面这行加在两行 `---` **之间**。
-
-```yaml
-pinned: true
-```
-
-首页没有文章时，检查文件是否保存在自己的博客目录，再看有没有设置 `home: false` 或 `hidden: true`。发布前还要去掉 `draft: true`。详见[文章可见性](../writing/visibility.md)。
-
-添加摘要、照片和标签见[新建文章](../writing/create.md)。想试试折叠、视频和图表，可以从[组件实演](/posts/components/)复制写法。
-
-## 检查并发布
-
-在运行预览的终端按 `Ctrl+C`，然后检查站点。
-
-```bash npm
-npm run verify
-```
-
-```bash pnpm
-pnpm run verify
-```
-
-检查通过后，按 [GitHub Pages 教程](../deployment/github-pages.md)发布。下次写作时进入 `my-blog`，只需重新运行 `npm run dev` 或 `pnpm run dev`。
+- **站点名称**　`PUBLIC_BLOG_TITLE` 优先于 `siteConfig.title` 的备用值。
+- **明暗模式**　读者偏好优先，其次为 `PUBLIC_BLOG_THEME` 和站点默认值。
+- **文章侧栏**　单篇 `sidebarPosts` 覆盖全站推荐，空数组只隐藏该篇推荐。
+- **部署地址**　GitHub Pages 自动提供 `SITE_URL`。其他平台通过[环境变量](../configuration/environment.md)指定完整公开地址。

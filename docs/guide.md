@@ -1,44 +1,23 @@
-# Echo 博客主题
+# Echo
 
-Echo 是一款基于 Astro 的个人博客主题，支持 Markdown 写作、说说、图库和可视化配置。
+基于 Astro 的静态博客主题。用 Markdown 或 MDX 写文章，在本地面板调整配色、导航和页面布局。
 
-## 从这里开始
-
-1. [安装 Echo](pages/getting-started/install.md)，在电脑上预览自己的空白博客。
-2. 在[配置面板](pages/configuration/panel.md)换头像，写下[第一篇文章](pages/getting-started/first-blog.md)。
-3. 发布到 [GitHub Pages](pages/deployment/github-pages.md) 或[其他静态托管平台](pages/deployment/hosting.md)。
-
-已有博客？可以直接看[迁移文章与图片](pages/getting-started/migrate.md)或[升级与回退](pages/getting-started/upgrade.md)。
-
-## 主题实景
+[安装 Echo](pages/getting-started/install.md) [配置总览](pages/getting-started/first-blog.md)
 
 <!-- preview -->
 
-以上是 Echo 的实际页面。[示例文章](/posts/)和作者资料不会随主题安装。
+[文章列表](/posts/)　[外挂标签示例](/posts/components/)　[关于页](/about/)
 
-## 快速建站
+## 配置
 
-安装 [Node.js](https://nodejs.org/) 22.23.4 或更高版本，在准备存放博客的文件夹里打开终端。选择 pnpm 前请先[安装 pnpm](https://pnpm.io/installation)。
+- [站点与作者](pages/configuration/site.md)　名称、头像、简介与社交链接
+- [外观](pages/configuration/appearance.md)　主题色、明暗、字体与动效
+- [首页](pages/pages/home.md)　置顶、分页、分类与说说
+- [文章页](pages/pages/article.md)　目录、侧栏、推荐与分享
+- [字段索引](pages/configuration/fields.md)　配置路径、默认值与取值范围
 
-```bash npm
-npx https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz init my-blog
-cd my-blog
-npm run dev
-```
+## 写作与发布
 
-```bash pnpm
-npx https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz init my-blog --pm pnpm
-cd my-blog
-pnpm run dev
-```
+[文章字段](pages/writing/create.md) · [Markdown 与 MDX](pages/writing/markdown.md) · [媒体](pages/widgets/media.md) · [图表](pages/widgets/charts.md)
 
-打开终端显示的地址，通常是 `http://localhost:4331/`。看到「还没有文章」就可以开始写作了。[安装遇到问题？](pages/help/troubleshooting.md)
-
-## 常用入口
-
-| 想做什么 | 去哪里 |
-| --- | --- |
-| 改首页卡片、置顶文章 | [首页布局](pages/pages/home.md) · [外链卡片](pages/writing/external.md) |
-| 添加图片、视频和图表 | [媒体组件](pages/widgets/media.md) · [图表写法](pages/widgets/charts.md) · [组件实演](/posts/components/) |
-| 记录日常和个人经历 | [说说](pages/pages/moments.md) · [关于页](pages/pages/about.md) · [图库](pages/pages/gallery.md) |
-| 找配置文件或命令 | [目录结构](pages/getting-started/files.md) · [常用命令](pages/getting-started/install.md#常用命令) |
+[GitHub Pages](pages/deployment/github-pages.md) · [静态托管](pages/deployment/hosting.md)

@@ -1,10 +1,10 @@
 # 说说页
 
-新站的说说目录为空。可以从一条纯文字记录开始，等图片放进 `public/images/` 后再填 `images`。`link` 要指向已经发布的文章。
+每条说说对应 `src/content/moments/` 下的一个 Markdown 文件。页面默认开启，首页预览由 [homeConfig.moments](home.md) 单独控制。
 
 ## 页面设置
 
-修改 `src/data/moments.ts` 中的同名对象，保留文件已有的导入。
+`src/data/moments.ts`
 
 ```ts {7,13}
 export const momentsConfig = {
@@ -25,7 +25,7 @@ export const momentsConfig = {
 };
 ```
 
-## 新建一条说说
+## 内容字段
 
 创建 `src/content/moments/hello.md`。
 
@@ -43,7 +43,7 @@ comment: true
 
 `date` 必填，其余均可省略。正文支持 Markdown。首页可展示最新说说，单条 `comment: false` 关闭回复。
 
-说说页正文也支持[文章里的外挂标签](../widgets/cards.md#行内组件)。例如把下面的一行放在第二条 `---` 之后，在 `/moments/` 页面查看。首页摘要只保留文字。
+正文支持[行内标签](../widgets/cards.md#行内组件)，首页摘要只保留文字。
 
 ```markdown
 :label[清晨]{type="tip"} 05:10 到达码头，刚好赶上 :bubble[蓝调时刻]{text="日出前或日落后，天空呈蓝色的一小段时间"}。
@@ -80,6 +80,6 @@ music:
   cover: /images/vinyl.webp    # 可省略
 ```
 
-回复需同时开启全局 Twikoo、`replies.enable` 和单条 `comment`。日期显示采用 UTC，含时区的时间可能跨日，详见 [注意事项](../help/notes.md)。
+回复需同时开启全局 Twikoo、`replies.enable` 和单条 `comment`。日期显示采用 UTC，含时区的时间可能跨日。
 
 效果见 [说说](/moments/)。

@@ -1,10 +1,8 @@
 # 友链页
 
-友链页展示你常去的博客。新站默认关闭，在 `src/data/friends.ts` 中将 `friendsConfig.enable` 改为 `true` 后，访问 `/friends/` 查看效果。
+`/friends/` 默认关闭。按分组展示友链，支持交换友链说明。配置文件为 `src/data/friends.ts`。
 
 ## 完整配置
-
-修改已有的对象和数组，保留文件顶部的导入和类型定义。
 
 ```ts
 export const friendsConfig = {

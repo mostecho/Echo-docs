@@ -1,10 +1,8 @@
 # 自定义样式
 
-个人样式放在 `src/styles/custom.css`，升级时会保留。以下示例只改正文链接和自建页面。
+个人样式放在 `src/styles/custom.css`，该文件已全局引入。
 
 ## 调整正文链接
-
-在 `src/styles/custom.css` 添加规则，该文件已经全局引入。
 
 ```css
 /* 调整正文链接，使用主题变量以适配明暗 */
@@ -19,7 +17,7 @@
 }
 ```
 
-优先通过 [外观配置](../configuration/appearance.md) 调整字体和主色。更新主题前备份 `custom.css` 及修改过的配置文件。
+优先通过 [外观配置](../configuration/appearance.md) 调整字体和主色。
 
 ## 新增页面
 

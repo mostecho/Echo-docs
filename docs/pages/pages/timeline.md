@@ -1,10 +1,8 @@
 # 时间轴
 
-时间轴按日期倒序展示站点记录。新站默认关闭，在 `src/data/timeline.ts` 中将 `timelineConfig.enable` 改为 `true` 后，访问 `/timeline/` 查看效果。
+`/timeline/` 默认关闭。按时间倒序展示站点记录。配置文件为 `src/data/timeline.ts`。
 
 ## 完整配置
-
-修改已有的对象和数组，保留文件顶部的导入和类型定义。
 
 ```ts {9-11}
 export const timelineConfig = {
@@ -23,8 +21,4 @@ export const TIMELINE: TimelineEvent[] = [
 
 `date` 支持 `YYYY`、`YYYY-MM`、`YYYY-MM-DD`，无法识别的日期归入“其他日期”。`TIMELINE: []` 清空记录。查看 [时间轴](/timeline/)。
 
-## 时间轴和关于页怎样分工
-
-每篇公开文章都会按日期进入[归档](archive.md)。只想记录换域名、开通图库、第一次远行这类节点时，把它们加入 `TIMELINE` 即可，不需要专门建一篇文章。
-
-如果想挑三件事放在个人介绍旁边，并附上相关文章，可以在[关于页](about.md)添加经历。关于页使用手动排序，时间轴使用日期排序，两处互不影响。
+站点时间轴按日期排序，[关于页](about.md)的经历与手记单独配置。

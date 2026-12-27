@@ -1,10 +1,8 @@
 # 分类页
 
-访问 `/categories/`，查看各分类及最新文章。点击分类进入对应文章列表。
+`/categories/` 默认开启。每个分类展示最新文章。分类超过阈值后切换为紧凑目录。配置文件为 `src/data/categories.ts`。
 
 ## 完整配置
-
-修改 `src/data/categories.ts` 中的同名对象，保留文件已有的导入。
 
 ```ts {6}
 export const categoriesConfig = {

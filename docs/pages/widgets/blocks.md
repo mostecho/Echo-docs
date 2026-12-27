@@ -1,6 +1,6 @@
 # 内容组件
 
-组件可直接写进 `.md` 或 `.mdx` 正文，不需要额外安装插件或导入 JSX 组件。从其他主题迁移时，先把原有的标签写法换成下方的指令格式。想从零开始，可以先[新建文章](../writing/create.md)。
+在 Markdown 或 MDX 中直接使用冒号指令，无需额外导入组件。
 
 | 文章里想要的效果 | 选择的写法 |
 | --- | --- |
@@ -94,16 +94,12 @@
 
 如果后半篇正文意外变成了代码，先检查容器结束符的数量，再检查反引号是否成对。只想输入冒号指令本身时，把它放进行内代码或代码块。
 
-## 从 Markdown 到网页
+## 自定义样式
 
-以 `:::note[提示]{type="tip"}` 为例。从 0.1.10 起，`astro.config.mjs` 启用 Astro 的 Sätteri 渲染器和 `directive` 选项，识别标题、属性和内部 Markdown。`scripts/remark-article-widgets.mjs` 把提示容器转换成 `aside.aw-note`，加上 `data-tone="tip"`。`src/styles/article-widgets.css` 按这个属性设置颜色。折叠框使用浏览器原生的 `details`。流程图在构建时生成，统计图和乐谱由浏览器绘制。
-
-只改提示框外观时，在 `src/styles/custom.css` 添加下面的规则。升级会保留这个文件。此例加粗建议框左侧的边线，不会改变警告框和其他文章的布局。
+在 `src/styles/custom.css` 中按 `data-tone` 指定提示框样式。
 
 ```css
 .prose-blog .aw-note[data-tone="tip"] {
   border-inline-start-width: 5px;
 }
 ```
-
-要给主题新增指令，先在 `renderDirective` 里确定行内、独立行或容器的输出元素。用文本节点填充内容，链接和媒体先经过已有的地址校验。然后在 `scripts/theme.test.mjs` 添加正常和缺失参数的示例，更新 `scripts/remark-article-widgets.mjs` 里以 `echo-widgets-v` 开头的插件版本号，避免复用旧的 Markdown 缓存，运行 `npm run verify`。修改主题核心文件可能导致后续升级冲突，个人博客建议先试现有组件和自定义样式。

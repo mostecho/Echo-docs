@@ -9,7 +9,7 @@
 SITE_URL=https://your-domain.com/
 ```
 
-先在本地安装依赖并提交锁文件。下面第一行安装依赖，第二行检查并构建网站。
+以下命令按锁文件安装依赖，检查并构建正式站点。
 
 ```bash npm
 npm ci
@@ -38,9 +38,3 @@ pnpm run preview
 ```
 
 预览构建带 `noindex`，`robots.txt` 禁止抓取且无 Sitemap。上线时重新运行正式构建。
-
-## 更新主题
-
-将可信新版解压到旧站旁边，在旧博客根目录运行 `node scripts/upgrade.mjs ../echo-theme` 预检。确认后再使用 `--apply`。完整操作、0.1.0 的首次升级、冲突处理和回退见[升级与回退](../getting-started/upgrade.md)。
-
-升级不会覆盖部署工作流、环境文件和托管平台配置。对照新版发行说明单独核对这些选项。先在本地检查首页、文章和自定义页面，再提交并部署。若升级修改了已有网址，按[旧链接](old-links.md)处理。

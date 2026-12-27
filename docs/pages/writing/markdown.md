@@ -1,6 +1,6 @@
 # Markdown 与 MDX
 
-先按[新建文章](create.md)准备一个 Markdown 文件。示例中的站内链接和图片需要替换成自己的内容。想直接试用折叠、标签页和图表，可以打开[外挂标签实演](/posts/components/)。
+`.md` 和 `.mdx` 共用 [Front Matter](create.md) 与外挂标签。MDX 还支持导入组件。[写作示例](/posts/writing/)
 
 ## Markdown 基础
 

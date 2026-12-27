@@ -1,13 +1,13 @@
-# 页脚
+# 页脚与收录
 
-在[配置面板](panel.md)的「页脚与 404」设置版权年份和运行天数。手动修改时，打开 `src/config.ts`。
+`src/config.ts` 中的 `footerConfig` 定义页脚内容，`seoConfig` 管理搜索收录与分享元数据。
 
 ## 版权与运行天数
 
 ```ts
 // footerConfig
 startYear: 2026, // 版权年份范围
-runtime: true,  // 从 siteConfig.since 计算运行天数
+runtime: false,  // 从 siteConfig.since 计算运行天数
 links: [
   { name: '关于', href: '/about/' },
   { name: 'RSS', href: '/rss.xml' },

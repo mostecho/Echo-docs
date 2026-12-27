@@ -22,10 +22,10 @@ npm run dev
 
 ## 维护教程
 
-- 新页面先写一句用途，再给出可复制的示例。把不常用的方案放入带有唯一 `id` 的 `<details>`，首行使用 `<summary>`。搜索结果会定位并展开该小节。
+- 优先说明配置位置、默认值、选项与约束。把不常用的方案放入带有唯一 `id` 的 `<details>`，首行使用 `<summary>`。搜索结果会定位并展开该小节。
 - 相邻的两个命令块分别标记为 `bash npm` 和 `bash pnpm`，即可切换包管理器。普通代码块继续使用原语言名。
 - 首页的 `<!-- preview -->` 在构建时替换为主题实景。更新截图请使用演示站，替换 `public/previews/` 下对应的 JPG。桌面比例为 16∶10，手机为竖屏。
-- 保持已有页面地址稳定。修改小节标题时，可在 `scripts/docs.mjs` 的 `formerHeadings` 中保留旧书签。发布前运行 `npm run build` 检查链接。
+- 更新面板字段时，在同级目录准备装好依赖的 Echo-demo 源码。运行 `node scripts/fields.mjs` 从空白主题生成字段索引，`node scripts/fields.mjs --check` 校验索引和安装链接版本。独立构建文档无需主题仓库。
 
 ## 地址配置
 
