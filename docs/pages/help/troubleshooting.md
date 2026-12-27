@@ -81,7 +81,7 @@ SITE_URL=https://your-name.github.io/echo/ node scripts/check-output.mjs
 
 ## 评论、音乐、图表加载失败
 
-检查浏览器网络请求和服务允许来源。评论先确认 `PUBLIC_COMMENT_PROVIDER=twikoo` 和环境 ID。网易云使用单曲链接与可用 Meting 接口。图表先展开源码检查语法，网络恢复后再点击显示按钮。布局变化和加载失败的处理方法见[公式与图表](../widgets/charts.md)。
+检查浏览器网络请求和服务允许来源。评论先确认 `PUBLIC_COMMENT_PROVIDER=twikoo` 和环境 ID。网易云使用单曲链接与可用 Meting 接口。流程图请检查构建日志和源码。统计图或乐谱加载失败时，恢复网络后点「重试」。布局变化和加载失败的处理方法见[公式与图表](../widgets/charts.md)。
 
 ## 搜索找不到新文章
 
