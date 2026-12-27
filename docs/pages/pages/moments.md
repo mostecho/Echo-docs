@@ -53,11 +53,13 @@ comment: true
 
 ```yaml {2-3}
 date: 2026-12-16
-bilibili: BV1GJ411x7h7 # 填 BV 号，封面在构建时获取
-# poster: /images/video-cover.webp # 可选，覆盖自动封面
+bilibili: BV14m421u7RQ # 填完整的 BV 号
+# poster: /images/video-cover.webp # 可选，播放器加载前的占位图
 ```
 
-页面先显示封面，点击后加载播放器。封面获取超时会使用背景占位，手动 `poster` 可保证固定效果。
+靠近这条说说时，浏览器会自动加载 B 站播放器。点击播放键才会开始播放。构建时无需连接 B 站获取封面。可选的 `poster` 在加载时占位，播放器内的封面由平台决定。
+
+要分享 YouTube 视频，可在正文中使用[平台视频标签](../widgets/media.md#平台视频)。不想自动请求第三方服务时，改用普通链接。
 
 ## 网易云单曲
 
