@@ -4,12 +4,23 @@ import { satteri } from '@astrojs/markdown-satteri';
 
 export const docGroups = [
   ['开始使用', [
-    ['index', 'guide.md', '使用文档'],
-    ['getting-started/install', 'pages/getting-started/install.md', '安装'],
+    ['index', 'guide.md', '主题介绍'],
+    ['getting-started/install', 'pages/getting-started/install.md', '安装 Echo'],
     ['getting-started/first-blog', 'pages/getting-started/first-blog.md', '第一次建站'],
-    ['getting-started/migrate', 'pages/getting-started/migrate.md', '迁移博客'],
-    ['getting-started/upgrade', 'pages/getting-started/upgrade.md', '升级与回退'],
     ['getting-started/files', 'pages/getting-started/files.md', '目录结构'],
+  ]],
+  ['写作', [
+    ['writing/create', 'pages/writing/create.md', '新建文章'],
+    ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
+    ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
+    ['writing/external', 'pages/writing/external.md', '外链卡片'],
+    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
+  ]],
+  ['外挂标签', [
+    ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
+    ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
+    ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
+    ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
   ]],
   ['站点配置', [
     ['configuration/panel', 'pages/configuration/panel.md', '配置面板'],
@@ -18,20 +29,7 @@ export const docGroups = [
     ['configuration/navigation', 'pages/configuration/navigation.md', '导航'],
     ['configuration/footer', 'pages/configuration/footer.md', '页脚'],
   ]],
-  ['文章编写', [
-    ['writing/create', 'pages/writing/create.md', '新建文章'],
-    ['writing/compatibility', 'pages/writing/compatibility.md', '字段转换'],
-    ['writing/visibility', 'pages/writing/visibility.md', '文章可见性'],
-    ['writing/external', 'pages/writing/external.md', '外链卡片'],
-    ['writing/markdown', 'pages/writing/markdown.md', 'Markdown 与 MDX'],
-  ]],
-  ['文章组件', [
-    ['widgets/blocks', 'pages/widgets/blocks.md', '内容组件'],
-    ['widgets/media', 'pages/widgets/media.md', '媒体组件'],
-    ['widgets/charts', 'pages/widgets/charts.md', '公式与图表'],
-    ['widgets/cards', 'pages/widgets/cards.md', '卡片组件'],
-  ]],
-  ['页面配置', [
+  ['博客布局', [
     ['pages/home', 'pages/pages/home.md', '首页'],
     ['pages/article', 'pages/pages/article.md', '文章页'],
     ['pages/posts', 'pages/pages/posts.md', '文章列表'],
@@ -39,6 +37,8 @@ export const docGroups = [
     ['pages/categories', 'pages/pages/categories.md', '分类页'],
     ['pages/tags', 'pages/pages/tags.md', '标签页'],
     ['pages/series', 'pages/pages/series.md', '系列页'],
+  ]],
+  ['独立页面', [
     ['pages/moments', 'pages/pages/moments.md', '说说页'],
     ['pages/about', 'pages/pages/about.md', '关于页'],
     ['pages/friends', 'pages/pages/friends.md', '友链页'],
@@ -57,10 +57,14 @@ export const docGroups = [
     ['customization/styles', 'pages/customization/styles.md', '自定义样式'],
     ['customization/sidebar', 'pages/customization/sidebar.md', '自定义侧栏'],
   ]],
-  ['部署与维护', [
+  ['部署', [
     ['deployment/github-pages', 'pages/deployment/github-pages.md', 'GitHub Pages'],
     ['deployment/hosting', 'pages/deployment/hosting.md', '静态托管'],
     ['deployment/old-links', 'pages/deployment/old-links.md', '旧链接'],
+  ]],
+  ['维护与排错', [
+    ['getting-started/migrate', 'pages/getting-started/migrate.md', '迁移博客'],
+    ['getting-started/upgrade', 'pages/getting-started/upgrade.md', '升级与回退'],
     ['help/notes', 'pages/help/notes.md', '注意事项'],
     ['help/troubleshooting', 'pages/help/troubleshooting.md', '常见问题'],
   ]],
@@ -78,6 +82,10 @@ let cached;
 /** Reuse Astro's highlighter and mark the code lines listed as {2,4-6}. */
 function highlightedLines() {
   return {
+    pre(node) {
+      const name = this.options.meta?.__raw?.trim();
+      if (name === 'npm' || name === 'pnpm') node.properties['data-pm'] = name;
+    },
     line(node, number) {
       const ranges = this.options.meta?.__raw?.match(/\{([\d, -]+)\}/)?.[1];
       if (ranges?.split(',').some(range => {
@@ -135,6 +143,27 @@ async function readDocs() {
   return value;
 }
 
+function preview(origin) {
+  const views = [
+    ['home', '首页', '首页的置顶文章、作者卡与分类'],
+    ['article', '文章', '深色模式下的文章封面、正文和侧栏'],
+    ['about', '关于', '关于页的个人简介与生涯时间轴'],
+    ['mobile', '手机', '手机上的深色首页和导航'],
+  ];
+  const links = views.map(([key, label, alt], i) =>
+    `<a href="${new URL('previews/' + key + '.jpg', origin).pathname}" data-alt="${alt}" data-view="${key}"` +
+    (i === 0 ? ' aria-current="true"' : '') + '>' + label + '</a>'
+  ).join('');
+  const home = new URL('previews/home.jpg', origin).pathname;
+  return `<section class="preview" aria-label="主题实景">
+    <div class="view-bar"><div class="views">${links}</div>
+      <button type="button" class="zoom" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6M10 7v6"/></svg>放大</button>
+    </div>
+    <a class="shot" href="${home}"><img src="${home}" width="1360" height="850" alt="${views[0][2]}"></a>
+    <dialog class="lightbox" aria-label="主题实景大图"><button type="button" aria-label="关闭大图">×</button><img alt=""></dialog>
+  </section>`;
+}
+
 export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = 'https://mostecho.github.io/Echo-demo/', local = false } = {}) {
   const pages = await loadDocs();
   const index = pages.findIndex(page => page.id === id);
@@ -155,9 +184,17 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     return attribute;
   });
   const nav = docGroups.map(([group, items]) =>
-    '<section><h2>' + escape(group) + '</h2>' + items.map(([target, , title]) =>
+    '<details open><summary>' + escape(group) + '</summary>' + items.map(([target, , title]) =>
       '<a href="' + hrefFor(target) + '"' + (id === target ? ' aria-current="page"' : '') + '>' + escape(title) + '</a>'
-    ).join('') + '</section>'
+    ).join('') + '</details>'
+  ).join('');
+  const shortcuts = [
+    ['指南', 'index', ['index', 'getting-started', 'help']],
+    ['写作', 'writing/create', ['writing', 'widgets']],
+    ['配置', 'configuration/panel', ['configuration', 'pages', 'services', 'customization']],
+    ['部署', 'deployment/github-pages', ['deployment']],
+  ].map(([title, dest, sections]) =>
+    '<a href="' + hrefFor(dest) + '"' + (sections.includes(id.split('/')[0]) ? ' aria-current="true"' : '') + '>' + title + '</a>'
   ).join('');
   const outline = page.headings.filter(heading => heading.depth > 1 && heading.depth < 4).map(heading =>
     '<a class="depth-' + heading.depth + '" href="#' + heading.slug + '">' + escape(heading.text) + '</a>'
@@ -166,18 +203,21 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     ? '<a href="' + hrefFor(entry.id) + '"><span>' + (i ? '下一页' : '上一页') + '</span>' + escape(entry.title) + '</a>'
     : '<span></span>'
   ).join('');
+  const description = plain(page.code.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? page.title).slice(0, 145);
   const metadata = [
     '<link rel="stylesheet" href="' + new URL('guide.css', origin).pathname + '">',
     '<script defer src="' + new URL('guide.js', origin).pathname + '"></script>',
-    '<meta name="description" content="' + escape(page.title + ' · Echo 主题使用教程') + '">',
+    '<meta name="description" content="' + escape(description) + '">',
     '<link rel="icon" href="' + new URL('favicon.svg', origin).pathname + '">',
     '<link rel="canonical" href="' + new URL(pagePath(id), origin).href + '">',
     ...(local ? ['<meta name="robots" content="noindex, nofollow">'] : []),
   ].join('\n');
   const slots = {
     title: escape(page.title + ' · Echo 文档'),
-    metadata, brand: hrefFor('index'), navigation: nav, outline, guide: code, adjacent,
-    group: escape(page.group),
+    metadata, brand: hrefFor('index'), navigation: nav, outline, adjacent, shortcuts,
+    github: new URL('github.svg', origin).pathname,
+    source: 'https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file,
+    guide: code.replace('<!-- preview -->', () => preview(origin)),
     'search-url': new URL('search.json', origin).pathname,
     'mobile-outline': outline ? '<details class="mobile-outline"><summary>本页内容</summary><nav aria-label="本页内容">' + outline + '</nav></details>' : '',
   };

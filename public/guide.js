@@ -1,15 +1,49 @@
 'use strict';
 
+const root = document.documentElement;
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeButton = document.querySelector('#theme');
+const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+function syncTheme() {
+  const label = dark() ? '切换到浅色模式' : '切换到深色模式';
+  themeButton.title = label;
+  themeButton.setAttribute('aria-label', label);
+}
+themeButton.onclick = () => {
+  root.dataset.theme = dark() ? 'light' : 'dark';
+  try { localStorage.setItem('echo-docs-theme', root.dataset.theme); } catch {}
+  syncTheme();
+};
+systemTheme.addEventListener('change', syncTheme);
+syncTheme();
+
 const sidebar = document.querySelector('.sidebar');
 const toggle = document.querySelector('#toggle');
 const mobile = matchMedia('(max-width: 780px)');
 const currentPage = sidebar.querySelector('[aria-current]');
+const chapters = document.querySelector('#chapters');
+const content = document.querySelector('#content');
+const sections = [...chapters.querySelectorAll('details')];
+try {
+  const closed = JSON.parse(sessionStorage.getItem('echo-closed') || '[]');
+  for (const section of sections) {
+    if (closed.includes(section.querySelector('summary').textContent) && !section.contains(currentPage))
+      section.open = false;
+  }
+} catch {}
+chapters.addEventListener('toggle', () => {
+  const closed = sections.filter(s => !s.open).map(s => s.querySelector('summary').textContent);
+  try { sessionStorage.setItem('echo-closed', JSON.stringify(closed)); } catch {}
+}, true);
+
 function showMenu(open) {
   sidebar.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
+  content.inert = open;
   if (open) {
-    currentPage?.focus({ preventScroll: true });
-    currentPage?.scrollIntoView({ block: 'nearest' });
+    currentPage.closest('details').open = true;
+    currentPage.focus({ preventScroll: true });
+    currentPage.scrollIntoView({ block: 'nearest' });
   }
 }
 toggle.onclick = () => showMenu(!sidebar.classList.contains('open'));
@@ -19,7 +53,7 @@ sidebar.addEventListener('click', event => {
 mobile.addEventListener('change', () => showMenu(false));
 if (!mobile.matches) currentPage?.scrollIntoView({ block: 'nearest' });
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target) && !sidebar.contains(event.target)) showMenu(false);
+  if (sidebar.classList.contains('open') && !toggle.contains(event.target) && !sidebar.contains(event.target)) showMenu(false);
 });
 document.querySelector('.mobile-outline')?.addEventListener('click', event => {
   if (event.target.closest('a')) event.currentTarget.open = false;
@@ -84,6 +118,24 @@ function match(page, words) {
   return best;
 }
 
+function highlight(container, text, words) {
+  let rest = text;
+  while (rest && words.length) {
+    const lower = rest.toLowerCase();
+    let start = rest.length, length = 0;
+    for (const word of words) {
+      const pos = lower.indexOf(word);
+      if (pos >= 0 && pos < start) { start = pos; length = word.length; }
+    }
+    if (!length) break;
+    const mark = document.createElement('mark');
+    mark.textContent = rest.slice(start, start + length);
+    container.append(rest.slice(0, start), mark);
+    rest = rest.slice(start + length);
+  }
+  container.append(rest);
+}
+
 function search() {
   if (!pages) return;
   const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -95,10 +147,11 @@ function search() {
     link.href = page.href + (section.anchor ? '#' + encodeURIComponent(section.anchor) : '');
     const group = document.createElement('small');
     group.textContent = page.group;
-    link.append(group, page.title + (section.heading ? ' › ' + section.heading : ''));
+    link.append(group);
+    highlight(link, page.title + (section.heading ? ' › ' + section.heading : ''), words);
     if (words.length) {
       const summary = document.createElement('span');
-      summary.textContent = snippet;
+      highlight(summary, snippet, words);
       link.append(summary);
     }
     results.append(link);
@@ -131,7 +184,7 @@ modal.onkeydown = event => {
   }
 };
 addEventListener('keydown', event => {
-  if (event.isComposing) return;
+  if (event.isComposing || document.querySelector('.lightbox[open]')) return;
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     if (modal.open) modal.close(); else openSearch();
@@ -144,33 +197,127 @@ addEventListener('keydown', event => {
   }
 });
 
-for (const pre of document.querySelectorAll('pre')) {
-  const code = pre.querySelector('code');
-  if (!code) continue;
+// Group only explicitly paired fences. Without JS both commands remain readable.
+let manager = 'npm';
+try { if (localStorage.getItem('echo-pm') === 'pnpm') manager = 'pnpm'; } catch {}
+const managerGroups = [];
+function selectManager(value) {
+  manager = value;
+  for (const group of managerGroups) {
+    for (const { tab, pre } of group) {
+      const active = pre.dataset.pm === manager;
+      pre.hidden = !active;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
+  }
+}
+
+function managerTabs(panels) {
+  const list = document.createElement('div');
+  list.className = 'manager';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', '包管理器');
+  const group = panels.map(pre => {
+    const tab = document.createElement('button');
+    const name = pre.dataset.pm;
+    tab.type = 'button';
+    tab.textContent = name;
+    tab.id = 'tab-' + managerGroups.length + '-' + name;
+    tab.setAttribute('role', 'tab');
+    pre.id = tab.id + '-code';
+    pre.setAttribute('role', 'tabpanel');
+    pre.setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('aria-controls', pre.id);
+    tab.onclick = () => {
+      selectManager(name);
+      try { localStorage.setItem('echo-pm', name); } catch {}
+    };
+    list.append(tab);
+    return { tab, pre };
+  });
+  list.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? list.firstChild : event.key === 'End' ? list.lastChild
+      : group.find(item => item.tab !== event.target).tab;
+    next.click();
+    next.focus();
+  };
+  managerGroups.push(group);
+  return list;
+}
+
+function copyButton(wrapper) {
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'copy';
+  copy.setAttribute('aria-live', 'polite');
+  copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>复制</span>';
+  const label = copy.lastChild;
+  let reset;
+  copy.onclick = async () => {
+    const code = wrapper.querySelector('pre:not([hidden]) code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      label.textContent = '已复制';
+    } catch {
+      getSelection()?.selectAllChildren(code);
+      label.textContent = '请手动复制';
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { label.textContent = '复制'; }, 1800);
+  };
+  return copy;
+}
+
+for (const pre of content.querySelectorAll('pre')) {
+  if (pre.closest('.code-block') || !pre.querySelector('code')) continue;
+  const next = pre.nextElementSibling;
+  const paired = pre.dataset.pm === 'npm' && next?.dataset.pm === 'pnpm';
+  const panels = paired ? [pre, next] : [pre];
   const wrapper = document.createElement('div');
   wrapper.className = 'code-block';
   pre.before(wrapper);
   const head = document.createElement('div');
   head.className = 'code-head';
-  const lang = document.createElement('span');
-  lang.textContent = pre.dataset.language || 'text';
-  const copy = document.createElement('button');
-  copy.type = 'button';
-  copy.className = 'copy';
-  copy.textContent = '复制代码';
-  copy.setAttribute('aria-live', 'polite');
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.textContent = '已复制';
-    } catch {
-      getSelection()?.selectAllChildren(code);
-      copy.textContent = '已选中，请手动复制';
-    }
-    setTimeout(() => { copy.textContent = '复制代码'; }, 1800);
+  const label = paired ? managerTabs(panels) : document.createElement('span');
+  if (!paired) label.textContent = pre.dataset.language || 'text';
+  for (const block of panels) block.tabIndex = 0;
+  head.append(label, copyButton(wrapper));
+  wrapper.append(head, ...panels);
+}
+selectManager(manager);
+
+const preview = document.querySelector('.preview');
+if (preview) {
+  const views = preview.querySelectorAll('.views a');
+  const shot = preview.querySelector('.shot');
+  const thumbnail = shot.querySelector('img');
+  const zoom = preview.querySelector('.zoom');
+  const box = preview.querySelector('dialog');
+  const full = box.querySelector('img');
+  zoom.hidden = false;
+  for (const view of views) {
+    view.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      for (const a of views) a.removeAttribute('aria-current');
+      view.setAttribute('aria-current', 'true');
+      shot.href = view.href;
+      shot.classList.toggle('phone', view.dataset.view === 'mobile');
+      thumbnail.src = view.href;
+      thumbnail.alt = view.dataset.alt;
+    };
+  }
+  zoom.onclick = shot.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    full.src = shot.href;
+    full.alt = thumbnail.alt;
+    box.showModal();
   };
-  head.append(lang, copy);
-  wrapper.append(head, pre);
+  box.onclick = () => box.close();
 }
 
 const outline = [...document.querySelectorAll('.outline nav a')].map(link => ({
@@ -184,12 +331,14 @@ for (const { link, heading } of outline) {
   marker.setAttribute('aria-label', '定位到' + heading.textContent);
   heading.append(marker);
 }
+const back = document.querySelector('.to-top');
 const wide = matchMedia('(min-width: 1181px)');
 let selected;
 let queued = false;
 function track() {
   queued = false;
   if (!wide.matches || !outline.length) return;
+  back.classList.toggle('visible', scrollY > 320);
   let left = 0, right = outline.length;
   while (left < right) {
     const mid = Math.floor((left + right) / 2);

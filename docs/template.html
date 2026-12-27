@@ -1,18 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title><!-- title --></title>
+  <script>
+    try {
+      const theme = localStorage.getItem('echo-docs-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <!-- metadata -->
 </head>
 <body>
   <a class="skip" href="#content">跳到正文</a>
   <header class="topbar">
-    <button id="toggle" type="button" aria-expanded="false" aria-controls="chapters">目录</button>
-    <a href="<!-- brand -->" class="brand">Echo<small>使用文档</small></a>
-    <div class="header-actions">
-      <button class="search-button" type="button" aria-haspopup="dialog">搜索文档 <kbd>Ctrl K</kbd></button>
+    <div class="bar-inner">
+      <button id="toggle" class="icon-button" type="button" aria-label="文档目录" aria-expanded="false" aria-controls="chapters">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+      </button>
+      <a href="<!-- brand -->" class="brand">Echo <small>文档</small></a>
+      <button class="search-button" type="button" aria-haspopup="dialog" aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <span>搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <nav class="shortcuts" aria-label="常用章节"><!-- shortcuts --></nav>
+      <div class="actions">
+        <button class="icon-button" id="theme" type="button" aria-label="切换深浅模式">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+        </button>
+        <a href="https://github.com/mostecho/Echo-demo" class="icon-button" title="GitHub · Echo 主题源码" aria-label="GitHub · Echo 主题源码">
+          <img alt="" src="<!-- github -->" width="20" height="20">
+        </a>
+      </div>
     </div>
   </header>
   <div class="layout">
@@ -20,20 +41,32 @@
       <nav id="chapters" aria-label="文档目录"><!-- navigation --></nav>
     </aside>
     <main id="content" tabindex="-1">
-      <p class="group-label"><!-- group --></p>
       <!-- mobile-outline -->
-      <!-- guide -->
+      <article><!-- guide --></article>
+      <div class="edit"><a href="<!-- source -->">在 GitHub 上编辑此页 ↗</a></div>
       <nav class="adjacent" aria-label="翻页"><!-- adjacent --></nav>
     </main>
-    <aside class="outline"><p>本页内容</p><nav aria-label="本页内容"><!-- outline --></nav></aside>
+    <aside class="outline">
+      <div>
+        <p>本页目录</p>
+        <nav aria-label="本页目录"><!-- outline --></nav>
+      </div>
+      <a class="to-top" href="#top">回到顶部 ↑</a>
+    </aside>
   </div>
   <dialog data-index="<!-- search-url -->" id="doc-search" aria-labelledby="search-title">
     <h2 id="search-title" hidden>搜索文档</h2>
     <div class="search-row">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
       <input type="search" placeholder="搜索字段、命令或功能" aria-label="搜索字段、命令或功能">
       <button type="button" data-close aria-label="关闭搜索">关闭</button>
     </div>
     <div id="results" aria-live="polite"></div>
+    <div class="search-help"><kbd>↑</kbd> <kbd>↓</kbd> 选择　<kbd>Enter</kbd> 打开　<kbd>Esc</kbd> 关闭</div>
   </dialog>
+  <noscript><style>
+    #toggle,.search-button,#theme {display:none}
+    .sidebar {display:block;position:static;height:auto;max-height:35vh}
+  </style></noscript>
 </body>
 </html>

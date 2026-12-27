@@ -34,7 +34,9 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.ok(index.includes(`href="${base}writing/external/"`));
     assert.ok(index.includes(`href="${base}getting-started/first-blog/"`));
     assert.ok(index.includes(`href="${base}getting-started/migrate/"`));
-    assert.doesNotMatch(index, /href="[^"]*\.md(?:#|")/);
+    const edit = 'href="https://github.com/mostecho/Echo-docs/edit/main/docs/guide.md"';
+    assert.ok(index.includes(edit));
+    assert.doesNotMatch(index.replace(edit, ''), /href="[^"]*\.md(?:#|")/);
     assert.doesNotMatch(index, /id="search-data"|site-link|查看演示站/);
     assert.ok(index.includes(`data-index="${base}search.json"`));
     const records = await buildSearch(siteUrl);
