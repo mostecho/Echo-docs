@@ -27,9 +27,14 @@ pnpm run verify:production
 
 ## 本地预览构建
 
-```bash
+```bash npm
 npm run build -- --local
 npm run preview
+```
+
+```bash pnpm
+pnpm run build --local
+pnpm run preview
 ```
 
 预览构建带 `noindex`，`robots.txt` 禁止抓取且无 Sitemap。上线时重新运行正式构建。

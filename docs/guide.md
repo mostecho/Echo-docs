@@ -1,11 +1,11 @@
 # Echo 博客主题
 
-Echo 是一款基于 Astro 的个人博客主题。用 Markdown 写文章和说说，在本地配置面板换头像、调配色、整理导航，最后发布为静态网站。
+Echo 是一款基于 Astro 的个人博客主题，支持 Markdown 写作、说说、图库和可视化配置。
 
 ## 从这里开始
 
 1. [安装 Echo](pages/getting-started/install.md)，在电脑上预览自己的空白博客。
-2. 打开[配置面板](pages/configuration/panel.md)，换上自己的资料，写下[第一篇文章](pages/getting-started/first-blog.md)。
+2. 在[配置面板](pages/configuration/panel.md)换头像，写下[第一篇文章](pages/getting-started/first-blog.md)。
 3. 发布到 [GitHub Pages](pages/deployment/github-pages.md) 或[其他静态托管平台](pages/deployment/hosting.md)。
 
 已有博客？可以直接看[迁移文章与图片](pages/getting-started/migrate.md)或[升级与回退](pages/getting-started/upgrade.md)。
@@ -14,7 +14,7 @@ Echo 是一款基于 Astro 的个人博客主题。用 Markdown 写文章和说�
 
 <!-- preview -->
 
-截图来自 Echo 的[示例文章](/posts/)。新站保留主题和配置，不含示例文章与作者资料。
+以上是 Echo 的实际页面。[示例文章](/posts/)和作者资料不会随主题安装。
 
 ## 快速建站
 

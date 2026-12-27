@@ -6,11 +6,12 @@
 
 ```bash
 node --version
-command -v node
 npm --version
 ```
 
-最低版本为 `22.23.4`。在 VS Code 集成终端和系统终端分别查看实际路径，统一 shell 的版本管理器初始化。项目的 `.nvmrc` 可供已安装的 nvm 使用。
+Node.js 最低版本为 `22.23.4`。更新后重新打开 VS Code 和终端。如果两处的版本不同，在 macOS 或 Linux 运行 `command -v node`，在 Windows 运行 `where.exe node`，对照安装路径。
+
+已安装 nvm 的 macOS 或 Linux 用户可以在博客根目录读取 `.nvmrc`，切换到项目使用的版本。
 
 ```bash
 nvm install

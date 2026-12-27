@@ -232,3 +232,13 @@ dialog::backdrop { background:#11121a78; }
   .code-head { padding-inline:.85rem; }
   .manager { gap:.8rem; }
 }
+
+/* Wrap shell commands visually. Preserve the exact command in the clipboard. */
+pre[data-language="bash"] code { white-space:pre-wrap; overflow-wrap:anywhere; }
+pre[data-language="bash"] .line { width:100%; }
+article :is(h1,h2,h3) > span[aria-hidden] { position:absolute; }
+article :is(h1,h2,h3):has(> span:target) { color:var(--accent); }
+@media(max-width:780px) {
+  .copy,.zoom,.manager button,.views a { min-height:2.75rem; }
+  .lightbox:has(img[src$=".jpg"]:not([src$="mobile.jpg"])) img { max-width:none; width: min(850px, 125dvh); max-height:none; }
+}

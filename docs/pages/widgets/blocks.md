@@ -96,7 +96,7 @@
 
 ## 从 Markdown 到网页
 
-以 `:::note[提示]{type="tip"}` 为例。从 0.1.10 起，`astro.config.mjs` 启用 Astro 的 Sätteri 渲染器和 `directive` 选项，识别标题、属性和内部 Markdown。`scripts/remark-article-widgets.mjs` 把提示容器转换成 `aside.aw-note`，加上 `data-tone="tip"`。`src/styles/article-widgets.css` 按这个属性设置颜色。折叠框使用浏览器原生的 `details`，标签页切换和图表显示由客户端脚本处理。
+以 `:::note[提示]{type="tip"}` 为例。从 0.1.10 起，`astro.config.mjs` 启用 Astro 的 Sätteri 渲染器和 `directive` 选项，识别标题、属性和内部 Markdown。`scripts/remark-article-widgets.mjs` 把提示容器转换成 `aside.aw-note`，加上 `data-tone="tip"`。`src/styles/article-widgets.css` 按这个属性设置颜色。折叠框使用浏览器原生的 `details`。流程图在构建时生成，统计图和乐谱由浏览器绘制。
 
 只改提示框外观时，在 `src/styles/custom.css` 添加下面的规则。升级会保留这个文件。此例加粗建议框左侧的边线，不会改变警告框和其他文章的布局。
 

@@ -20,6 +20,13 @@ npm run dev
 
 用 `npm test` 单独检查文档渲染，`npm run build` 会依次执行测试、静态构建和链接检查。若本地依赖损坏，请保留 `package-lock.json` 并运行 `npm ci` 重新安装。
 
+## 维护教程
+
+- 新页面先写一句用途，再给出可复制的示例。把不常用的方案放入带有唯一 `id` 的 `<details>`，首行使用 `<summary>`。搜索结果会定位并展开该小节。
+- 相邻的两个命令块分别标记为 `bash npm` 和 `bash pnpm`，即可切换包管理器。普通代码块继续使用原语言名。
+- 首页的 `<!-- preview -->` 在构建时替换为主题实景。更新截图请使用演示站，替换 `public/previews/` 下对应的 JPG。桌面比例为 16∶10，手机为竖屏。
+- 保持已有页面地址稳定。修改小节标题时，可在 `scripts/docs.mjs` 的 `formerHeadings` 中保留旧书签。发布前运行 `npm run build` 检查链接。
+
 ## 地址配置
 
 复制 `.env.example` 为 `.env` 后修改。博客演示站可在另一个终端启动。

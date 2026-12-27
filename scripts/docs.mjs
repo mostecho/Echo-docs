@@ -143,6 +143,23 @@ async function readDocs() {
   return value;
 }
 
+// Keep bookmarked sections usable after moving or shortening the copy.
+const formerHeadings = {
+  index: { 'echo-博客主题': 'echo-使用文档', '从这里开始': '第一次用-echo', '常用入口': '按功能查找', '主题实景': '对照文章效果' },
+  'getting-started/install': { '安装-echo': '安装', '创建博客': '使用安装器', '本地预览': '确认安装结果' },
+  'getting-started/first-blog': { '换成自己的资料': '先认清两个终端' },
+  'configuration/site': { '名称与网址': '站点信息-1' },
+  'configuration/footer': { '版权与运行天数': '页脚-1' },
+  'customization/styles': { '调整正文链接': '自定义样式-1' },
+};
+
+function restoreBookmarks(id, html) {
+  for (const [target, alias] of Object.entries(formerHeadings[id] ?? {})) {
+    html = html.replace(`id="${target}">`, `id="${target}"><span id="${alias}" aria-hidden="true"></span>`);
+  }
+  return html;
+}
+
 function preview(origin) {
   const views = [
     ['home', '首页', '首页的置顶文章、作者卡与分类'],
@@ -217,7 +234,7 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     metadata, brand: hrefFor('index'), navigation: nav, outline, adjacent, shortcuts,
     github: new URL('github.svg', origin).pathname,
     source: 'https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file,
-    guide: code.replace('<!-- preview -->', () => preview(origin)),
+    guide: restoreBookmarks(id, code).replace('<!-- preview -->', () => preview(origin)),
     'search-url': new URL('search.json', origin).pathname,
     'mobile-outline': outline ? '<details class="mobile-outline"><summary>本页内容</summary><nav aria-label="本页内容">' + outline + '</nav></details>' : '',
   };
@@ -228,7 +245,7 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
 // become navigation targets, and code examples should be searchable as text.
 function plain(html) {
   const entities = { amp: '&', quot: '"', lt: '<', gt: '>', apos: "'", '#39': "'" };
-  return html.replace(/<\/(?:p|li|td|th|pre|h[1-6])>/g, ' ')
+  return html.replace(/<\/(?:p|li|td|th|pre|summary|h[1-6])>/g, ' ')
     .replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, key) => entities[key])
     .replace(/\s+/g, ' ').trim();
 }
@@ -236,8 +253,9 @@ function plain(html) {
 export async function buildSearch(siteUrl) {
   const pages = await loadDocs();
   return pages.map(({ id, title, group, code }) => {
-    const sections = code.split(/(?=<h[23] id=")/).map(part => {
-      const match = part.match(/^<h[23] id="([^"]+)">([\s\S]+?)<\/h[23]>/);
+    const sections = code.split(/(?=<(?:h[23]|details) id=")/).map(part => {
+      const match = part.match(/^<h[23] id="([^"]+)">([\s\S]+?)<\/h[23]>/)
+        ?? part.match(/^<details id="([^"]+)">\s*<summary>(.*?)<\/summary>/);
       return {
         anchor: match?.[1] ?? '',
         heading: match ? plain(match[2]) : '',

@@ -1,6 +1,6 @@
 # 安装 Echo
 
-这一步会在电脑上创建一个空白博客。已有 Echo 站点请看[升级与回退](upgrade.md)，从其他主题搬家请看[迁移博客](migrate.md)。
+用安装器创建空白博客。旧站请看[升级与回退](upgrade.md)或[迁移博客](migrate.md)。
 
 ## 检查 Node.js
 
@@ -42,7 +42,7 @@ pnpm run dev
 
 ## 其他安装方式
 
-<details>
+<details id="使用独立-zip">
 <summary>下载独立 ZIP</summary>
 
 下载 [echo-theme.zip](https://mostecho.github.io/Echo-demo/downloads/echo-theme.zip)，解压后进入包含 `package.json` 和 `echo-theme.json` 的目录。
@@ -57,11 +57,11 @@ pnpm install
 pnpm run dev
 ```
 
-GitHub 的「Download ZIP」包含演示文章。需要空白博客时，请用本节的独立 ZIP。
+使用 pnpm 时，提交生成的 `pnpm-lock.yaml`，保留 `pnpm-workspace.yaml`，移除解压时自带的 `package-lock.json`。GitHub 的「Download ZIP」包含演示文章，需要空白博客时请用本节的独立 ZIP。
 
 </details>
 
-<details>
+<details id="先下载安装包">
 <summary>先下载安装器，再从本地文件创建</summary>
 
 也可以下载 [create-astro-echo.tgz](https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz) 和 [SHA256 校验值](https://mostecho.github.io/Echo-demo/downloads/SHA256SUMS)。在安装包所在目录运行 `npx ./create-astro-echo.tgz init my-blog`。用 pnpm 可在末尾加 `--pm pnpm`。这种方式仍需要联网安装项目依赖。
@@ -70,7 +70,7 @@ GitHub 的「Download ZIP」包含演示文章。需要空白博客时，请用�
 
 </details>
 
-<details>
+<details id="从源码创建">
 <summary>从 Echo-demo 源码创建</summary>
 
 克隆 [Echo-demo](https://github.com/mostecho/Echo-demo) 得到带示例的演示站。已下载 [源码压缩包](https://github.com/mostecho/Echo-demo/archive/refs/heads/main.zip) 时，解压后进入含 `package.json` 的目录从第三行开始。
@@ -127,7 +127,7 @@ npm run dev
 
 ## 旧命令与维护工具
 
-<details>
+<details id="旧命令对照表">
 <summary>从旧版升级，查看命令对照表</summary>
 
 从 0.1.13 开始，日常操作用上面的命令即可。少用的维护工具可以直接交给 Node 运行，npm 和 pnpm 用户的写法相同。升级后若有自己编写的自动任务，检查是否用过左栏命令。

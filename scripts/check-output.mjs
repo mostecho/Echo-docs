@@ -18,7 +18,14 @@ for (const page of docPages) {
   const url = new URL(route, site);
   const html = readFileSync(join('dist', route, 'index.html'), 'utf8');
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), page.id + ' canonical');
-  assert.ok(html.includes('aria-current="page"'), page.id + ' active navigation');
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, page.id + ' duplicate IDs');
+  assert.equal((html.match(/<h1[ >]/g) || []).length, 1, page.id + ' page heading');
+  assert.equal((html.match(/aria-current="page"/g) || []).length, 1, page.id + ' active navigation');
+  assert.ok(html.includes(`href="${url.pathname}" aria-current="page"`), page.id + ' active page URL');
+  const source = 'href="https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file + '"';
+  assert.ok(html.includes(source), page.id + ' source');
+  assert.doesNotMatch(html.replace(source, ''), /href="(?!https?:)[^"]*\.md(?:#|")/, page.id);
   assert.ok(!html.includes('class="site-link"') && !html.includes('id="search-data"'));
   assert.ok(html.includes(`data-index="${site.pathname}search.json"`));
   const record = index.find(entry => entry.href === url.pathname);

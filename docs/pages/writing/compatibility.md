@@ -1,8 +1,6 @@
 # 字段转换
 
-迁移文章时也要迁移封面。下方的 `/images/arcade.webp` 对应新站的 `public/images/arcade.webp`，可替换成自己的图片。
-
-现有 Markdown / MDX 文章可复制到 `src/content/posts/`。先检查头部字段，再处理正文中原主题的专用语法。
+把原有的 Markdown 或 MDX 文件复制到 `src/content/posts/`。先核对文章头部字段，再替换正文里原主题专用的标签。
 
 ## 字段优先级
 
@@ -20,6 +18,8 @@
 `pinned: false` 与 `sticky: 2` 同时存在时仍会置顶。只使用 `sticky: 0` 时保持普通文章。日期、标题、分类等正文头部字段尽量填写有效值，选填字段可以省略。
 
 ## 转换例子
+
+示例封面 `/images/arcade.webp` 对应 `public/images/arcade.webp`。迁移时请一起复制图片，或换成自己的路径。
 
 ```yaml {3-9}
 ---

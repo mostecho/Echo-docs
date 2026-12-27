@@ -31,10 +31,11 @@ try {
       section.open = false;
   }
 } catch {}
-chapters.addEventListener('toggle', () => {
+// Persist the native disclosure state before a following navigation can interrupt it.
+new MutationObserver(() => {
   const closed = sections.filter(s => !s.open).map(s => s.querySelector('summary').textContent);
   try { sessionStorage.setItem('echo-closed', JSON.stringify(closed)); } catch {}
-}, true);
+}).observe(chapters, { subtree: true, attributeFilter: ['open'] });
 
 function showMenu(open) {
   sidebar.classList.toggle('open', open);
@@ -162,7 +163,11 @@ function search() {
 searchButton.onclick = openSearch;
 modal.querySelector('[data-close]').onclick = () => modal.close();
 modal.onclick = event => {
-  if (event.target.closest('a')) modal.close();
+  const link = event.target.closest('a');
+  if (link) {
+    modal.close();
+    if (link.href === location.href) openLinkedExample();
+  }
   if (event.target !== modal) return;
   const r = modal.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
@@ -319,6 +324,18 @@ if (preview) {
   };
   box.onclick = () => box.close();
 }
+
+function openLinkedExample() {
+  // Fragment targeting can run after deferred scripts on an initial page load.
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target?.matches('article details')) return;
+  target.open = true;
+  target.scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', openLinkedExample);
+openLinkedExample();
 
 const outline = [...document.querySelectorAll('.outline nav a')].map(link => ({
   link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))),

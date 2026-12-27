@@ -1,6 +1,6 @@
 # 卡片组件
 
-示例中的 `/posts/writing/` 是演示文章，请把它换成实际路径。仓库名、组织名和自建服务地址也需要替换。
+在正文里插入文章链接、仓库卡片、对话和时间线。复制示例后，把 `/posts/writing/`、仓库名和服务地址换成自己的。
 
 查看效果　[行内标记](/posts/components/#行内标记) · [卡片与仓库](/posts/components/#卡片与仓库) · [对话](/posts/components/#一段对话) · [时间线](/posts/components/#时间线)
 

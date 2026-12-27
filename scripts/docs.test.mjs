@@ -70,3 +70,36 @@ test('the quick start and install guide use the same official installer for npm 
     assert.ok(guide.includes(`${command}${option}\ncd my-blog\n${pm} run dev`));
   }
 });
+
+test('guide previews and command selectors work at a deployment subpath', async () => {
+  const siteUrl = 'https://docs-check.github.io/notes/';
+  const html = await renderDocs({ siteUrl });
+  for (const name of ['home', 'article', 'about', 'mobile']) {
+    assert.ok(html.includes(`href="/notes/previews/${name}.jpg"`));
+  }
+  assert.ok(html.includes('src="/notes/previews/home.jpg"'));
+  assert.doesNotMatch(html, /<!-- preview -->|<iframe/);
+  for (const page of ['index', 'getting-started/install', 'getting-started/first-blog',
+    'getting-started/upgrade', 'writing/create', 'configuration/panel', 'deployment/hosting']) {
+    const doc = await renderDocs({ page, siteUrl });
+    const managers = [...doc.matchAll(/<pre [^>]*data-pm="(\w+)"/g)].map(m => m[1]);
+    assert.match(managers.join(','), /^npm,pnpm(?:,npm,pnpm)*$/, page);
+    if (page !== 'index') assert.doesNotMatch(doc, /src="[^"]*\/previews\//);
+  }
+});
+
+test('renamed sections accept old links and search lands inside optional examples', async () => {
+  const siteUrl = 'https://docs-check.github.io/';
+  const install = await renderDocs({ siteUrl, page: 'getting-started/install' });
+  const index = await buildSearch(siteUrl);
+  const examples = index.find(row => row.href === '/getting-started/install/').sections;
+  for (const anchor of ['先下载安装包', '从源码创建', '使用独立-zip', '旧命令对照表']) {
+    assert.ok(install.includes(`<details id="${anchor}">`));
+    assert.ok(examples.some(section => section.anchor === anchor && section.heading && section.text));
+  }
+  assert.match(install, /id="确认安装结果"/);
+  const home = await renderDocs({ siteUrl });
+  assert.match(home, /id="对照文章效果"/);
+  assert.match(home, /id="按功能查找"/);
+  assert.equal(docPages.length, new Set(docPages.map(page => page.id)).size);
+});
