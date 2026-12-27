@@ -43,6 +43,12 @@ comment: true
 
 `date` 必填，其余均可省略。正文支持 Markdown。首页可展示最新说说，单条 `comment: false` 关闭回复。
 
+说说页正文也支持[文章里的外挂标签](../widgets/cards.md#行内组件)。例如把下面的一行放在第二条 `---` 之后，在 `/moments/` 页面查看。首页摘要只保留文字。
+
+```markdown
+:label[清晨]{type="tip"} 05:10 到达码头，刚好赶上 :bubble[蓝调时刻]{text="日出前或日落后，天空呈蓝色的一小段时间"}。
+```
+
 ## 视频封面
 
 ```yaml {2-3}
