@@ -1,12 +1,10 @@
 # 时间轴
 
-0.1.4 起新建的空白博客默认关闭这一页。填好内容后，在 `src/data/timeline.ts` 中将 `timelineConfig.enable` 改为 `true`，再检查导航与页面。
-
-访问 `/timeline/`，按日期倒序展示记录。
+时间轴按日期倒序展示站点记录。新站默认关闭，在 `src/data/timeline.ts` 中将 `timelineConfig.enable` 改为 `true` 后，访问 `/timeline/` 查看效果。
 
 ## 完整配置
 
-修改 `src/data/timeline.ts` 中的同名对象和数组，保留文件已有的导入和类型定义。
+修改已有的对象和数组，保留文件顶部的导入和类型定义。
 
 ```ts {9-11}
 export const timelineConfig = {

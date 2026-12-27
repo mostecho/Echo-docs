@@ -1,27 +1,29 @@
 # GitHub Pages
 
-主题仓库已包含 `.github/workflows/deploy.yml`，用于发布博客。
-
-0.1.12 起，新站工作流按锁文件选择工具。提交 `package-lock.json` 的站点运行 `npm ci`，提交 `pnpm-lock.yaml` 的站点使用 pnpm 11 和 `pnpm install --frozen-lockfile`。pnpm 项目也要提交 `pnpm-workspace.yaml`。请只提交一种锁文件。已有博客升级时会保留原工作流，切换工具需对照新版检查自己的部署文件。
+Echo 自带 GitHub Pages 工作流。第一次设置好仓库后，向 `main` 分支推送文章就会自动发布。
 
 ## 首次部署
 
-1. 在 GitHub 建一个自己的空仓库，跳过创建 README、许可证和 `.gitignore`，这些文件已经在主题里。
-2. 在含 `package.json` 的项目目录提交并推送源码。将下面的用户名和仓库名换成自己的。已有本地仓库可以跳过 `git init`。从克隆开始时，先用 `git remote -v` 检查 `origin`，已有地址时用 `git remote set-url origin <自己的仓库地址>`。
-3. 仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。若推送时还没设置 Pages，在 **Actions → Deploy blog to GitHub Pages** 点击 **Run workflow**。
-4. 等部署成功后，从 Pages 设置或工作流结果打开站点。
+在 GitHub 新建空仓库，跳过 README、许可证和 `.gitignore`。在自己的博客根目录打开终端。已有 Git 仓库时跳过第一行。
 
-提交前用 `git status --short` 确认本机 `.env`、个人草稿和未公开素材没有被加入。
-
-```bash {6-7}
+```bash
 git init
-git add .
 git status --short
+```
+
+检查待提交的文件，排除私密草稿、未公开素材和本机 `.env`。如果使用 pnpm 11，请提交 `pnpm-lock.yaml` 和 `pnpm-workspace.yaml`。npm 用户提交 `package-lock.json`。一个博客只保留一种包管理器的锁文件。
+
+将下面的 `your-name` 和 `my-blog` 换成刚建好的仓库地址。若 `git remote -v` 已列出 `origin`，请先确认它指向自己的仓库，再跳过设置远程地址的那一行。
+
+```bash {4}
+git add .
 git commit -m "Create my Echo blog"
 git branch -M main
 git remote add origin https://github.com/your-name/my-blog.git
 git push -u origin main
 ```
+
+打开仓库的 **Settings → Pages**，将 **Source** 设为 **GitHub Actions**。若首次推送时还没设置 Pages，在 **Actions → Deploy blog to GitHub Pages** 点击 **Run workflow**。部署成功后，从工作流结果打开网站。
 
 若 Git 要求填写提交身份，先设置 `git config user.name "你的名字"` 和 `git config user.email "你的邮箱"`，再重试提交。认证操作见 [GitHub 的上传指南](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)。
 
@@ -29,6 +31,8 @@ git push -u origin main
 用户名.github.io 仓库 → https://用户名.github.io/
 普通 echo 仓库 → https://用户名.github.io/echo/
 ```
+
+新站的 `.github/workflows/deploy.yml` 根据锁文件运行 `npm ci` 或 `pnpm install --frozen-lockfile`。已有站点升级时保留原工作流，切换工具前请核对部署文件。
 
 工作流从 Pages 设置读取 `SITE_URL`，自动生成根路径或仓库子路径，无需修改源码的 `base`。
 

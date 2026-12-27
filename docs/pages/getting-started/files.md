@@ -1,5 +1,7 @@
 # 目录结构
 
+日常写作主要用三个目录。文章放在 `src/content/posts/`，图片放在 `public/`，各页面配置放在 `src/data/`。
+
 ## 常用目录
 
 ```text

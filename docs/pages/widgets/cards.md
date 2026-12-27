@@ -1,8 +1,8 @@
 # 卡片组件
 
-在线试用　[行内标记](/posts/components/#行内标记) · [卡片与仓库](/posts/components/#卡片与仓库) · [对话](/posts/components/#一段对话) · [时间线](/posts/components/#时间线)
-
 示例中的 `/posts/writing/` 是演示文章，请把它换成实际路径。仓库名、组织名和自建服务地址也需要替换。
+
+查看效果　[行内标记](/posts/components/#行内标记) · [卡片与仓库](/posts/components/#卡片与仓库) · [对话](/posts/components/#一段对话) · [时间线](/posts/components/#时间线)
 
 ## 链接与仓库
 

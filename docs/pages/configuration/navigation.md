@@ -1,6 +1,6 @@
 # 导航
 
-修改 `src/config.ts` 的 `navConfig`。
+进入[配置面板](panel.md)的「导航与社交」添加菜单，拖动手柄调整顺序。手动修改时，在 `src/config.ts` 找到 `navConfig`。
 
 ## 菜单
 

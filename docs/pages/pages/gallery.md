@@ -1,6 +1,6 @@
 # 图库页
 
-0.1.4 起新建的空白博客默认关闭这一页。填好内容后，在 `src/data/gallery.ts` 中将 `galleryConfig.enable` 改为 `true`，再检查导航与页面。
+图库可以用瀑布流或分组相册展示照片。新站默认关闭，在 `src/data/gallery.ts` 中将 `galleryConfig.enable` 改为 `true` 后，访问 `/gallery/` 查看效果。
 
 ## 添加照片
 

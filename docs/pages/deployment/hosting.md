@@ -1,5 +1,7 @@
 # 静态托管
 
+使用 Netlify、Vercel 或自己的服务器时，先设置公开网址，再构建并发布 `dist/`。GitHub 用户也可以直接使用[内置部署工作流](github-pages.md)。
+
 ## 正式构建
 
 ```dotenv
@@ -7,15 +9,14 @@
 SITE_URL=https://your-domain.com/
 ```
 
-```bash
+先在本地安装依赖并提交锁文件。下面第一行安装依赖，第二行检查并构建网站。
+
+```bash npm
 npm ci
 npm run verify:production
-# 发布 dist/ 目录
 ```
 
-使用 pnpm 11 时，先在本地运行 `pnpm install` 并提交锁文件。在平台上配置以下安装与构建命令，发布目录仍为 `dist/`。
-
-```bash
+```bash pnpm
 pnpm install --frozen-lockfile
 pnpm run verify:production
 ```

@@ -1,6 +1,6 @@
 # 搜索
 
-在 `src/config.ts` 的 `searchConfig` 选择服务。
+个人博客可以先用默认的本地搜索，无需注册服务。文章变多后，可在 `src/config.ts` 的 `searchConfig` 中切换到 Pagefind 或 Algolia。
 
 ## 公共设置
 

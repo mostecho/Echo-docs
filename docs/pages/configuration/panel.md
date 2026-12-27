@@ -1,16 +1,20 @@
 # 配置面板
 
-面板在你的电脑上运行。改动保存到站点源码，日常写作仍使用 Markdown。已有旧站点请先阅读[升级与回退](../getting-started/upgrade.md)。
+在浏览器里改昵称、配色和页面开关。面板只在本机运行，点击「检查并保存」后会写入博客源码。
 
 ## 第一次打开
 
-在包含 `package.json` 的博客根目录打开终端，完成[安装](../getting-started/install.md)后启动面板。使用 pnpm 时运行 `pnpm run config`。
+[安装](../getting-started/install.md)完成后，在博客根目录另开一个终端。
 
-```bash
+```bash npm
 npm run config
 ```
 
-打开终端显示的地址，默认是 `http://127.0.0.1:4399/`。另开终端运行 `npm run dev` 查看博客。面板可以预览个人卡、主色、字号和[生涯时间轴](../pages/about.md#画一条生涯时间轴)，保存后在博客页面检查整体效果。两个服务都可用 Ctrl+C 停止。无需把面板部署到网上。
+```bash pnpm
+pnpm run config
+```
+
+打开终端显示的地址，默认是 `http://127.0.0.1:4399/`。如果尚未启动博客预览，在另一个终端运行 `npm run dev` 或 `pnpm run dev`。面板可以预览个人卡、主色、字号和[生涯时间轴](../pages/about.md#画一条生涯时间轴)，保存后在博客页面检查整体效果。两个服务都可用 Ctrl+C 停止。无需把面板部署到网上。
 
 ## 先改三处
 

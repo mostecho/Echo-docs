@@ -1,8 +1,8 @@
 # 页脚
 
-编辑 `src/config.ts`。
+在[配置面板](panel.md)的「页脚与 404」设置版权年份和运行天数。手动修改时，打开 `src/config.ts`。
 
-## 页脚
+## 版权与运行天数
 
 ```ts
 // footerConfig

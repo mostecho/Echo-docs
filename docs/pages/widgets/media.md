@@ -1,8 +1,8 @@
 # 媒体组件
 
-在线试用　[图片与图组](/posts/components/#图片与图组) · [音频与视频](/posts/components/#音频与视频)
-
 演示站的音视频和照片只用于展示。请把自己的图片放入 `public/images/`，音视频放入 `public/media/`，再按实际文件名修改下方路径。
+
+查看效果　[图片与图组](/posts/components/#图片与图组) · [音频与视频](/posts/components/#音频与视频)
 
 ## 图片与图组
 

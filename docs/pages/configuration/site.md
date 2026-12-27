@@ -1,8 +1,8 @@
 # 站点信息
 
-编辑 `src/config.ts` 中对应对象。
+打开[配置面板](panel.md)的「站点与作者」，设置博客名称、简介和头像。手动编辑时，在 `src/config.ts` 找到 `siteConfig` 和 `authorConfig`。
 
-## 站点信息
+## 名称与网址
 
 ```ts {2-4}
 // siteConfig

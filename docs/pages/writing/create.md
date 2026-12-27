@@ -1,16 +1,18 @@
 # 新建文章
 
-如果刚刚[安装完主题](../getting-started/install.md)，请在自己的博客目录执行命令，例如 `my-blog`。演示仓库和独立站点各有自己的文章目录。
+文章放在 `src/content/posts/`，支持 Markdown 和 MDX。下面的命令都在自己的博客根目录运行。
 
 ## 创建文件
 
-```bash
+```bash npm
 npm run new-post -- hello --title "我的第一篇文章" --category 随笔
-# 创建 src/content/posts/hello.md
-
-npm run new-post -- component-demo --title "组件示例" --mdx --draft
-# 创建 MDX 草稿
 ```
+
+```bash pnpm
+pnpm run new-post hello --title "我的第一篇文章" --category 随笔
+```
+
+命令会生成 `src/content/posts/hello.md`。需要 MDX 草稿时，换一个文件名，在命令末尾加上 `--mdx --draft`。
 
 也可手动在 `src/content/posts/` 下创建 `.md` 或 `.mdx`。头部两个 `---` 之间是 Front Matter。
 

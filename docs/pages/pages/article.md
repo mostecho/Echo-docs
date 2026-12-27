@@ -1,6 +1,6 @@
 # 文章页
 
-修改 `src/data/article.ts` 中的 `articleConfig`。演示站和 0.1.5 起的新站默认关闭侧栏的推荐阅读与最近更新。需要重新启用时，参照[自定义侧栏](../customization/sidebar.md)。
+打开[配置面板](../configuration/panel.md)的「文章阅读」，或修改 `src/data/article.ts` 中的 `articleConfig`。新站默认关闭侧栏的推荐阅读与最近更新，开启方式见[自定义侧栏](../customization/sidebar.md)。
 
 ## 让目录出现在文章开头
 

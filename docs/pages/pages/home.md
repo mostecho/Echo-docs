@@ -1,6 +1,6 @@
 # 首页
 
-修改 `src/data/home.ts` 中的同名对象。
+首页由文章和个人资料自动生成。调整布局可以打开[配置面板](../configuration/panel.md)的「首页布局」，也可以编辑 `src/data/home.ts` 里的 `homeConfig`。
 
 ## 先试着调整首页
 

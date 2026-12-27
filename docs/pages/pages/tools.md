@@ -1,12 +1,10 @@
 # 工具页
 
-0.1.4 起新建的空白博客默认关闭这一页。填好内容后，在 `src/data/tools.ts` 中将 `toolsConfig.enable` 改为 `true`，再检查导航与页面。
-
-访问 `/tools/`，按组展示收藏的工具和站点。
+工具页按分组展示你收藏的站点。新站默认关闭，在 `src/data/tools.ts` 中将 `toolsConfig.enable` 改为 `true` 后，访问 `/tools/` 查看效果。
 
 ## 完整配置
 
-修改 `src/data/tools.ts` 中的同名对象和数组，保留文件已有的导入和类型定义。
+修改已有的对象和数组，保留文件顶部的导入和类型定义。
 
 ```ts {14-19}
 export const toolsConfig = {
