@@ -260,7 +260,7 @@ pre[data-language="bash"] .line { width:100%; }
 .intro .preview + p { text-align:center; }
 .intro ul { list-style:none; padding:0; color:var(--soft); }
 .intro li { padding:.7rem 0; margin:0; border-bottom:1px solid var(--line); }
-.intro li a { display:inline-block; min-width:6rem; }
+.intro li a { display:inline-block; min-width:6em; }
 @media(min-width:1181px) {
   .layout:has(.intro) { grid-template-columns:var(--left) minmax(0,1fr); }
   .layout:has(.intro) .outline { display:none; }
@@ -274,9 +274,14 @@ main:has(.intro) .mobile-outline { display:none; }
 /* Search results point to the individual field, even in long sections. */
 .fields h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem .8rem; margin:0; padding-top:1.14rem; font-size:1rem; letter-spacing:0; }
 .fields h3 code { font-weight:450; background:none; color:var(--accent); padding:0; }
-.fields h3 + p { color:var(--soft); font-size:.93rem; margin:.28rem 0 0; padding-bottom:1.1rem; border-bottom:1px solid var(--line); }
-.fields h3:target,.fields h3:target + p { background:var(--wash); box-shadow:.8rem 0 var(--wash),-.8rem 0 var(--wash); }
-.fields h2 + p,.fields h3 + p + p { margin-bottom:0; font-weight:600; }
+.fields h3 + p { color:var(--soft); font-size:.93rem; margin:0; padding:.28rem 0 1.1rem; border-bottom:1px solid var(--line); }
+.fields small { display:none; margin-top:.38rem; font-size:.88rem; }
+.fields small.first,.fields h3:target + p small { display:block; }
+.fields small code { color:var(--soft); }
+.fields h3:target,.fields h3:target + p { background:var(--wash); margin-inline:-.8rem; padding-inline:.8rem; border-color:transparent; }
+.fields h3:target { border-radius:.7rem .7rem 0 0; }
+.fields h3:target + p { border-radius:0 0 .7rem .7rem; }
+.fields h2 { margin-bottom:.2rem; }
 @media(max-width:600px) {
   article table { display:block; }
   table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -289,4 +294,5 @@ main:has(.intro) .mobile-outline { display:none; }
   table:not(:has([data-label])):has(th:nth-child(3)) { display:table; }
   table:not(:has([data-label])):has(th:nth-child(3)) :is(thead,tbody,tr,td) { display:revert; position:static; clip-path:none; width:auto; height:auto; padding:.2rem; }
   .intro li a { display:block; }
+
 }

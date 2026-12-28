@@ -19,7 +19,8 @@ function describe(f) {
     : code(Array.isArray(f.value) ? JSON.stringify(f.value) : f.value));
   const limits = f.choices ? Object.keys(f.choices).map(code).join(' / ')
     : f.min != null ? (f.max == null ? '≥ ' + f.min : f.min + '–' + f.max) : '';
-  return ['默认 ' + value, limits, f.hint.replace(/^默认(关闭| 0)，/, '')].filter(Boolean).join('　');
+  const hint = f.hint.replace(/^默认(关闭| 0)，/, '').replace(/^允许 1 到 60 秒。$/, '');
+  return ['默认 ' + value, limits, hint].filter(Boolean).join('　');
 }
 
 try {
@@ -37,11 +38,9 @@ try {
     parts.push('## ' + name);
     let file;
     for (const f of items) {
-      if (file !== f.file) {
-        file = f.file;
-        parts.push(code(file));
-      }
-      parts.push('### ' + f.label + ' ' + code(f.id), describe(f));
+      const path = '<small' + (file === f.file ? '' : ' class="first"') + '>' + code(f.file) + '</small>';
+      parts.push('### ' + f.label + ' ' + code(f.id), describe(f) + ' ' + path);
+      file = f.file;
     }
   }
   const markdown = parts.join('\n\n') + '\n';

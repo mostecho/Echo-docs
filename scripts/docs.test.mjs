@@ -103,7 +103,10 @@ test('search locates individual configuration keys and alternative installation 
   const keys = fields.filter(s => /Config\./.test(s.heading));
   assert.equal(keys.length, 113);
   assert.equal(new Set(keys.map(s => s.anchor)).size, keys.length);
-  assert.ok(keys.every(s => s.text.startsWith('默认 ')));
+  assert.ok(keys.every(s => s.text.startsWith('默认 ') && s.text.includes('src/')));
+  const experiences = keys.find(s => s.heading.endsWith('aboutConfig.experiences'));
+  assert.ok(experiences.text.includes('src/data/about.ts'));
+  assert.ok(!experiences.text.includes('guestbook.ts'));
   assert.ok(keys.some(s => s.heading.includes('themeConfig.accentHue') && s.text.includes('32')));
   assert.equal(docPages.length, new Set(docPages.map(page => page.id)).size);
 });
