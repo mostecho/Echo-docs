@@ -30,10 +30,10 @@ cover: /images/coast.webp
 | 字段 | 默认行为 |
 | --- | --- |
 | `slug` | 根据文件相对路径生成[文章地址](compatibility.md) |
-| `date`、`updated` | 发布与更新日期。日期按 UTC 展示，仅需日期时使用 `YYYY-MM-DD` |
+| `date`、`updated` | 发布与更新日期。日期按 UTC 展示，仅需日期时使用 `YYYY-MM-DD`。无效日期会阻止构建 |
 | `description` | 从正文提取约 110 个字符。可用 `<!-- more -->` 指定摘要边界 |
 | `cover` | 省略时自动生成封面，支持本地路径和完整网址 |
-| `category`、`tags` | 一个主分类，默认「未分类」。标签为字符串数组 |
+| `category`、`tags` | 一个主分类，默认「未分类」。标签为字符串数组，自动去除首尾空格、空项与重复项 |
 | `series`、`seriesOrder` | 同名文章归入[系列](../pages/series.md)，序号小的排在前面 |
 | `lang` | 沿用站点语言 |
 

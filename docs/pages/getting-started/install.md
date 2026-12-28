@@ -5,13 +5,13 @@
 ## 创建博客
 
 ```bash npm
-npx "https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz?v=0.1.17" init my-blog
+npx "https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz?v=0.1.18" init my-blog
 cd my-blog
 npm run dev
 ```
 
 ```bash pnpm
-npx "https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz?v=0.1.17" init my-blog --pm pnpm
+npx "https://mostecho.github.io/Echo-demo/downloads/create-astro-echo.tgz?v=0.1.18" init my-blog --pm pnpm
 cd my-blog
 pnpm run dev
 ```

@@ -7,8 +7,8 @@
 | 配置 | 默认值 | 说明 |
 | --- | --- | --- |
 | `accentHue` | `32` | 色相 0–360，全站强调色随之变化 |
-| `defaultTheme` | `system` | 可通过 `PUBLIC_BLOG_THEME` 设为 `light` 或 `dark` |
-| `aurora.enable` | `true` | 背景光晕 |
+| `defaultTheme` | `system` | 面板可选跟随系统、浅色或深色 |
+| `aurora.enable` | `true` | 关闭后同时隐藏读者端的极光开关 |
 | `aurora.intensity` | `1` | 光晕强度 0–1.5 |
 
 主色参考　`32` 橙红 · `146` 绿 · `188` 青 · `225` 蓝 · `280` 紫 · `352` 玫红

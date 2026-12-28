@@ -1,6 +1,6 @@
 # 配置总览
 
-全站设置在 `src/config.ts`，各页面独立配置在 `src/data/`。本地面板和源码编辑使用同一套文件。
+全站设置在 `src/config.ts`，各页面独立配置在 `src/data/`。本地面板和源码编辑使用同一套文件，日常使用无需创建 `.env`。
 
 ## 快速配置
 
@@ -48,4 +48,4 @@ node scripts/setup.mjs --title "山海之间" --name "南屿" --bio "摄影与�
 - **站点名称**　`PUBLIC_BLOG_TITLE` 优先于 `siteConfig.title` 的备用值。
 - **明暗模式**　读者偏好优先，其次为 `PUBLIC_BLOG_THEME` 和站点默认值。
 - **文章侧栏**　单篇 `sidebarPosts` 覆盖全站推荐，空数组只隐藏该篇推荐。
-- **部署地址**　GitHub Pages 自动提供 `SITE_URL`。其他平台通过[环境变量](../configuration/environment.md)指定完整公开地址。
+- **部署地址**　GitHub Pages 自动提供 `SITE_URL`。其他平台可在「站点与作者」填写完整发布地址。部署平台传入的 `SITE_URL` 优先。

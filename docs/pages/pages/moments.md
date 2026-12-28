@@ -32,6 +32,8 @@ export const momentsConfig = {
 ```markdown
 ---
 date: 2026-12-16
+draft: false
+hidden: false
 mood: 晴
 location: 书桌前
 # images: [/images/coast.webp, /images/night.webp]  # 放好图片后去掉行首的 #
@@ -42,6 +44,13 @@ comment: true
 ```
 
 `date` 必填，其余均可省略。正文支持 Markdown。首页可展示最新说说，单条 `comment: false` 关闭回复。
+
+| 可见性 | 行为 |
+| --- | --- |
+| `draft: true` | 仅开发服务可见，正式构建与本地预览构建均排除 |
+| `hidden: true` | 从说说页、首页轮播和搜索移除，开发时也隐藏 |
+
+说说没有独立直达页。两个开关同时开启时以 `hidden` 为准。公开仓库中的 Markdown 源文件仍可被读取。
 
 正文支持[行内标签](../widgets/cards.md#行内组件)，首页摘要只保留文字。
 

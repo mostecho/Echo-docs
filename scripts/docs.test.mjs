@@ -105,8 +105,8 @@ test('search locates individual configuration keys and alternative installation 
     assert.ok(examples.some(section => section.anchor === anchor && section.heading && section.text));
   }
   const fields = index.find(page => page.title === '字段索引').sections;
-  const keys = fields.filter(s => /Config\./.test(s.heading));
-  assert.equal(keys.length, 113);
+  const keys = fields.filter(s => /(?:Config|commentDefaults)\./.test(s.heading));
+  assert.equal(keys.length, 119);
   assert.equal(new Set(keys.map(s => s.anchor)).size, keys.length);
   assert.ok(keys.every(s => s.text.startsWith('默认 ') && s.text.includes('src/')));
   const experiences = keys.find(s => s.heading.endsWith('aboutConfig.experiences'));

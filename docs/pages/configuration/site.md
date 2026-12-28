@@ -9,6 +9,7 @@
 title: env('PUBLIC_BLOG_TITLE', '山海之间'),
 subtitle: '沿海散步，偶尔远行。',
 description: '南屿的摄影手记、旅行路线与器材笔记。',
+publicUrl: '', // 使用 GitHub Pages 自动部署时留空
 url: siteHome().href,
 lang: 'zh-CN',
 since: '2026-01-01',
@@ -18,9 +19,10 @@ favicon: '/favicon.svg',
 | 字段 | 影响范围 |
 | --- | --- |
 | `title` | 浏览器标题、RSS 和友链资料。`PUBLIC_BLOG_TITLE` 优先 |
-| `subtitle` | 首页标题、作者卡和座右铭的备用文字 |
-| `description` | 默认页面摘要、分享信息和 RSS。留空依次取作者简介、副标题 |
-| `url` | 由 `SITE_URL` 生成，保留 `siteHome().href` |
+| `subtitle` | 首页标题、作者卡和座右铭的备用文字。留空时首页标题只显示站名 |
+| `description` | 默认页面摘要、友链、分享信息和 RSS。留空依次取作者简介、副标题、站名 |
+| `publicUrl` | 正式发布地址，包含子路径。部署平台的 `SITE_URL` 优先 |
+| `url` | 根据发布地址生成，保留 `siteHome().href` |
 | `lang` | 页面 HTML 语言。单篇文章的 `lang` 优先 |
 | `since` | 页脚运行天数起点，格式 `YYYY-MM-DD` |
 | `favicon` | 浏览器图标，默认 `public/favicon.svg` |

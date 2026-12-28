@@ -1,6 +1,8 @@
 # 环境变量
 
-本地变量写入项目根目录的 `.env`，部署变量由构建平台提供。修改后重启开发服务，生产站点需重新构建。
+常规设置直接保存在 `src/config.ts`。需要为不同部署环境指定不同的值时，再使用环境变量。
+
+面板会标明本地开发和生产环境中生效的站名、明暗、发布地址与评论覆盖项。部署平台单独设置的值只在该平台生效。修改本地变量后重启开发服务。
 
 ## 站点
 
@@ -12,7 +14,7 @@ PUBLIC_BLOG_THEME=system
 
 | 变量 | 默认行为 |
 | --- | --- |
-| `SITE_URL` | 本地开发可省略。正式构建需要公开地址和完整子路径，GitHub Pages 自动提供 |
+| `SITE_URL` | 优先于 `siteConfig.publicUrl`。本地开发可留空，GitHub Pages 自动提供 |
 | `PUBLIC_BLOG_TITLE` | 留空使用 `siteConfig.title` 中的站点名 |
 | `PUBLIC_BLOG_THEME` | `system`，可选 `light`、`dark` |
 | `ECHO_CONFIG_PORT` | 配置面板端口 `4399`，通过启动进程的环境传入 |

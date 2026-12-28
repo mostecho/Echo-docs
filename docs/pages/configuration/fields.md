@@ -1,6 +1,6 @@
 # 字段索引
 
-按[配置面板](panel.md)分组，列出空白博客的 113 项设置。使用文档搜索可直接定位字段。
+按[配置面板](panel.md)分组，列出空白博客的 119 项设置。使用文档搜索可直接定位字段。
 
 ## 站点与作者
 
@@ -8,13 +8,17 @@
 
 默认 `Echo`　浏览器标题、订阅和友链申请资料共用。 <small class="first">`src/config.ts`</small>
 
+### 发布地址 `siteConfig.publicUrl`
+
+默认 留空　GitHub Pages 自动部署或本地预览可留空。其他平台填写完整网址，含部署子路径。改完重启开发服务。 <small>`src/config.ts`</small>
+
 ### 副标题 `siteConfig.subtitle`
 
 默认 `记录生活，分享所学。`　用于首页标题、个人卡和文章侧栏，也是关于页座右铭的备用文字。 <small>`src/config.ts`</small>
 
 ### 站点简介 `siteConfig.description`
 
-默认 `我的个人博客`　搜索引擎、分享摘要和订阅共用，留空时沿用作者简介或副标题。 <small>`src/config.ts`</small>
+默认 留空　搜索引擎、分享摘要、友链和订阅共用。留空依次取作者简介、副标题、站名。 <small>`src/config.ts`</small>
 
 ### 建站日期 `siteConfig.since`
 
@@ -58,6 +62,10 @@
 
 默认 `1.0625`　0.875–1.5　以 rem 为单位，按浏览器默认 16 px 换算。 <small>`src/config.ts`</small>
 
+### 背景极光 `themeConfig.aurora.enable`
+
+默认 `true`　关闭后隐藏背景光晕和读者端的极光开关。 <small>`src/config.ts`</small>
+
 ### 点击图片放大 `themeConfig.imageLightbox`
 
 默认 `true`　适用于正文和说说中的图片。 <small>`src/config.ts`</small>
@@ -69,6 +77,10 @@
 ### 允许调整色相 `displayConfig.accentHue`
 
 默认 `true`　只控制读者的滑杆，博客默认色相在上方设置。 <small>`src/config.ts`</small>
+
+### 允许调整极光 `displayConfig.aurora`
+
+默认 `true`　需要开启博客背景极光。 <small>`src/config.ts`</small>
 
 ### 显示语言选项 `displayConfig.language`
 
@@ -366,7 +378,7 @@
 
 ### 留言板页 `guestbookConfig.enable`
 
-默认 `false`　/guestbook/ <small class="first">`src/data/guestbook.ts`</small>
+默认 `false`　/guestbook/  写留言需启用 Twikoo，未接入时只显示空状态。 <small class="first">`src/data/guestbook.ts`</small>
 
 ### 图库页 `galleryConfig.enable`
 
@@ -383,6 +395,18 @@
 ### 时间轴页 `timelineConfig.enable`
 
 默认 `false`　/timeline/ <small class="first">`src/data/timeline.ts`</small>
+
+### 评论服务 `commentDefaults.provider`
+
+默认 `none`　`none` / `twikoo`　文章、说说和留言板共用。选择 Twikoo 后填写公开服务地址。 <small class="first">`src/config.ts`</small>
+
+### Twikoo 环境 ID 或服务地址 `commentDefaults.envId`
+
+默认 留空　仅填写公开的云环境 ID 或 HTTP(S) 服务地址，不要填写管理密钥。 <small>`src/config.ts`</small>
+
+### Twikoo 区域 `commentDefaults.region`
+
+默认 留空　可选，按服务端配置填写。 <small>`src/config.ts`</small>
 
 ## 搜索与收录
 

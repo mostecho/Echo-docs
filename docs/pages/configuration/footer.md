@@ -42,6 +42,6 @@ rss: { enable: true, limit: 30 },
 sitemap: { enable: true },
 ```
 
-正式网址由 `SITE_URL` 统一生成，影响 canonical、分享、RSS 和 Sitemap。
+正式网址取自面板的「发布地址」或部署平台提供的 `SITE_URL`，影响 canonical、分享、RSS 和 Sitemap。
 
 `robots.enable: false` 输出禁止抓取规则。`rss.enable: false` 隐藏入口并生成空 RSS。本地预览禁止收录且省略 Sitemap，发布使用 `npm run build`。

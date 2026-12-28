@@ -41,11 +41,7 @@ git push -u origin main
 
 ## 本地模拟仓库路径
 
-在 `.env` 中设置完整站点地址，含仓库名和末尾斜杠。
-
-```dotenv
-SITE_URL=https://your-name.github.io/blog/
-```
+在「站点与作者 → 发布地址」填写完整站点地址，例如 `https://your-name.github.io/blog/`。实际部署时以 Pages 自动提供的地址为准。
 
 ```bash npm
 npm run build

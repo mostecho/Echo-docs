@@ -1,6 +1,6 @@
 # 留言板
 
-`/guestbook/` 默认关闭。启用后与文章共用 [Twikoo](../services/comments.md)，留言数据保存在评论服务中。
+`/guestbook/` 默认关闭。启用后与文章共用 [Twikoo](../services/comments.md)，留言数据保存在评论服务中。未配置评论服务时，页面仅显示空状态，面板会提示缺少 Twikoo。
 
 ## 页面配置
 

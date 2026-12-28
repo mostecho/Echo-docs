@@ -1,6 +1,6 @@
 # 统计
 
-修改 `src/config.ts` 的 `analyticsConfig`，每个服务有独立开关。填写环境变量后，还需把对应 `enable` 改为 `true`。
+修改 `src/config.ts` 的 `analyticsConfig`，每个服务有独立开关。直接填写公开 ID 和脚本地址，再将对应 `enable` 改为 `true`。
 
 ## 页面阅读量
 
@@ -22,7 +22,7 @@ busuanzi: {
 umami: {
   enable: true,
   src: env('PUBLIC_UMAMI_SRC', 'https://cloud.umami.is/script.js'),
-  websiteId: env('PUBLIC_UMAMI_ID'),
+  websiteId: env('PUBLIC_UMAMI_ID', '后台提供的 Website ID'),
 },
 plausible: {
   enable: false,
@@ -43,6 +43,8 @@ clarity: {
 },
 ```
 
+如需由部署平台提供参数，可使用以下变量。
+
 ```dotenv
 PUBLIC_UMAMI_SRC=https://cloud.umami.is/script.js
 PUBLIC_UMAMI_ID=后台提供的Website-ID
@@ -52,4 +54,4 @@ PUBLIC_BAIDU_ID=hm.js后面的ID
 PUBLIC_CLARITY_ID=项目ID
 ```
 
-正式构建才启用统计。关闭的服务不发出请求。GitHub Actions 需要显式传入变量，当前工作流包含 Umami，其余变量的添加方式见 [GitHub Pages](../deployment/github-pages.md)。
+统计仅在正式构建且访问来源与发布地址同源时加载。本地开发、预览构建和通过 localhost 查看正式产物时均不发送统计请求。

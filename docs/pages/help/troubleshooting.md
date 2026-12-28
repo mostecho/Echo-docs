@@ -1,6 +1,6 @@
 # 常见问题
 
-`npm run doctor` 或 `pnpm run doctor` 检查 Node.js、配置、文章字段和地址冲突。`verify` 还包括类型检查、测试与本地构建。
+`npm run doctor` 或 `pnpm run doctor` 检查 Node.js、配置、文章和说说日期、搜索服务及地址冲突。`verify` 还包括类型检查、测试与本地构建。
 
 ## 安装
 
@@ -27,7 +27,7 @@
 | 现象 | 检查项 |
 | --- | --- |
 | 文章未生成 | `title`、`date`、重复地址、`draft` 和 [Front Matter](../writing/create.md) |
-| 图片或链接 404 | `public/` 下的文件名大小写、[部署前缀](../deployment/github-pages.md#本地模拟仓库路径) |
+| 图片或链接 404 | 相对路径、目标页面的锚点、`public/` 下的文件名大小写、[部署前缀](../deployment/github-pages.md#本地模拟仓库路径) |
 | 图库为空 | [生成衍生图与清单](../pages/gallery.md)并启用图库 |
 | 搜索无结果 | 核对[文章可见性](../writing/visibility.md)。本地和 Pagefind 重新构建，Algolia [同步索引](../services/search.md) |
 | 评论未显示 | Twikoo 服务地址、允许来源及[页面开关](../services/comments.md) |

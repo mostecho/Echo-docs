@@ -16,13 +16,13 @@ pnpm run config
 
 | 分组 | 常用设置 |
 | --- | --- |
-| 站点与作者 | [名称、简介、头像与标签](site.md) |
+| 站点与作者 | [名称、简介、头像与发布地址](site.md) |
 | 外观与配色 | [主色、字号、默认明暗](appearance.md) |
 | 导航与社交 | [菜单和图标](navigation.md)、链接顺序 |
 | 公告与工具 | [顶部公告](appearance.md#公告)、悬浮按钮 |
 | 首页布局 | [卡片、分页、说说预览](../pages/home.md) |
 | 文章阅读 | [目录、作者卡、版权和分享](../pages/article.md) |
-| 页面管理 | 页面开关、[关于页经历](../pages/about.md#画一条生涯时间轴)、图库布局 |
+| 页面管理 | 页面开关、[关于页经历](../pages/about.md#画一条生涯时间轴)、图库布局、[评论服务](../services/comments.md) |
 | 搜索与收录 | [站内搜索](../services/search.md)、RSS、站点地图 |
 | 页脚与 404 | [署名和运行天数](footer.md)、[错误页推荐](../pages/404.md) |
 
@@ -41,4 +41,4 @@ pnpm run config
 - **配置已变化**　文件被其他编辑器修改。保留当前输入，重新载入后再合并。
 - **撤销上次保存**　仅限当前服务会话内最近一次保存，且磁盘文件未再更改。
 
-面板端口由 `ECHO_CONFIG_PORT` 指定。服务接入和部署参数见[环境变量](environment.md)。
+面板端口由 `ECHO_CONFIG_PORT` 指定。需要按环境覆盖设置时，参见[环境变量](environment.md)。

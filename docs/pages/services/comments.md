@@ -4,21 +4,17 @@
 
 ## 连接服务
 
-```dotenv
-# .env，修改后重启开发服务器
-PUBLIC_COMMENT_PROVIDER=twikoo
-PUBLIC_TWIKOO_ENV_ID=https://your-twikoo.netlify.app/.netlify/functions/twikoo
-# 腾讯云环境需要时填写地域
-PUBLIC_TWIKOO_REGION=
-```
+在「页面管理 → 评论服务」选择 Twikoo，填写公开环境 ID 或完整服务地址。腾讯云环境按需填写区域。配置保存在 `src/config.ts`。
 
 ```ts
-// src/config.ts → commentConfig
-...commentSettings(env), // 保留，读取环境配置
-lazy: true,              // 靠近评论区时加载
+export const commentDefaults = {
+  provider: 'twikoo',
+  envId: 'https://your-twikoo.netlify.app/.netlify/functions/twikoo',
+  region: '',
+};
 ```
 
-关闭全站评论时设置 `PUBLIC_COMMENT_PROVIDER=none`。
+`commentConfig.lazy` 默认开启，读者滚动到评论区附近时再加载。将 `provider` 设为 `none` 可关闭全站评论。部署时如设置了[环境变量](../configuration/environment.md)，对应变量优先。
 
 ## 页面开关
 

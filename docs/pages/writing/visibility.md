@@ -21,7 +21,7 @@ draft: true # npm run dev 中查看，发布前改为 false
 正文。
 ```
 
-`hidden` 适合保留普通文章的直达链接，链接仍可被转发。外链卡片同样受 `hidden`、`home` 和 `draft` 控制，完整示例见 [外链卡片](external.md)。
+`hidden` 适合保留普通文章的直达链接，链接仍可被转发。仅用于隐藏文章的分类和标签会显示为文字，不生成目录链接。外链卡片同样受 `hidden`、`home` 和 `draft` 控制，完整示例见 [外链卡片](external.md)。
 
 ## 加密正文
 
