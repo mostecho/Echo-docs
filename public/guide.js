@@ -60,6 +60,15 @@ document.querySelector('.mobile-outline')?.addEventListener('click', event => {
   if (event.target.closest('a')) event.currentTarget.open = false;
 });
 
+// Narrow screens stack values below each row key. Keep the column names.
+for (const table of document.querySelectorAll('article table')) {
+  const headings = table.tHead?.rows[0]?.cells;
+  if (!headings || headings.length < 3) continue;
+  for (const row of table.tBodies[0].rows) {
+    for (const cell of [...row.cells].slice(1)) cell.dataset.label = headings[cell.cellIndex].textContent;
+  }
+}
+
 const modal = document.querySelector('#doc-search');
 const field = modal.querySelector('input');
 const results = document.querySelector('#results');
