@@ -1,3 +1,4 @@
+import { hash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { posix } from 'node:path';
 import { satteri } from '@astrojs/markdown-satteri';
@@ -116,7 +117,11 @@ async function readDocs() {
   const sources = await Promise.all(docPages.map(async page =>
     ({ ...page, source: await readFile('docs/' + page.file, 'utf8') })
   ));
-  const key = sources.map(page => page.source).join('\u0000');
+  // A cached stylesheet, script or search index can otherwise outlive its HTML.
+  const [style, script] = await Promise.all(['guide.css', 'guide.js'].map(file => readFile('public/' + file)));
+  const rev = content => hash('sha256', content, 'hex').slice(0, 12);
+  const assets = { style: rev(style), script: rev(script), search: rev(JSON.stringify(sources)) };
+  const key = JSON.stringify(assets);
   if (cached?.key === key) return cached.value;
   const value = (async () => {
     const markdown = await getRenderer();
@@ -134,7 +139,7 @@ async function readDocs() {
           throw new Error('文档锚点不存在 ' + href + '，来源 ' + page.file);
       }
     }
-    return pages;
+    return { pages, assets };
   })();
   cached = { key, value };
   return value;
@@ -162,7 +167,7 @@ function preview(origin) {
 }
 
 export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = 'https://mostecho.github.io/Echo-demo/', local = false } = {}) {
-  const pages = await loadDocs();
+  const { pages, assets } = await loadDocs();
   const index = pages.findIndex(page => page.id === id);
   if (index < 0) throw new Error('找不到文档页面 ' + id);
   const page = pages[index];
@@ -203,8 +208,8 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
   ).join('');
   const description = plain(page.code.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? page.title).slice(0, 145);
   const metadata = [
-    '<link rel="stylesheet" href="' + new URL('guide.css', origin).pathname + '">',
-    '<script defer src="' + new URL('guide.js', origin).pathname + '"></script>',
+    '<link rel="stylesheet" href="' + new URL('guide.css', origin).pathname + '?v=' + assets.style + '">',
+    '<script defer src="' + new URL('guide.js', origin).pathname + '?v=' + assets.script + '"></script>',
     '<meta name="description" content="' + escape(description) + '">',
     '<link rel="icon" href="' + new URL('favicon.svg', origin).pathname + '">',
     '<link rel="canonical" href="' + new URL(pagePath(id), origin).href + '">',
@@ -217,7 +222,7 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     github: new URL('github.svg', origin).pathname,
     source: 'https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file,
     guide: code.replace('<!-- preview -->', () => preview(origin)),
-    'search-url': new URL('search.json', origin).pathname,
+    'search-url': new URL('search.json', origin).pathname + '?v=' + assets.search,
     'mobile-outline': outline ? '<details class="mobile-outline"><summary>本页内容</summary><nav aria-label="本页内容">' + outline + '</nav></details>' : '',
   };
   return template.replace(/<!-- ([\w-]+) -->/g, (match, name) => slots[name] ?? match);
@@ -233,7 +238,7 @@ function plain(html) {
 }
 
 export async function buildSearch(siteUrl) {
-  const pages = await loadDocs();
+  const { pages } = await loadDocs();
   return pages.map(({ id, title, group, code }) => {
     const sections = code.split(/(?=<(?:h[23]|details) id=")/).map(part => {
       const match = part.match(/^<h[23] id="([^"]+)">([\s\S]+?)<\/h[23]>/)

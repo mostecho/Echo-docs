@@ -38,7 +38,12 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     assert.ok(index.includes(edit));
     assert.doesNotMatch(index.replace(edit, ''), /href="[^"]*\.md(?:#|")/);
     assert.doesNotMatch(index, /id="search-data"|site-link|查看演示站/);
-    assert.ok(index.includes(`data-index="${base}search.json"`));
+    for (const file of ['guide.css', 'guide.js', 'search.json']) {
+      const prefix = base + file + '?v=';
+      const version = index.split(prefix)[1]?.split('"')[0];
+      assert.match(version, /^[a-f0-9]{12}$/);
+      assert.ok(site.includes(prefix + version));
+    }
     const records = await buildSearch(siteUrl);
     const search = records.map(record => ({
       ...record, text: record.sections.map(section => section.text).join(' '),

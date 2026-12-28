@@ -27,7 +27,7 @@ for (const page of docPages) {
   assert.ok(html.includes(source), page.id + ' source');
   assert.doesNotMatch(html.replace(source, ''), /href="(?!https?:)[^"]*\.md(?:#|")/, page.id);
   assert.ok(!html.includes('class="site-link"') && !html.includes('id="search-data"'));
-  assert.ok(html.includes(`data-index="${site.pathname}search.json"`));
+  assert.ok(html.includes(`data-index="${site.pathname}search.json?v=`));
   const record = index.find(entry => entry.href === url.pathname);
   assert.equal(record?.title, page.title, page.id + ' search result');
   for (const { anchor } of record.sections) {
