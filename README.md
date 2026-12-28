@@ -1,4 +1,4 @@
-# Echo 文档
+# <img src="public/favicon.svg" width="30" height="30" alt="" /> Echo 文档
 
 Echo 主题的独立文档站，使用 Astro 生成静态页面。配置示例、文件路径和效果链接与 [Echo-demo](https://github.com/mostecho/Echo-demo) 对照维护。
 

@@ -27,6 +27,8 @@ favicon: '/favicon.svg',
 | `since` | 页脚运行天数起点，格式 `YYYY-MM-DD` |
 | `favicon` | 浏览器图标，默认 `public/favicon.svg` |
 
+如需为 iPhone 和 iPad 单独设置主屏幕图标，在 `public/` 放入 `apple-touch-icon.png`，推荐 180 × 180 像素。构建时会自动识别。
+
 ## 作者资料
 
 ```ts {2-4}

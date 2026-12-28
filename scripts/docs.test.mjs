@@ -16,6 +16,10 @@ test('documentation keeps separate site and demo URLs, search data and highlight
     const base = new URL(siteUrl).pathname;
     const site = await renderDocs({ page: 'configuration/site', siteUrl, demoUrl });
     assert.ok(site.includes(`href="${base}configuration/site/" aria-current="page"`));
+    for (const icon of ['favicon.svg', 'apple-touch-icon.png']) {
+      assert.ok(site.includes(`href="${base}${icon}"`));
+    }
+    assert.ok(site.includes(`src="${base}echo.svg" alt="Echo"`));
     assert.match(site, /class="line highlighted"/);
     assert.match(site, /--shiki-light/);
     assert.match(site, /--shiki-dark/);

@@ -211,7 +211,8 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     '<link rel="stylesheet" href="' + new URL('guide.css', origin).pathname + '?v=' + assets.style + '">',
     '<script defer src="' + new URL('guide.js', origin).pathname + '?v=' + assets.script + '"></script>',
     '<meta name="description" content="' + escape(description) + '">',
-    '<link rel="icon" href="' + new URL('favicon.svg', origin).pathname + '">',
+    '<link rel="icon" type="image/svg+xml" href="' + new URL('favicon.svg', origin).pathname + '">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="' + new URL('apple-touch-icon.png', origin).pathname + '">',
     '<link rel="canonical" href="' + new URL(pagePath(id), origin).href + '">',
     ...(local ? ['<meta name="robots" content="noindex, nofollow">'] : []),
   ].join('\n');
@@ -219,6 +220,7 @@ export async function renderDocs({ page: id = 'index', siteUrl = '', demoUrl = '
     layout: id === 'index' ? 'intro' : id === 'configuration/fields' ? 'fields' : 'guide',
     title: escape(page.title + ' · Echo 文档'),
     metadata, brand: hrefFor('index'), navigation: nav, outline, adjacent, shortcuts,
+    wordmark: new URL('echo.svg', origin).pathname,
     github: new URL('github.svg', origin).pathname,
     source: 'https://github.com/mostecho/Echo-docs/edit/main/docs/' + page.file,
     guide: code.replace('<!-- preview -->', () => preview(origin)),

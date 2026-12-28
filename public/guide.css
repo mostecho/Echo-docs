@@ -37,7 +37,7 @@ button svg,.search-row svg { fill:none; stroke:currentColor; stroke-width:1.8; s
 .brand,.sidebar { background:var(--rail); padding-inline:2rem; position:relative; }
 .brand::after,.sidebar::before { content:""; position:absolute; top:0; bottom:0; right:100%; width:max(0px, (100vw - var(--max)) / 2); background:var(--rail); }
 .brand { width:var(--left); height:100%; display:flex; flex:none; align-items:center; font-size:1.26rem; letter-spacing:-.035em; font-weight:720; }
-.brand::before { content:""; width:1.68rem; height:1.68rem; margin-right:.62rem; background:url('./favicon.svg') center/contain no-repeat; }
+.brand img { display:block; width:auto; height:1.75rem; }
 .brand small { color:var(--soft); font-size:.88rem; font-weight:500; letter-spacing:.02em; margin-left:.6rem; }
 .search-button { margin-left:2rem; margin-right:auto; display:flex; align-items:center; gap:.55rem; background:var(--code); color:var(--soft); padding:0 .65rem 0 .8rem; font-size:.87rem; min-height:2.4rem; border-radius:1.3rem; }
 .search-button svg { width:1rem; }
@@ -207,7 +207,7 @@ dialog::backdrop { background:#11121a78; }
   .layout { display:block; }
   .shortcuts,.actions::before,.search-button span,.search-help { display:none; }
   .brand { padding:0 .4rem; margin-right:auto; background:none; width:auto; font-size:1.14rem; }
-  .brand::before { width:1.52rem; height:1.52rem; margin-right:.45rem; }
+  .brand img { height:1.48rem; }
   .actions { gap:0; margin-left:0; }
   #toggle,.search-button,.icon-button { display:grid; place-items:center; margin:0; width:2.75rem; height:2.75rem; padding:0; color:var(--ink); background:none; }
   .search-button svg { width:1.2rem; }
